@@ -4,14 +4,16 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use App\Models\TeamworkEvento;
 
 class Paso2ContratacionController extends Controller
 {
     public function mostrarMain()
     {
+  
         $idUsuario = Auth::user()->idColaborador;
 
-  
+      
         $data = DB::selectOne("
             SELECT 
                 col.Nombre,
@@ -23,18 +25,37 @@ class Paso2ContratacionController extends Controller
             WHERE c.idColaborador = ?
         ", [$idUsuario]);
 
-
         $nombreCompleto = $data
             ? $data->Nombre . ' ' . $data->Apellido_Paterno . ' ' . $data->Apellido_Materno
-            : "COLABORADOR";
+            : 'COLABORADOR';
 
+     
         $contrato = DB::table('contratos')
             ->where('idColaborador', $idUsuario)
             ->first();
 
+    
+        $eventoContrato = TeamworkEvento::where('colaborador_id', $idUsuario)
+            ->where('tipo_actividad', 'contratos')
+            ->orderByDesc('fecha')
+            ->first();
+
+     
+        $tipoContrato = null;
+
+        if ($eventoContrato) {
+            if ($eventoContrato->tipo_contrato == 1) {
+                $tipoContrato = 30;
+            } elseif ($eventoContrato->tipo_contrato == 2) {
+                $tipoContrato = 90;
+            }
+        }
+
+    
         return view('contrats.main', [
             'nombreCompleto' => $nombreCompleto,
-            'contrato' => $contrato  
+            'contrato' => $contrato,
+            'tipoContrato' => $tipoContrato,
         ]);
     }
 }

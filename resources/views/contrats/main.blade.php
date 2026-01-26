@@ -58,12 +58,12 @@
 
 
 
-                            @if ($contrato && $contrato->status_ine == 0 && $contrato->status_firma == 0)
+
+                            @if ($tipoContrato === 30 && $contrato && $contrato->status_ine == 0 && $contrato->status_firma == 0)
                                 <div class="col-md-3">
                                     <div class="card shadow-sm text-center p-3 h-100 card-step">
-
                                         <i class="fa-solid fa-file-contract fa-2x mb-2"></i>
-                                        <h6 class="fw-bold mb-2">Contrato Digital</h6>
+                                        <h6 class="fw-bold mb-2">Contrato Digital (inicial)</h6>
 
                                         @if ($contrato->status_contratos == 0)
                                             <span class="badge bg-primary mb-2">
@@ -72,54 +72,39 @@
                                             <p class="text-primary small">Contrato firmado correctamente</p>
                                         @else
                                             <p class="text-muted small">Revisa y firma tu contrato</p>
-                                            <a href="{{ route(name: 'contrato') }}" class="btn btn-outline-primary btn-sm">
+                                            <a href="{{ route('contrato') }}" class="btn btn-outline-primary btn-sm">
                                                 Revisar
                                             </a>
                                         @endif
-
-                                    </div>
-                                </div>
-                            @else
-                                <div class="col-md-3">
-                                    <div class="card shadow-sm text-center p-3 h-100 bg-light">
-                                        <i class="fa-solid fa-lock fa-2x mb-2"></i>
-                                        <h6 class="fw-bold mb-2">Contrato Digital prueba</h6>
-                                        <p class="small">Completa la firma digital para desbloquear</p>
                                     </div>
                                 </div>
                             @endif
 
 
-                            @if ($contrato && $contrato->status_ine == 0 && $contrato->status_firma == 0)
+                            @if ($tipoContrato === 90 && $contrato && $contrato->status_ine == 0 && $contrato->status_firma == 0)
                                 <div class="col-md-3">
                                     <div class="card shadow-sm text-center p-3 h-100 card-step">
-
                                         <i class="fa-solid fa-file-contract fa-2x mb-2"></i>
-                                        <h6 class="fw-bold mb-2">Contrato Digital preterminado</h6>
+                                        <h6 class="fw-bold mb-2">Contrato Digital (preterminado)</h6>
 
-                                        @if ($contrato->status_contratos == 0)
+                                        @if ($contrato->status_contratos90 == 0)
                                             <span class="badge bg-primary mb-2">
                                                 <i class="fa-solid fa-check"></i> Completado
                                             </span>
                                             <p class="text-primary small">Contrato firmado correctamente</p>
                                         @else
                                             <p class="text-muted small">Revisa y firma tu contrato</p>
-                                            <a href="{{ route('contrato_preterminado') }}" class="btn btn-outline-primary btn-sm">
+                                            <a href="{{ route('contrato_preterminado') }}"
+                                                class="btn btn-outline-primary btn-sm">
                                                 Revisar
                                             </a>
                                         @endif
-
-                                    </div>
-                                </div>
-                            @else
-                                <div class="col-md-3">
-                                    <div class="card shadow-sm text-center p-3 h-100 bg-light">
-                                        <i class="fa-solid fa-lock fa-2x mb-2"></i>
-                                        <h6 class="fw-bold mb-2">Contrato Digital</h6>
-                                        <p class="small">Completa la firma digital para desbloquear</p>
                                     </div>
                                 </div>
                             @endif
+
+
+
 
 
 
@@ -207,7 +192,8 @@
                             </div>
                         @else
                             <div class="alert alert-light border text-center rounded-3 mt-4 text-muted ">
-                                <i class="fa-solid fa-spinner fa-spin me-2"></i> Aún faltan pasos por completar para generar
+                                <i class="fa-solid fa-spinner fa-spin me-2 "></i> Aún faltan pasos por completar para
+                                generar
                                 tu contrato.
                             </div>
                         @endif

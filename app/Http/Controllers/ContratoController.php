@@ -80,14 +80,23 @@ class ContratoController extends Controller
     {
         $idColaborador = auth()->user()->idColaborador;
 
-        DB::table('contratos')
-            ->where('idColaborador', $idColaborador)
-            ->update([
-                'status_contratos' => 0
-            ]);
+        if ($request->tipo_contrato == 90) {
+            DB::table('contratos')
+                ->where('idColaborador', $idColaborador)
+                ->update([
+                    'status_contratos90' => 0
+                ]);
+        } else {
+            DB::table('contratos')
+                ->where('idColaborador', $idColaborador)
+                ->update([
+                    'status_contratos' => 0
+                ]);
+        }
 
         return redirect()->route('main');
     }
+
 
     public function viewContrato()
     {
@@ -150,7 +159,8 @@ class ContratoController extends Controller
             'nombreCompleto' => $nombreCompleto,
             'puesto' => $data->Puesto ?? "SIN PUESTO",
             'idColaborador' => $idColaborador,
-            'estatus_contratoDigital' => $contrato->status_contratos ?? 1,
+            'estatus_contratoDigital' => $contrato->status_contratos90 ?? 1,
+
             'edad' => $data->Edad,
             'fechaIngreso' => $fechaIngreso,
             'fechaFinContrato' => $fechaFinContrato,

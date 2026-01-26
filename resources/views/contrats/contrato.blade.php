@@ -5,28 +5,28 @@
 
 
 
-             <div class="w-100 mb-4">
+            <div class="w-100 mb-4">
 
-            <div class="d-flex align-items-center justify-content-between">
-
-
-                <div class="d-flex align-items-center">
-                    <img src="{{ asset('img/logo1.png') }}" alt="Logo" style="max-height:100px;">
-                </div>
+                <div class="d-flex align-items-center justify-content-between">
 
 
-                <div class="d-flex align-items-center">
-
-
-                    <div class="text-center ms-auto">
-                        <h5 class="fw-bold mb-1">CONTRATO INDIVIDUAL DE TRABAJO</h5>
-                        <small class="text-primary fw-semibold">POR CAPACITACIÓN INICIAL</small>
+                    <div class="d-flex align-items-center">
+                        <img src="{{ asset('img/logo1.png') }}" alt="Logo" style="max-height:100px;">
                     </div>
+
+
+                    <div class="d-flex align-items-center">
+
+
+                        <div class="text-center ms-auto">
+                            <h5 class="fw-bold mb-1">CONTRATO INDIVIDUAL DE TRABAJO</h5>
+                            <small class="text-primary fw-semibold">POR CAPACITACIÓN INICIAL</small>
+                        </div>
+                    </div>
+
+
+
                 </div>
-
-
-
-            </div>
 
 
                 <p class="text-justify mt-2">
@@ -1712,8 +1712,7 @@
                         </h5>
                         <span class="text-muted">TRABAJADOR</span>
                     </div>
-                    @if ($contrato->status_contratos == 0)
-
+                    @if ($contrato->status_contratos90 == 0)
                         <div class="alert alert-primary text-center p-4 my-4">
                             <strong>¡Proceso completado!</strong><br>
 
@@ -1730,10 +1729,12 @@
                             <div class="d-flex justify-content-center align-items-center mb-3 me-3 mt-4">
                                 <form action="{{ route('contrato.aceptar') }}" method="POST">
                                     @csrf
+                                    <input type="hidden" name="tipo_contrato" value="90">
                                     <button class="btn btn-primary">
                                         Acepto los términos y condiciones del Contrato Digital
                                     </button>
                                 </form>
+
                             </div>
                         </div>
                     @endif
