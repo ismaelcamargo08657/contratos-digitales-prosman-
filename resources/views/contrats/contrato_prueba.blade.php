@@ -5,7 +5,7 @@
 
 
 
-            
+
 
 
             <div class="w-100 mb-4">
@@ -35,7 +35,7 @@
                                 </h1>
 
 
-                                
+
 
 
                                 <p class="MsoBodyText" style="margin-top: 6.55pt">
@@ -60,14 +60,15 @@
                                             CLÁUSULAS.</span></b>
                                 </p>
 
-                                
+
 
                                 <h2 style="margin-left: 14.85pt">
                                     <span lang="ES" style="font-size: 9pt; letter-spacing: -0.1pt">&nbsp;</span>
                                 </h2>
 
                                 <h4 style="margin-left: 14.85pt">
-                                    <span lang="ES" style="font-size: 15pt; letter-spacing: -0.1pt">DECLARACIONES</span>
+                                    <span lang="ES"
+                                        style="font-size: 15pt; letter-spacing: -0.1pt">DECLARACIONES</span>
                                 </h4>
 
                                 <p class="MsoBodyText" style="margin-top: 0.05pt">
@@ -209,16 +210,16 @@
                                         es una persona física en pleno ejercicio de sus derechos y
                                         legalmente capacitada para celebrar este contrato, de nacionalidad
                                         mexicana, estado civil <b>Soltero(a)</b>, con edad de
-                                        <b><span style="color: #ee0000" id="edad">  {{ $edad }} </span>
-                                            </b>años, a la
+                                        <b><span style="color: #ee0000" id="edad"> {{ $edad }} </span>
+                                        </b>años, a la
                                         fecha de firma del presente contrato, género
-                                        <b><span style="color: #ee0000" id="genero">  {{ $Sexo }} </span></b> con
+                                        <b><span style="color: #ee0000" id="genero"> {{ $Sexo }} </span></b> con
                                         Clave Única de Registro de Población
-                                        <b><span style="color: #ee0000" id="curp">  {{ $claveLector }}</span></b>, con
+                                        <b><span style="color: #ee0000" id="curp"> {{ $claveLector }}</span></b>, con
                                         domicilio particular en
                                         <b><span style="color: #ee0000" id="domicilio"> {{ $domicilio }}</span></b> y con
                                         Registro Federal de Contribuyentes
-                                        <b><span style="color: #ee0000" id="rfc">  {{ $rfc }}</span></b><span
+                                        <b><span style="color: #ee0000" id="rfc"> {{ $rfc }}</span></b><span
                                             style="color: #ee0000">.</span></span>
                                 </p>
 
@@ -387,7 +388,7 @@
             font-family: &quot;Arial&quot;, sans-serif;
           ">Así
                                         mismo en este acto, designa como beneficiario al C.
-                                        <b><span style="color: #ee0000" id="beneficiario">  {{ $beneficiario }}</span></b>
+                                        <b><span style="color: #ee0000" id="beneficiario"> {{ $beneficiario }}</span></b>
                                         para dar cumplimiento a lo que refiere el artículo 501 de la Ley
                                         Federal del Trabajo.</span>
                                 </p>
@@ -4092,8 +4093,9 @@
                                         que fue el presente contrato por las partes, e impuestas de su
                                         contenido y fuerza legal, lo firman al alcance, en
                                         <b>Puebla, pue a</b>, día
-                                 {{ now()->format('d') }} de {{ strtoupper(now()->locale('es')->translatedFormat('F')) }} de
-                    {{ now()->year }},
+                                        {{ now()->format('d') }} de
+                                        {{ strtoupper(now()->locale('es')->translatedFormat('F')) }} de
+                                        {{ now()->year }},
 
                                 </p>
 

@@ -10,10 +10,10 @@ class Paso2ContratacionController extends Controller
 {
     public function mostrarMain()
     {
-  
+
         $idUsuario = Auth::user()->idColaborador;
 
-      
+
         $data = DB::selectOne("
             SELECT 
                 col.Nombre,
@@ -29,18 +29,21 @@ class Paso2ContratacionController extends Controller
             ? $data->Nombre . ' ' . $data->Apellido_Paterno . ' ' . $data->Apellido_Materno
             : 'COLABORADOR';
 
-     
+
         $contrato = DB::table('contratos')
             ->where('idColaborador', $idUsuario)
             ->first();
 
-    
+
         $eventoContrato = TeamworkEvento::where('colaborador_id', $idUsuario)
             ->where('tipo_actividad', 'contratos')
-            ->orderByDesc('fecha')
+            ->where('departamento', 'Operacion_CYA')
+            ->orderByDesc('created_at')
             ->first();
 
-     
+
+
+
         $tipoContrato = null;
 
         if ($eventoContrato) {
@@ -51,7 +54,7 @@ class Paso2ContratacionController extends Controller
             }
         }
 
-    
+
         return view('contrats.main', [
             'nombreCompleto' => $nombreCompleto,
             'contrato' => $contrato,

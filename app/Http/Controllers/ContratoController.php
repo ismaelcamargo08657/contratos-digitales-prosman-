@@ -76,26 +76,28 @@ class ContratoController extends Controller
 
         ]);
     }
-    public function aceptarContrato(Request $request)
-    {
-        $idColaborador = auth()->user()->idColaborador;
+public function aceptarContrato(Request $request)
+{
+    $idColaborador = auth()->user()->idColaborador;
 
-        if ($request->tipo_contrato == 90) {
-            DB::table('contratos')
-                ->where('idColaborador', $idColaborador)
-                ->update([
-                    'status_contratos90' => 0
-                ]);
-        } else {
-            DB::table('contratos')
-                ->where('idColaborador', $idColaborador)
-                ->update([
-                    'status_contratos' => 0
-                ]);
-        }
-
-        return redirect()->route('main');
+    if ($request->tipo_contrato == 90) {
+        DB::table('contratos')
+            ->where('idColaborador', $idColaborador)
+            ->update([
+                'status_contratos90' => 0,
+                'pdf_status' => 1 
+            ]);
+    } else {
+        DB::table('contratos')
+            ->where('idColaborador', $idColaborador)
+            ->update([
+                'status_contratos' => 0,
+                
+            ]);
     }
+
+    return redirect()->route('main');
+}
 
 
     public function viewContrato()

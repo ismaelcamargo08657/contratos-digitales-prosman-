@@ -61,6 +61,8 @@ Route::middleware(['auth'])->group(function () {
 
 
 
+
+
     // contrato_pdf
 
     //solicitud de empleo
@@ -89,6 +91,11 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/enviar-contrato', [EmailController::class, 'enviarContrato'])
         ->name('enviar.contrato');
 
+        
+
+
+
+        
 
     //isma
 

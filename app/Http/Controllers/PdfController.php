@@ -37,6 +37,7 @@ class PdfController extends Controller
             abort(404, "No se encontró información del colaborador.");
         }
 
+       
         $contrato = DB::table('contratos')
             ->where('idColaborador', $idColaborador)
             ->first();
@@ -49,10 +50,23 @@ class PdfController extends Controller
             abort(403, "El contrato ya fue generado.");
         }
 
-       
-        $fechaIngreso = Carbon::parse($data->Fecha_Ingreso)->locale('es');
+     
+        $evento = DB::connection('teamwork')
+            ->table('evento')
+            ->where('colaborador_id', $idColaborador)
+            ->first();
 
-      
+        if (!$evento) {
+            abort(404, "No se encontró el tipo de contrato.");
+        }
+
+        if ($evento->tipo_contrato == 1) {
+            $vistaContrato = 'contrats.contrato_pdf';
+        } else {
+            $vistaContrato = 'contrats.contrato_preterminadoPDF';
+        }
+
+        $fechaIngreso = Carbon::parse($data->Fecha_Ingreso)->locale('es');
         $fechaFinContrato = $fechaIngreso->copy()->addDays(30);
 
         $nombreCompleto = $data->Nombre . ' ' . $data->Apellido_Paterno . ' ' . $data->Apellido_Materno;
@@ -62,7 +76,8 @@ class PdfController extends Controller
             ($data->Colonia ? ', ' . $data->Colonia : '')
         );
 
-        $pdf = Pdf::loadView('contrats.contrato_pdf', [
+   
+        $pdf = Pdf::loadView($vistaContrato, [
             'nombreCompleto' => $nombreCompleto,
             'puesto' => $data->Puesto ?? "SIN PUESTO",
             'idColaborador' => $idColaborador,
@@ -75,12 +90,11 @@ class PdfController extends Controller
             'rfc' => $data->RFC,
             'beneficiario' => $data->Emergencia_Nombre,
             'email' => $data->Email,
-
-       
             'fechaIngreso' => $fechaIngreso,
             'fechaFinContrato' => $fechaFinContrato
         ]);
 
+   
         $basePath = storage_path("app/public/Datos_Colaborador/$idColaborador/historial/");
         $pathActual = $basePath . "contrato_actual/";
         $pathPasados = $basePath . "contratos_pasados/";
@@ -98,6 +112,7 @@ class PdfController extends Controller
 
         file_put_contents($currentFilePath, $pdf->output());
 
+    
         DB::table('contratos')
             ->where('idColaborador', $idColaborador)
             ->update(['pdf_status' => 0]);
