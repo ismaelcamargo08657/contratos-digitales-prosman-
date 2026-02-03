@@ -51,10 +51,11 @@ class PdfController extends Controller
         }
 
      
-        $evento = DB::connection('teamwork')
-            ->table('evento')
-            ->where('colaborador_id', $idColaborador)
-            ->first();
+    $evento = DB::connection('teamwork')
+    ->table('evento')
+    ->where('colaborador_id', $idColaborador)
+    ->orderBy('created_at', 'desc')
+    ->first();
 
         if (!$evento) {
             abort(404, "No se encontró el tipo de contrato.");

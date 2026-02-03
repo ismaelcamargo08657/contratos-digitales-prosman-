@@ -49,7 +49,8 @@ font-family:"Arial",sans-serif'>, QUE CELEBRAN POR UNA
                                             ESPECIALIZADOS, REPRESENTADA EN ESTE ACTO POR LA C. JANETT FLORES ESPINOSA, EN
                                             SU CARÁCTER DE ADMINISTRADOR ÚNICO, A QUIEN EN LO SUCESIVO SE LE DENOMINARÁ “LA
 
-                                            EMPRESA”, Y POR LA OTRA EL/LA C. <span id="Nombre">{{ mb_strtoupper($nombreCompleto, 'UTF-8') }}</span>,
+                                            EMPRESA”, Y POR LA OTRA EL/LA C. <span
+                                                id="Nombre">{{ mb_strtoupper($nombreCompleto, 'UTF-8') }}</span>,
                                             QUIEN COMPARECE POR SU PROPIO DERECHO Y A QUIEN EN LO SUCESIVO SE LE DENOMINARÁ
                                             “EL/LA TRABAJADOR/A”, AL TENOR DE LAS SIGUIENTES DECLARACIONES Y
                                             CLÁUSULAS.</span></b>
@@ -159,11 +160,14 @@ font-family:"Arial",sans-serif'><span
                                         estado civil <b>Soltero(a)</b>, con edad de <b><span style='color:#EE0000'
                                                 id="edad"> {{ $edad }}</span>
                                         </b>años, a la fecha de firma del presente contrato, género <b><span
-                                                style='color:#EE0000' id="genero">{{ $Sexo }}</span></b> con Clave Única de
+                                                style='color:#EE0000' id="genero">{{ $Sexo }}</span></b> con
+                                        Clave Única de
                                         Registro de
-                                        Población <b><span style='color:#EE0000' id="curp">{{ $claveLector }}</span></b>,
+                                        Población <b><span style='color:#EE0000'
+                                                id="curp">{{ $claveLector }}</span></b>,
                                         con
-                                        domicilio particular en <b><span style='color:#EE0000' id="domicilio">{{ $domicilio }}</span></b>
+                                        domicilio particular en <b><span style='color:#EE0000'
+                                                id="domicilio">{{ $domicilio }}</span></b>
                                         y con Registro Federal de Contribuyentes <b><span style='color:#EE0000'
                                                 id="RFC">{{ $rfc }}</span></b><span
                                             style='color:#EE0000'>.</span></span>
@@ -358,7 +362,8 @@ font-family:"Arial",sans-serif'>,</span></b><span
                                     <b><span lang=ES
                                             style='font-size:9.0pt;line-height:108%;font-family:
 "Arial",sans-serif'>PRIMERA.
-                                            OBJETO DEL CONTRATO</span></b></p>
+                                            OBJETO DEL CONTRATO</span></b>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-right:12.55pt;text-align:justify;line-height:
 108%'>
@@ -369,7 +374,8 @@ font-family:"Arial",sans-serif'>,</span></b><span
                                         consiste en la prestación de servicios especializados de limpieza y
                                         mantenimiento integral, con la finalidad de cumplir con los estándares de
                                         calidad, higiene, desinfección y conservación exigidos por sus clientes, en
-                                        estricto apego a las normas oficiales aplicables. </span></p>
+                                        estricto apego a las normas oficiales aplicables. </span>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-right:12.55pt;text-align:justify;line-height:
 108%'>
@@ -380,14 +386,16 @@ font-family:"Arial",sans-serif'>,</span></b><span
                                         relacionadas con la limpieza, desinfección y mantenimiento de áreas,
                                         superficies, equipos y objetos, en las instalaciones del cliente designado por
                                         “LA EMPRESA” o en cualquier otro centro de trabajo donde se requieran sus
-                                        servicios. </span></p>
+                                        servicios. </span>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-right:12.55pt;text-align:justify;line-height:
 108%'>
                                     <span lang=ES
                                         style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Las
                                         actividades a realizar comprenden, de manera enunciativa mas no limitativa, las
-                                        siguientes:</span></p>
+                                        siguientes:</span>
+                                </p>
 
                                 <p class=MsoBodyText
                                     style='margin-top:0cm;margin-right:12.55pt;margin-bottom:
@@ -497,7 +505,8 @@ font-family:"Arial",sans-serif'>,</span></b><span
                                         puesto que ocupa, pudiendo ser asignadas dentro de cualquiera de las áreas
                                         operativas del cliente, de acuerdo con las necesidades del servicio, siempre
                                         que ello no implique disminución de salario ni cambio de categoría contrarios a
-                                        la Ley Federal del Trabajo.  </span></p>
+                                        la Ley Federal del Trabajo.  </span>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-right:12.55pt;text-align:justify;line-height:
 108%'>
@@ -508,7 +517,8 @@ font-family:"Arial",sans-serif'>,</span></b><span
                                         instrucciones del supervisor designado por “LA EMPRESA” y observando las
                                         medidas de seguridad, higiene y salud establecidas en el centro de trabajo, así
                                         como las normas internas y políticas operativas aplicables en el <b>“Anexo I.
-                                            Perfil del Puesto y Operación del Servicio”</b></span></p>
+                                            Perfil del Puesto y Operación del Servicio”</b></span>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-right:12.55pt;text-align:justify;line-height:
 108%'>
@@ -1469,7 +1479,8 @@ font-family:"Arial",sans-serif'>1.<span
                                             style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                         </span></span><span
                                         style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Comunicados
-                                        relacionados con actividades laborales.</span></p>
+                                        relacionados con actividades laborales.</span>
+                                </p>
 
                                 <p class=MsoBodyText
                                     style='margin-left:36.0pt;text-align:justify;text-indent:
@@ -1480,7 +1491,8 @@ font-family:"Arial",sans-serif'>2.<span
                                         </span></span><span
                                         style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Envío
                                         de evaluaciones y resultados conforme a los “Parámetros de Evaluación y
-                                        Medición Semanal Prosman”.</span></p>
+                                        Medición Semanal Prosman”.</span>
+                                </p>
 
                                 <p class=MsoBodyText
                                     style='margin-left:36.0pt;text-align:justify;text-indent:
@@ -1490,7 +1502,8 @@ font-family:"Arial",sans-serif'>3.<span
                                             style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                         </span></span><span
                                         style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Comunicados
-                                        sobre temas administrativos.</span></p>
+                                        sobre temas administrativos.</span>
+                                </p>
 
                                 <p class=MsoBodyText
                                     style='margin-left:36.0pt;text-align:justify;text-indent:
@@ -1500,7 +1513,8 @@ font-family:"Arial",sans-serif'>4.<span
                                             style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                         </span></span><span
                                         style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Comunicados
-                                        de carácter legal.</span></p>
+                                        de carácter legal.</span>
+                                </p>
 
                                 <p class=MsoBodyText
                                     style='margin-left:36.0pt;text-align:justify;text-indent:
@@ -1510,7 +1524,8 @@ font-family:"Arial",sans-serif'>5.<span
                                             style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                         </span></span><span
                                         style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Cualquier
-                                        otra información relevante para la operatividad de “LA EMPRESA”.</span></p>
+                                        otra información relevante para la operatividad de “LA EMPRESA”.</span>
+                                </p>
 
                                 <p class=MsoBodyText
                                     style='margin-left:36.0pt;text-align:justify;text-indent:
@@ -1520,7 +1535,8 @@ font-family:"Arial",sans-serif'>6.<span
                                             style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                         </span></span><span
                                         style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Otros
-                                        comunicados que “PROSMAN” determine necesarios para la relación laboral.</span></p>
+                                        comunicados que “PROSMAN” determine necesarios para la relación laboral.</span>
+                                </p>
 
                                 <p class=MsoBodyText style='text-align:justify;line-height:108%'><span
                                         style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Para
@@ -1728,7 +1744,8 @@ font-family:"Arial",sans-serif'>&nbsp;</span></b></p>
                                 <p class=MsoBodyText style='margin-right:.15pt;text-align:justify;line-height:
 108%'>
                                     <b><span style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>DÉCIMA
-                                            CUARTA. PRESTACIONES Y RETENCIONES LEGALES </span></b></p>
+                                            CUARTA. PRESTACIONES Y RETENCIONES LEGALES </span></b>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-right:.15pt;text-align:justify;line-height:
 108%'><span
@@ -1819,7 +1836,8 @@ font-family:"Arial",sans-serif'>DÉCIMA QUINTA.
                                 <p class=MsoBodyText style='margin-right:12.3pt;text-align:justify;line-height:
 108%'>
                                     <b><span style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>DÉCIMA
-                                            SEXTA. CÓDIGO DE VESTIMENTA, HIGIENE E IMAGEN</span></b></p>
+                                            SEXTA. CÓDIGO DE VESTIMENTA, HIGIENE E IMAGEN</span></b>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-right:12.3pt;text-align:justify;line-height:
 108%'><span
@@ -2183,7 +2201,8 @@ font-family:"Arial",sans-serif'>En consecuencia, se
                                         través de los medios electrónicos o físicos designados por “LA EMPRESA”. Dichos
                                         reportes serán supervisados por su jefe inmediato y servirán como base para la
                                         evaluación de su desempeño, conforme a lo previsto en la Cláusula Quinta del
-                                        presente contrato.</span></p>
+                                        presente contrato.</span>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-left:42.55pt;text-align:justify;text-indent:
 -14.2pt'>
@@ -2215,7 +2234,8 @@ font-family:"Arial",sans-serif'>y las normas de seguridad
                                         TRABAJADOR” reconoce que el uso indebido o negligente de dichos insumos, que
                                         ocasione daños a las instalaciones, bienes muebles o inmuebles de “EL CLIENTE”,
                                         constituye una falta imputable a su persona, haciéndolo responsable de los
-                                        perjuicios causados.</span></p>
+                                        perjuicios causados.</span>
+                                </p>
 
                                 <p class=MsoBodyText style='text-align:justify'><span
                                         style='font-size:9.0pt;
@@ -2231,7 +2251,8 @@ font-family:"Arial",sans-serif'>Finalmente, “EL/LA
                                     <span style='font-size:9.0pt;font-family:"Arial",sans-serif'>I.<span
                                             style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp; </span></span><span
                                         style='font-size:9.0pt;font-family:"Arial",sans-serif'>La aplicación de medidas
-                                        disciplinarias internas conforme al Reglamento de Trabajo.</span></p>
+                                        disciplinarias internas conforme al Reglamento de Trabajo.</span>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-left:1.0cm;text-align:justify;text-indent:
 -14.15pt'>
@@ -2240,7 +2261,8 @@ font-family:"Arial",sans-serif'>Finalmente, “EL/LA
                                         style='font-size:9.0pt;font-family:"Arial",sans-serif'>La modificación o
                                         descuento proporcional en su nómina conforme al artículo 110, fracción I, de la
                                         Ley Federal del Trabajo, en caso de daños o pérdidas comprobadas atribuibles a
-                                        su conducta.</span></p>
+                                        su conducta.</span>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-left:1.0cm;text-align:justify;text-indent:
 -14.15pt'>
@@ -2248,7 +2270,8 @@ font-family:"Arial",sans-serif'>Finalmente, “EL/LA
                                             style='font:7.0pt "Times New Roman"'>&nbsp; </span></span><span
                                         style='font-size:9.0pt;font-family:"Arial",sans-serif'>La rescisión de la
                                         relación laboral sin responsabilidad para “LA EMPRESA”, en los términos del
-                                        artículo 47 del mismo ordenamiento legal.</span></p>
+                                        artículo 47 del mismo ordenamiento legal.</span>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-right:12.3pt;text-align:justify;line-height:
 108%'><span
@@ -2297,7 +2320,8 @@ font-family:"Arial",sans-serif'>Se considerarán causas de
                                         </span></span><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>El uso
                                         indebido,
                                         incorrecto o negligente de productos químicos, herramientas o equipos de
-                                        limpieza.</span></p>
+                                        limpieza.</span>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-left:1.0cm;text-align:justify;text-indent:
 -18.0pt'>
@@ -2305,7 +2329,8 @@ font-family:"Arial",sans-serif'>Se considerarán causas de
                                             style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                         </span></span><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>El daño,
                                         pérdida o
-                                        deterioro grave de bienes asignados a su uso o resguardo.</span></p>
+                                        deterioro grave de bienes asignados a su uso o resguardo.</span>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-left:1.0cm;text-align:justify;text-indent:
 -18.0pt'>
@@ -2313,7 +2338,8 @@ font-family:"Arial",sans-serif'>Se considerarán causas de
                                             style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                         </span></span><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>La
                                         ejecución de actos
-                                        dolosos o conductas intencionales que generen un perjuicio económico.</span></p>
+                                        dolosos o conductas intencionales que generen un perjuicio económico.</span>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-left:1.0cm;text-align:justify;text-indent:
 -18.0pt'>
@@ -2322,7 +2348,8 @@ font-family:"Arial",sans-serif'>Se considerarán causas de
                                         </span></span><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>El
                                         incumplimiento de
                                         instrucciones básicas de trabajo que tenga como consecuencia un daño material
-                                        comprobable.</span></p>
+                                        comprobable.</span>
+                                </p>
 
                                 <p class=MsoBodyText style='text-align:justify'><span
                                         style='font-size:9.0pt;
@@ -2510,7 +2537,8 @@ font-family:"Arial",sans-serif'>Por lo anterior, queda
                                             style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
                                         style='font-size:9.0pt;font-family:"Arial",sans-serif'>Emergencia personal o
                                         familiar, debidamente justificada y comunicada a su jefe inmediato o al área de
-                                        Recursos Humanos.</span></p>
+                                        Recursos Humanos.</span>
+                                </p>
 
                                 <p class=MsoBodyText style='margin-left:21.3pt;text-align:justify;text-indent:
 -14.2pt'>
@@ -2518,7 +2546,8 @@ font-family:"Arial",sans-serif'>Por lo anterior, queda
                                             style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span><span
                                         style='font-size:9.0pt;font-family:"Arial",sans-serif'>Autorización expresa de
                                         “LA EMPRESA”, cuando el uso del dispositivo sea estrictamente necesario para
-                                        fines operativos, de comunicación interna o de reporte del servicio.</span></p>
+                                        fines operativos, de comunicación interna o de reporte del servicio.</span>
+                                </p>
 
                                 <p class=MsoBodyText style='text-align:justify'><span
                                         style='font-size:9.0pt;
@@ -3010,113 +3039,126 @@ font-family:"Arial",sans-serif'>&nbsp;</span></p>
                                         lang=ES
                                         style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Leído
                                         que fue el presente contrato por las partes, e impuestas de su contenido y
-                                        fuerza legal, lo firman al alcance, en <b>Puebla, pue a</b>, día <b>{{ now()->format('d') }} de
-                                        {{ strtoupper(now()->locale('es')->translatedFormat('F')) }} de
-                                        {{ now()->year }},
+                                        fuerza legal, lo firman al alcance, en <b>Puebla, pue a</b>, día
+                                        <b>{{ now()->format('d') }} de
+                                            {{ strtoupper(now()->locale('es')->translatedFormat('F')) }} de
+                                            {{ now()->year }},
 
-                                        <div class="container my-4">
-                                    <div class="row justify-content-between">
-
-
-                                        <div
-                                            class="col-md-5 text-center p-3 border rounded shadow-sm bg-light d-flex flex-column">
+                                            <div class="container my-4">
+                                                <div class="row justify-content-between">
 
 
-                                            <div class="d-flex align-items-center justify-content-center mb-2"
-                                                style="height: 150px;">
-                                                <img src="{{ asset('img/anexos/firmaOF.png') }}"
-                                                    alt="Firma representante"
-                                                    style="max-height: 100%; max-width: 100%; object-fit: contain;">
-                                            </div>
-
-                                            <hr class="w-50 mx-auto">
-
-                                            <span class="fw-bold d-block">JANETT FLORES ESPINOSA</span>
-                                            <span class="text-muted">Representante Legal</span>
-                                        </div>
+                                                    <div
+                                                        class="col-md-5 text-center p-3 border rounded shadow-sm bg-light d-flex flex-column">
 
 
-                                        <div
-                                            class="col-md-5 text-center p-3 border rounded shadow-sm bg-light d-flex flex-column">
+                                                        <div class="d-flex align-items-center justify-content-center mb-2"
+                                                            style="height: 150px;">
+                                                            <img src="{{ asset('img/anexos/firmaOF.png') }}"
+                                                                alt="Firma representante"
+                                                                style="max-height: 100%; max-width: 100%; object-fit: contain;">
+                                                        </div>
+
+                                                        <hr class="w-50 mx-auto">
+
+                                                        <span class="fw-bold d-block">JANETT FLORES ESPINOSA</span>
+                                                        <span class="text-muted">Representante Legal</span>
+                                                    </div>
 
 
-                                            <div class="d-flex align-items-center justify-content-center mb-2"
-                                                style="height: 150px;">
-                                                <img src="{{ asset('storage/Datos_Colaborador/' . $idColaborador . '/historial/firmas_colaborador/firma_' . $idColaborador . '.png') }}"
-                                                    alt="Firma trabajador"
-                                                    style="max-height: 100%; max-width: 150%; object-fit: contain;">
-                                            </div>
+                                                    <div
+                                                        class="col-md-5 text-center p-3 border rounded shadow-sm bg-light d-flex flex-column">
 
-                                            <hr class="w-50 mx-auto">
 
-                                            <h5 class="fw-bold mb-1 text-uppercase text-dark">
-                                                {{ $nombreCompleto }}
-                                            </h5>
-                                            <span class="text-muted">TRABAJADOR</span>
-                                        </div>
-                                        @if ($contrato->status_contratos90 == 0)
-                                            <div class="alert alert-primary text-center p-4 my-4">
-                                                <strong>¡Proceso completado!</strong><br>
+                                                        <div class="d-flex align-items-center justify-content-center mb-2"
+                                                            style="height: 150px;">
+                                                            <img src="{{ asset('storage/Datos_Colaborador/' . $idColaborador . '/historial/firmas_colaborador/firma_' . $idColaborador . '.png') }}"
+                                                                alt="Firma trabajador"
+                                                                style="max-height: 100%; max-width: 150%; object-fit: contain;">
+                                                        </div>
 
-                                                @if (session()->has('success'))
-                                                    {{ session('success') }}
-                                                @else
-                                                    Has aceptado correctamente tu contrato digital.
-                                                @endif
-                                            </div>
-                                        @endif
+                                                        <hr class="w-50 mx-auto">
 
-                                        @if ($estatus_contratoDigital == 1)
-                                            <div class="container m-4">
-                                                <div
-                                                    class="d-flex justify-content-center align-items-center mb-3 me-3 mt-4">
-                                                    <form action="{{ route('contrato.aceptar') }}" method="POST">
-                                                        @csrf
-                                                        <button class="btn btn-primary">
-                                                            Acepto los términos y condiciones del Contrato Digital
-                                                        </button>
-                                                    </form>
+                                                        <h5 class="fw-bold mb-1 text-uppercase text-dark">
+                                                            {{ $nombreCompleto }}
+                                                        </h5>
+                                                        <span class="text-muted">TRABAJADOR</span>
+                                                    </div>
+                                                    @if ($contrato->status_contratos90 == 0)
+                                                        <div class="alert alert-primary text-center p-4 my-4">
+                                                            <strong>¡Proceso completado!</strong><br>
+
+                                                            @if (session()->has('success'))
+                                                                {{ session('success') }}
+                                                            @else
+                                                                Has aceptado correctamente tu contrato digital.
+                                                            @endif
+                                                        </div>
+                                                    @endif
+
+                                                    @if ($estatus_contratoDigital == 1)
+                                                        <div class="container m-4">
+                                                            <div
+                                                                class="d-flex justify-content-center align-items-center mb-3 me-3 mt-4">
+                                                                <form action="{{ route('contrato.aceptar') }}"
+                                                                    method="POST">
+                                                                    @csrf
+
+                                                                    <input type="hidden" name="tipo_contrato"
+                                                                        value="90">
+
+                                                                    <button type="submit" class="btn btn-primary">
+                                                                        Acepto los términos y condiciones del Contrato
+                                                                        Digital
+                                                                    </button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    @endif
+
                                                 </div>
+
+                                                <p class="MsoBodyText">
+                                                    <b><span lang="ES"
+                                                            style="font-size: 9pt; font-family: &quot;Arial&quot;, sans-serif">&nbsp;</span></b>
+                                                </p>
+
+                                                <p class="MsoBodyText">
+                                                    <b><span lang="ES"
+                                                            style="font-size: 9pt; font-family: &quot;Arial&quot;, sans-serif">&nbsp;</span></b>
+                                                </p>
+
+                                                <p class="MsoBodyText" style="margin-top: 9.8pt">
+                                                    <b><span lang="ES"
+                                                            style="font-size: 9pt; font-family: &quot;Arial&quot;, sans-serif">&nbsp;</span></b>
+                                                </p>
+
+
+
                                             </div>
-                                        @endif
-                                    </div>
+                                            <p class=MsoNormal><b><span lang=ES
+                                                        style='font-size:9.0pt;font-family:"Arial",sans-serif'> </span></b>
+                                            </p>
 
-                                    <p class="MsoBodyText">
-                                        <b><span lang="ES"
-                                                style="font-size: 9pt; font-family: &quot;Arial&quot;, sans-serif">&nbsp;</span></b>
-                                    </p>
+                                            <p class=MsoBodyText style='text-align:justify'><span
+                                                    style='font-size:9.0pt;
+font-family:"Arial",sans-serif'>&nbsp;</span>
+                                            </p>
 
-                                    <p class="MsoBodyText">
-                                        <b><span lang="ES"
-                                                style="font-size: 9pt; font-family: &quot;Arial&quot;, sans-serif">&nbsp;</span></b>
-                                    </p>
+                                            <p class=MsoBodyText style='text-align:justify'><span
+                                                    style='font-size:9.0pt;
+font-family:"Arial",sans-serif'>&nbsp;</span>
+                                            </p>
 
-                                    <p class="MsoBodyText" style="margin-top: 9.8pt">
-                                        <b><span lang="ES"
-                                                style="font-size: 9pt; font-family: &quot;Arial&quot;, sans-serif">&nbsp;</span></b>
-                                    </p>
+                                            <p class=MsoBodyText style='text-align:justify'><span
+                                                    style='font-size:9.0pt;
+font-family:"Arial",sans-serif'>&nbsp;</span>
+                                            </p>
 
-
-
-                                </div>
-                                <p class=MsoNormal><b><span lang=ES
-                                            style='font-size:9.0pt;font-family:"Arial",sans-serif'> </span></b></p>
-
-                                <p class=MsoBodyText style='text-align:justify'><span
-                                        style='font-size:9.0pt;
-font-family:"Arial",sans-serif'>&nbsp;</span></p>
-
-                                <p class=MsoBodyText style='text-align:justify'><span
-                                        style='font-size:9.0pt;
-font-family:"Arial",sans-serif'>&nbsp;</span></p>
-
-                                <p class=MsoBodyText style='text-align:justify'><span
-                                        style='font-size:9.0pt;
-font-family:"Arial",sans-serif'>&nbsp;</span></p>
-
-                                <p class=MsoBodyText style='text-align:justify'><span
-                                        style='font-size:9.0pt;
-font-family:"Arial",sans-serif'>&nbsp;</span></p>
+                                            <p class=MsoBodyText style='text-align:justify'><span
+                                                    style='font-size:9.0pt;
+font-family:"Arial",sans-serif'>&nbsp;</span>
+                                            </p>
 
                             </div>
 
