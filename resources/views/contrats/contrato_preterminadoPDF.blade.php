@@ -74,14 +74,12 @@ letter-spacing:-.1pt'>DECLARACIONES</span></h2>
                                 style='font-size:
 9.0pt;font-family:"Arial",sans-serif'>&nbsp;</span></p>
 
-                        <p class=MsoListParagraph
-                            style='margin-left:42.55pt;text-indent:-42.55pt;
-line-height:108%'><span lang=ES
-                                style='font-size:9.0pt;line-height:108%;
+                        <p class=MsoListParagraph style='margin-left:42.55pt;text-indent:-42.55pt;
+line-height:108%'>
+                            <span lang=ES style='font-size:9.0pt;line-height:108%;
 font-family:"Arial",sans-serif'><span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                </span>I.<span
-                                    style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                </span>I.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span></span><span lang=ES
                                 style='font-size:9.0pt;line-height:108%;font-family:
 "Arial",sans-serif'>Que es una
@@ -93,8 +91,7 @@ font-family:"Arial",sans-serif'><span
                             style='margin-top:0cm;margin-right:12.25pt;
 margin-bottom:0cm;margin-left:42.55pt;margin-bottom:.0001pt;text-indent:-42.55pt;
 line-height:108%'>
-                            <span lang=ES
-                                style='font-size:9.0pt;line-height:108%;
+                            <span lang=ES style='font-size:9.0pt;line-height:108%;
 font-family:"Arial",sans-serif'><span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span>II.<span
@@ -112,10 +109,9 @@ font-family:"Arial",sans-serif'><span
                                 en forma <span style='letter-spacing:-.1pt'>alguna.</span></span>
                         </p>
 
-                        <p class=MsoListParagraph
-                            style='margin-left:42.55pt;text-indent:-42.55pt;
-line-height:108%'><span lang=ES
-                                style='font-size:9.0pt;line-height:108%;
+                        <p class=MsoListParagraph style='margin-left:42.55pt;text-indent:-42.55pt;
+line-height:108%'>
+                            <span lang=ES style='font-size:9.0pt;line-height:108%;
 font-family:"Arial",sans-serif'><span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span>III.<span
@@ -143,12 +139,10 @@ font-family:"Arial",sans-serif'><span
                             style='margin-top:0cm;margin-right:12.25pt;
 margin-bottom:0cm;margin-left:42.55pt;margin-bottom:.0001pt;text-indent:-42.55pt;
 line-height:108%'>
-                            <span lang=ES
-                                style='font-size:9.0pt;line-height:108%;
+                            <span lang=ES style='font-size:9.0pt;line-height:108%;
 font-family:"Arial",sans-serif'><span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                </span>I.<span
-                                    style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                </span>I.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span></span><span lang=ES
                                 style='font-size:9.0pt;line-height:108%;font-family:
 "Arial",sans-serif'>Que es una
@@ -156,14 +150,13 @@ font-family:"Arial",sans-serif'><span
                                 física en pleno ejercicio de sus
                                 derechos y legalmente capacitada para celebrar este contrato, de nacionalidad
                                 mexicana,
-                                estado civil <b>Soltero(a)</b>, con edad de <b><span style='color:#EE0000'
+                                estado civil <b>Concubinato</b>, con edad de <b><span style='color:#EE0000'
                                         id="edad"> {{ $edad }}</span>
                                 </b>años, a la fecha de firma del presente contrato, género <b><span
                                         style='color:#EE0000' id="genero">{{ $Sexo }}</span></b> con
                                 Clave Única de
                                 Registro de
-                                Población <b><span style='color:#EE0000'
-                                        id="curp">{{ $claveLector }}</span></b>,
+                                Población <b><span style='color:#EE0000' id="curp">{{ $claveLector }}</span></b>,
                                 con
                                 domicilio particular en <b><span style='color:#EE0000'
                                         id="domicilio">{{ $domicilio }}</span></b>
@@ -176,8 +169,7 @@ font-family:"Arial",sans-serif'><span
                             style='margin-top:.1pt;margin-right:12.6pt;
 margin-bottom:0cm;margin-left:42.55pt;margin-bottom:.0001pt;text-indent:-42.55pt;
 line-height:108%'>
-                            <span lang=ES
-                                style='font-size:9.0pt;line-height:108%;
+                            <span lang=ES style='font-size:9.0pt;line-height:108%;
 font-family:"Arial",sans-serif'><span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span>II.<span
@@ -202,8 +194,7 @@ font-family:"Arial",sans-serif'><span
                             style='margin-top:.1pt;margin-right:12.6pt;
 margin-bottom:0cm;margin-left:42.55pt;margin-bottom:.0001pt;text-indent:-42.55pt;
 line-height:108%'>
-                            <span lang=ES
-                                style='font-size:9.0pt;line-height:108%;
+                            <span lang=ES style='font-size:9.0pt;line-height:108%;
 font-family:"Arial",sans-serif'><span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span>III.<span
@@ -218,10 +209,9 @@ font-family:"Arial",sans-serif'><span
                                         style='letter-spacing:-.1pt'>Medico”.</span></b></span>
                         </p>
 
-                        <p class=MsoListParagraph
-                            style='margin-left:42.55pt;text-indent:-42.55pt;
-line-height:108%'><span lang=ES
-                                style='font-size:9.0pt;line-height:108%;
+                        <p class=MsoListParagraph style='margin-left:42.55pt;text-indent:-42.55pt;
+line-height:108%'>
+                            <span lang=ES style='font-size:9.0pt;line-height:108%;
 font-family:"Arial",sans-serif'><span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span>IV.<span
@@ -233,14 +223,12 @@ font-family:"Arial",sans-serif'><span
                                 capacidad física y aptitudes necesarias
                                 para desempeñar las funciones laborales materia del presente contrato.</span></p>
 
-                        <p class=MsoListParagraph
-                            style='margin-left:42.55pt;text-indent:-42.55pt;
-line-height:108%'><span lang=ES
-                                style='font-size:9.0pt;line-height:108%;
+                        <p class=MsoListParagraph style='margin-left:42.55pt;text-indent:-42.55pt;
+line-height:108%'>
+                            <span lang=ES style='font-size:9.0pt;line-height:108%;
 font-family:"Arial",sans-serif'><span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                </span>V.<span
-                                    style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                </span>V.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span></span><span lang=ES
                                 style='font-size:9.0pt;line-height:108%;font-family:
 "Arial",sans-serif'>Estar de
@@ -250,10 +238,9 @@ font-family:"Arial",sans-serif'><span
                                 reglamento interno de trabajo manifestando el libre y pleno consentimiento que
                                 se expresa en este acto.</span></p>
 
-                        <p class=MsoListParagraph
-                            style='margin-left:42.55pt;text-indent:-42.55pt;
-line-height:108%'><span lang=ES
-                                style='font-size:9.0pt;line-height:108%;
+                        <p class=MsoListParagraph style='margin-left:42.55pt;text-indent:-42.55pt;
+line-height:108%'>
+                            <span lang=ES style='font-size:9.0pt;line-height:108%;
 font-family:"Arial",sans-serif'><span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span>VI.<span
@@ -271,9 +258,9 @@ font-family:"Arial",sans-serif'><span
                                     podrá proceder a descontar vía nomina dicho monto, sin previo aviso bajo su
                                     completa responsabilidad. </span></span></p>
 
-                        <p class=MsoListParagraph
-                            style='margin-left:42.55pt;text-indent:-42.55pt;
-line-height:108%'><span lang=ES
+                        <p class=MsoListParagraph style='margin-left:42.55pt;text-indent:-42.55pt;
+line-height:108%'>
+                            <span lang=ES
                                 style='font-size:9.0pt;line-height:108%;
 font-family:"Arial",sans-serif'><span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -366,8 +353,7 @@ font-family:"Arial",sans-serif'>,</span></b><span
 
                         <p class=MsoBodyText style='margin-right:12.55pt;text-align:justify;line-height:
 108%'>
-                            <span lang=ES
-                                style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>“LA
+                            <span lang=ES style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>“LA
                                 EMPRESA”, SERVICIOS E INSUMOS PROSMAN, S.A. DE C.V., es una persona moral
                                 legalmente constituida conforme a las leyes mexicanas, cuya actividad principal
                                 consiste en la prestación de servicios especializados de limpieza y
@@ -378,8 +364,7 @@ font-family:"Arial",sans-serif'>,</span></b><span
 
                         <p class=MsoBodyText style='margin-right:12.55pt;text-align:justify;line-height:
 108%'>
-                            <span lang=ES
-                                style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>En
+                            <span lang=ES style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>En
                                 virtud de ello, “EL/LA TRABAJADOR/A” se obliga a prestar sus servicios
                                 personales subordinados a favor de “LA EMPRESA”, desempeñando funciones
                                 relacionadas con la limpieza, desinfección y mantenimiento de áreas,
@@ -390,8 +375,7 @@ font-family:"Arial",sans-serif'>,</span></b><span
 
                         <p class=MsoBodyText style='margin-right:12.55pt;text-align:justify;line-height:
 108%'>
-                            <span lang=ES
-                                style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Las
+                            <span lang=ES style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Las
                                 actividades a realizar comprenden, de manera enunciativa mas no limitativa, las
                                 siguientes:</span>
                         </p>
@@ -613,8 +597,7 @@ font-family:"Arial",sans-serif'>El desempeño de sus
 font-family:"Arial",sans-serif'>“Anexo I. Perfil del
                                     Puesto y
                                     Operación del
-                                    Servicio”</span></b><span
-                                style='font-size:9.0pt;font-family:"Arial",sans-serif'>
+                                    Servicio”</span></b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>
                                 y <b>Anexo V “Reglamento Interior del Trabajo”, </b>los cuales forman parte
                                 integrante del presente contrato y que “EL/LA TRABAJADOR/A” declara conocer y
                                 aceptar en su totalidad, obligándose a cumplir con lo dispuesto en ellos desde
@@ -769,8 +752,7 @@ line-height:108%;font-family:"Arial",sans-serif'> por obra
 -18.0pt'>
                             <span style='font-size:9.0pt;font-family:Symbol'>·<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                </span></span><b><span
-                                    style='font-size:9.0pt;font-family:"Arial",sans-serif'>Rescisión
+                                </span></span><b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>Rescisión
                                     por Causales Legales: </span></b><span
                                 style='font-size:9.0pt;font-family:"Arial",sans-serif'>“LA
                                 EMPRESA” podrá rescindir la relación laboral en cualquier momento durante la
@@ -1121,8 +1103,7 @@ font-family:"Arial",sans-serif'>El contrato podrá darse por
 
                         <p class=MsoBodyText style='margin-left:36.0pt;text-indent:-18.0pt;line-height:
 108%'><span
-                                lang=ES
-                                style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>a.<span
+                                lang=ES style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>a.<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span></span><span lang=ES
                                 style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Adaptabilidad
@@ -1130,8 +1111,7 @@ font-family:"Arial",sans-serif'>El contrato podrá darse por
 
                         <p class=MsoBodyText style='margin-left:36.0pt;text-indent:-18.0pt;line-height:
 108%'><span
-                                lang=ES
-                                style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>b.<span
+                                lang=ES style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>b.<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span></span><span lang=ES
                                 style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Capacidad
@@ -1139,8 +1119,7 @@ font-family:"Arial",sans-serif'>El contrato podrá darse por
 
                         <p class=MsoBodyText style='margin-left:36.0pt;text-indent:-18.0pt;line-height:
 108%'><span
-                                lang=ES
-                                style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>c.<span
+                                lang=ES style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>c.<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span></span><span lang=ES
                                 style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Conducta
@@ -1148,8 +1127,7 @@ font-family:"Arial",sans-serif'>El contrato podrá darse por
 
                         <p class=MsoBodyText style='margin-left:36.0pt;text-indent:-18.0pt;line-height:
 108%'><span
-                                lang=ES
-                                style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>d.<span
+                                lang=ES style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>d.<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span></span><span lang=ES
                                 style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Dedicación
@@ -1158,8 +1136,7 @@ font-family:"Arial",sans-serif'>El contrato podrá darse por
 
                         <p class=MsoBodyText style='margin-left:36.0pt;text-indent:-18.0pt;line-height:
 108%'><span
-                                lang=ES
-                                style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>e.<span
+                                lang=ES style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>e.<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span></span><span lang=ES
                                 style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Honestidad,
@@ -1188,14 +1165,14 @@ font-family:"Arial",sans-serif'>&nbsp;</span></b></p>
 -17.9pt'>
                             <span style='font-size:9.0pt;font-family:"Arial",sans-serif'>1.<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
-                                </span></span><b><span
-                                    style='font-size:9.0pt;font-family:"Arial",sans-serif'>Jornada Ordinaria:
+                                </span></span><b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>Jornada
+                                    Ordinaria:
                                 </span></b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>“LA
                                 EMPRESA”
                                 establece
                                 que la jornada laboral de “EL/LA TRABAJADOR/A” será de 48 (cuarenta y ocho)
-                                horas semanales, distribuidas conforme al horario asignado en el </span><b><span
-                                    lang=ES style='font-size:9.0pt;font-family:"Arial",sans-serif'>“Anexo I. Perfil
+                                horas semanales, distribuidas conforme al horario asignado en el </span><b><span lang=ES
+                                    style='font-size:9.0pt;font-family:"Arial",sans-serif'>“Anexo I. Perfil
                                     del Puesto y Operación del Servicio”. </span></b><span
                                 style='font-size:9.0pt;
 font-family:"Arial",sans-serif'>El horario es obligatorio,
@@ -1212,8 +1189,7 @@ font-family:"Arial",sans-serif'>El horario es obligatorio,
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span></span><b><span
                                     style='font-size:9.0pt;font-family:"Arial",sans-serif'>Distribución y Cambio de
-                                    Turno: </span></b><span
-                                style='font-size:9.0pt;font-family:"Arial",sans-serif'>“LA
+                                    Turno: </span></b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>“LA
                                 EMPRESA” queda facultada para distribuir, modificar o alternar la jornada
                                 laboral entre turnos diurnos, según sus necesidades operativas, sin que en
                                 ningún caso se exceda la jornada máxima legal prevista por la Ley Federal del
@@ -1235,8 +1211,8 @@ font-family:"Arial",sans-serif'>El horario es obligatorio,
 -17.9pt'>
                             <span style='font-size:9.0pt;font-family:"Arial",sans-serif'>3.<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
-                                </span></span><b><span
-                                    style='font-size:9.0pt;font-family:"Arial",sans-serif'>Tiempo de Alimentación:
+                                </span></span><b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>Tiempo de
+                                    Alimentación:
                                 </span></b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>Durante la
                                 jornada
                                 laboral, “EL/LA TRABAJADOR/A” tendrá un tiempo de treinta (30) minutos para
@@ -1250,8 +1226,8 @@ font-family:"Arial",sans-serif'>El horario es obligatorio,
 -17.9pt'>
                             <span style='font-size:9.0pt;font-family:"Arial",sans-serif'>4.<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
-                                </span></span><b><span
-                                    style='font-size:9.0pt;font-family:"Arial",sans-serif'>Registro de Asistencia:
+                                </span></span><b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>Registro
+                                    de Asistencia:
                                 </span></b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>“EL/LA
                                 TRABAJADOR/A”
                                 deberá registrar su asistencia diariamente mediante el rol designado por su
@@ -1312,10 +1288,9 @@ font-family:"Arial",sans-serif'>NOVENA. DESCANSOS
                             <span style='font-size:9.0pt;font-family:"Arial",sans-serif'><span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp; </span>I.<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                </span></span><b><span
-                                    style='font-size:9.0pt;font-family:"Arial",sans-serif'>Descanso
-                                    Semanal:</span></b><span
-                                style='font-size:9.0pt;font-family:"Arial",sans-serif'> Por
+                                </span></span><b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>Descanso
+                                    Semanal:</span></b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>
+                                Por
                                 cada seis (6) días
                                 laborados, “EL/LA TRABAJADOR/A” tendrá derecho a un (1) día de descanso semanal
                                 remunerado, con el pago íntegro de su salario correspondiente.</span>
@@ -1329,8 +1304,7 @@ font-family:"Arial",sans-serif'>NOVENA. DESCANSOS
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span>II.<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                 </span></span><b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>Días
-                                    Festivos:</span></b><span
-                                style='font-size:9.0pt;font-family:"Arial",sans-serif'>
+                                    Festivos:</span></b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>
                                 “EL/LA TRABAJADOR/A”
                                 también disfrutará de descanso con pago íntegro en los días señalados en el
                                 artículo 74 de la Ley Federal del Trabajo, siempre que corresponda a la jornada
@@ -1344,8 +1318,7 @@ font-family:"Arial",sans-serif'>NOVENA. DESCANSOS
                             <span style='font-size:9.0pt;font-family:"Arial",sans-serif'><span
                                     style='font:7.0pt "Times New Roman"'>&nbsp; </span>III.<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                </span></span><b><span
-                                    style='font-size:9.0pt;font-family:"Arial",sans-serif'>Descuento
+                                </span></span><b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>Descuento
                                     por Faltas o Incumplimiento</span></b><span
                                 style='font-size:9.0pt;font-family:
 "Arial",sans-serif'>: En caso de que “EL/LA
@@ -1384,8 +1357,7 @@ font-family:"Arial",sans-serif'>&nbsp;</span></b></p>
                                 style='font-size:9.0pt;
 font-family:"Arial",sans-serif'>&nbsp;</span></p>
 
-                        <p class=MsoBodyText><b><span
-                                    style='font-size:9.0pt;font-family:"Arial",sans-serif'>DÉCIMA.
+                        <p class=MsoBodyText><b><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>DÉCIMA.
                                 </span></b><b><span lang=ES
                                     style='font-size:9.0pt;font-family:"Arial",sans-serif'>REGISTRO
                                     DIGITAL DE ASISTENCIA Y USO DE HERRAMIENTAS TECNOLÓGICAS</span></b></p>
@@ -1662,8 +1634,8 @@ font-family:"Arial",sans-serif'>&nbsp;</span></b></p>
 -18.0pt'>
                             <span style='font-size:9.0pt;font-family:"Arial",sans-serif'>5.<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;
-                                </span></span><span
-                                style='font-size:9.0pt;font-family:"Arial",sans-serif'>Cualquier otra finalidad
+                                </span></span><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>Cualquier
+                                otra finalidad
                                 estrictamente relacionada con la relación laboral y la correcta prestación de
                                 servicios a clientes.</span>
                         </p>
@@ -1700,8 +1672,7 @@ font-family:"Arial",sans-serif'>&nbsp;</span></b></p>
 -21.3pt'>
                             <span style='font-size:10.0pt;font-family:Symbol'>·<span
                                     style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                </span></span><span
-                                style='font-size:9.0pt;font-family:"Arial",sans-serif'>Cancelación:
+                                </span></span><span style='font-size:9.0pt;font-family:"Arial",sans-serif'>Cancelación:
                                 Solicitar la eliminación de sus datos cuando la relación laboral se dé por
                                 concluida.</span>
                         </p>
@@ -1777,8 +1748,7 @@ font-family:"Arial",sans-serif'>&nbsp;</span></b></p>
 
                         <p class=MsoBodyText style='margin-right:12.25pt;text-align:justify;line-height:
 108%'>
-                            <span
-                                style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>&nbsp;</span>
+                            <span style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>&nbsp;</span>
                         </p>
 
                         <p class=MsoBodyText style='margin-top:1.0pt'><b><span
@@ -2856,8 +2826,7 @@ font-family:"Arial",sans-serif'>Asimismo, “LA EMPRESA”
                                 TRABAJADOR” la posibilidad de reubicación en otro centro de trabajo o con otro
                                 cliente dentro de la misma ciudad o localidad, siempre que existan plazas
                                 vacantes compatibles con su perfil, experiencia y nivel de desempeño, conforme
-                                al </span><b><span lang=ES
-                                    style='font-size:9.0pt;font-family:"Arial",sans-serif'>Anexo
+                                al </span><b><span lang=ES style='font-size:9.0pt;font-family:"Arial",sans-serif'>Anexo
                                     I. “Perfil del Puesto y Operación del Servicio”, </span></b><span
                                 style='font-size:9.0pt;font-family:"Arial",sans-serif'>y las políticas internas
                                 de reclutamiento. En caso de aceptar la reubicación, “EL TRABAJADOR” deberá
@@ -3035,8 +3004,7 @@ font-family:"Arial",sans-serif'>&nbsp;</span></p>
 
                         <p class=MsoBodyText style='margin-right:.15pt;text-align:justify;line-height:
 108%'><span
-                                lang=ES
-                                style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Leído
+                                lang=ES style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Leído
                                 que fue el presente contrato por las partes, e impuestas de su contenido y
                                 fuerza legal, lo firman al alcance, en <b>Puebla, pue a</b>, día
                                 <b>{{ now()->format('d') }} de
@@ -3051,12 +3019,10 @@ font-family:"Arial",sans-serif'>&nbsp;</span></p>
                                                 class="col-md-5 text-center p-3 border rounded shadow-sm bg-light d-flex flex-column">
 
 
-                                                <div class="d-flex align-items-center justify-content-center mb-2"
-                                                    style="height: 150px;">
-                                                    <img src="{{ asset('img/anexos/firmaOF.png') }}"
-                                                        alt="Firma representante"
-                                                        style="max-height: 100%; max-width: 100%; object-fit: contain;">
-                                                </div>
+                                                <img src="{{ public_path('img/anexos/firmaOF.png') }}"
+                                                    alt="Firma representante"
+                                                    style="max-height: 100%; max-width: 100%; object-fit: contain;">
+
 
                                                 <hr class="w-50 mx-auto">
 
@@ -3069,51 +3035,21 @@ font-family:"Arial",sans-serif'>&nbsp;</span></p>
                                                 class="col-md-5 text-center p-3 border rounded shadow-sm bg-light d-flex flex-column">
 
 
-                                                <div class="d-flex align-items-center justify-content-center mb-2"
-                                                    style="height: 150px;">
-                                                    <img src="{{ asset('storage/Datos_Colaborador/' . $idColaborador . '/historial/firmas_colaborador/firma_' . $idColaborador . '.png') }}"
-                                                        alt="Firma trabajador"
-                                                        style="max-height: 100%; max-width: 150%; object-fit: contain;">
-                                                </div>
+                                                <img src="{{ public_path('storage/Datos_Colaborador/' . $idColaborador . '/historial/firmas_colaborador/firma_' . $idColaborador . '.png') }}"
+                                                    alt="Firma trabajador"
+                                                    style="max-height: 40%; max-width: 70%; object-fit: contain;">
 
-                                                <hr class="w-50 mx-auto">
+                                                    
+
+                                                <hr class="w-30 mx-auto">
 
                                                 <h5 class="fw-bold mb-1 text-uppercase text-dark">
                                                     {{ $nombreCompleto }}
                                                 </h5>
                                                 <span class="text-muted">TRABAJADOR</span>
                                             </div>
-                                            @if ($contrato->status_contratos90 == 0)
-                                            <div class="alert alert-primary text-center p-4 my-4">
-                                                <strong>¡Proceso completado!</strong><br>
 
-                                                @if (session()->has('success'))
-                                                {{ session('success') }}
-                                                @else
-                                                Has aceptado correctamente tu contrato digital.
-                                                @endif
-                                            </div>
-                                            @endif
 
-                                            @if ($estatus_contratoDigital == 1)
-                                            <div class="container m-4">
-                                                <div
-                                                    class="d-flex justify-content-center align-items-center mb-3 me-3 mt-4">
-                                                    <form action="{{ route('contrato.aceptar') }}"
-                                                        method="POST">
-                                                        @csrf
-
-                                                        <input type="hidden" name="tipo_contrato"
-                                                            value="90">
-
-                                                        <button type="submit" class="btn btn-primary">
-                                                            Acepto los términos y condiciones del Contrato
-                                                            Digital
-                                                        </button>
-                                                    </form>
-                                                </div>
-                                            </div>
-                                            @endif
 
                                         </div>
 
@@ -3135,31 +3071,14 @@ font-family:"Arial",sans-serif'>&nbsp;</span></p>
 
 
                                     </div>
-                                    <p class=MsoNormal><b><span lang=ES
-                                                style='font-size:9.0pt;font-family:"Arial",sans-serif'> </span></b>
-                                    </p>
-
-                                    <p class=MsoBodyText style='text-align:justify'><span
-                                            style='font-size:9.0pt;
-font-family:"Arial",sans-serif'>&nbsp;</span>
-                                    </p>
-
-                                    <p class=MsoBodyText style='text-align:justify'><span
-                                            style='font-size:9.0pt;
-font-family:"Arial",sans-serif'>&nbsp;</span>
-                                    </p>
-
-                                    <p class=MsoBodyText style='text-align:justify'><span
-                                            style='font-size:9.0pt;
-font-family:"Arial",sans-serif'>&nbsp;</span>
-                                    </p>
-
-                                    <p class=MsoBodyText style='text-align:justify'><span
-                                            style='font-size:9.0pt;
-font-family:"Arial",sans-serif'>&nbsp;</span>
-                                    </p>
-
                     </div>
+            </div>
+        </div>
+    </div>
 
-                </body>
-                @endsection
+
+
+
+
+
+    </div>
