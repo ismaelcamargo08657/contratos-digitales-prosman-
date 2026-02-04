@@ -156,7 +156,7 @@ font-family:"Arial",sans-serif'><span
                                         style='color:#EE0000' id="genero">{{ $Sexo }}</span></b> con
                                 Clave Única de
                                 Registro de
-                                Población <b><span style='color:#EE0000' id="curp">{{ $claveLector }}</span></b>,
+                                Población <b><span style='color:#EE0000' id="curp">{{ $curp }}</span></b>,
                                 con
                                 domicilio particular en <b><span style='color:#EE0000'
                                         id="domicilio">{{ $domicilio }}</span></b>

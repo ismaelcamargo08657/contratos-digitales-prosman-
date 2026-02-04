@@ -24,6 +24,7 @@ class PdfController extends Controller
                 col.Colonia,
                 comp.Puesto,
                 comp.RFC,
+                comp.CURP,
                 comp.Emergencia_Nombre,
                 comp.Fecha_Ingreso
             FROM nxgcommx_intranet_cya.colaborador col
@@ -89,6 +90,7 @@ class PdfController extends Controller
             'claveLector' => $contrato->clave_lector,
             'domicilio' => $domicilio,
             'rfc' => $data->RFC,
+              'curp' => $data->CURP,
             'beneficiario' => $data->Emergencia_Nombre,
             'email' => $data->Email,
              'estado_civil' => $contrato->estado_civil ?? 'NO DEFINIDO',

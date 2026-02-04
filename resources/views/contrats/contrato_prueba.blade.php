@@ -215,7 +215,7 @@
                                         fecha de firma del presente contrato, género
                                         <b><span style="color: #ee0000" id="genero"> {{ $Sexo }} </span></b> con
                                         Clave Única de Registro de Población
-                                        <b><span style="color: #ee0000" id="curp"> {{ $claveLector }}</span></b>, con
+                                        <b><span style="color: #ee0000" id="curp"> {{ $curp }}</span></b>, con
                                         domicilio particular en
                                         <b><span style="color: #ee0000" id="domicilio"> {{ $domicilio }}</span></b> y con
                                         Registro Federal de Contribuyentes
