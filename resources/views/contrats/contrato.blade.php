@@ -157,7 +157,7 @@ font-family:"Arial",sans-serif'><span
                                         física en pleno ejercicio de sus
                                         derechos y legalmente capacitada para celebrar este contrato, de nacionalidad
                                         mexicana,
-                                        estado civil <b>Soltero(a)</b>, con edad de <b><span style='color:#EE0000'
+                                        estado civil <b> {{ $estado_civil }}</span></b>, con edad de <b><span style='color:#EE0000'
                                                 id="edad"> {{ $edad }}</span>
                                         </b>años, a la fecha de firma del presente contrato, género <b><span
                                                 style='color:#EE0000' id="genero">{{ $Sexo }}</span></b> con

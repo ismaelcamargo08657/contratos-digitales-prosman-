@@ -91,6 +91,7 @@ class PdfController extends Controller
             'rfc' => $data->RFC,
             'beneficiario' => $data->Emergencia_Nombre,
             'email' => $data->Email,
+             'estado_civil' => $contrato->estado_civil ?? 'NO DEFINIDO',
             'fechaIngreso' => $fechaIngreso,
             'fechaFinContrato' => $fechaFinContrato
         ]);

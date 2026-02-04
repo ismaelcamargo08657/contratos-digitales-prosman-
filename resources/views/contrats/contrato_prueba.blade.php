@@ -209,7 +209,7 @@
           ">Que
                                         es una persona física en pleno ejercicio de sus derechos y
                                         legalmente capacitada para celebrar este contrato, de nacionalidad
-                                        mexicana, estado civil <b>Soltero(a)</b>, con edad de
+                                        mexicana, estado civil <b>{{ $estado_civil }}</b>, con edad de
                                         <b><span style="color: #ee0000" id="edad"> {{ $edad }} </span>
                                         </b>años, a la
                                         fecha de firma del presente contrato, género
