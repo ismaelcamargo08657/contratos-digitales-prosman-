@@ -37,9 +37,10 @@ class Paso2ContratacionController extends Controller
 
         $eventoContrato = TeamworkEvento::where('colaborador_id', $idUsuario)
             ->where('tipo_actividad', 'contratos')
-            ->where('departamento', 'Operacion_CYA')
+            ->whereIn('departamento', ['Operacion_CYA', 'UNID_LIMPIEZA'])
             ->orderByDesc('created_at')
             ->first();
+
 
 
 

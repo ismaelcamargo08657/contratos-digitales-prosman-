@@ -82,7 +82,7 @@
 
 
                           
-                              @if ($tipoContrato === 90 && $contrato && $contrato->status_ine == 0 && $contrato->status_firma == 0)
+                             @if ($tipoContrato === 90 && $contrato && $contrato->status_ine == 0 && $contrato->status_firma == 0)
                                 <div class="col-md-3">
                                     <div class="card shadow-sm text-center p-3 h-100 card-step">
                                         <i class="fa-solid fa-file-contract fa-2x mb-2"></i>
@@ -103,7 +103,6 @@
                                     </div>
                                 </div>
                             @endif
-                       
 
 
 
