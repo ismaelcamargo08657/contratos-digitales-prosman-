@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 
 class INEController extends Controller
 {
@@ -44,14 +46,26 @@ class INEController extends Controller
                 }
             }
 
-            $request->file('ine_anverso')->storeAs(
-                $folder,
-                "ine_anverso_{$id}." . $request->file('ine_anverso')->getClientOriginalExtension()
+           $manager = new ImageManager(new Driver());
+
+            
+            $anverso = $manager->read($request->file('ine_anverso'))
+                ->orient()
+                ->toJpeg(85);
+
+            Storage::put(
+                "$folder/ine_anverso_{$id}.jpg",
+                (string) $anverso
             );
 
-            $request->file('ine_reverso')->storeAs(
-                $folder,
-                "ine_reverso_{$id}." . $request->file('ine_reverso')->getClientOriginalExtension()
+           
+            $reverso = $manager->read($request->file('ine_reverso'))
+                ->orient()
+                ->toJpeg(85);
+
+            Storage::put(
+                "$folder/ine_reverso_{$id}.jpg",
+                (string) $reverso
             );
 
             \DB::table('contratos')
