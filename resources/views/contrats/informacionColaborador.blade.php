@@ -2,7 +2,9 @@
 
 @section('content')
     <style>
-        #claveElector,#claveElector::placeholder, #estadoCivil {
+        #claveElector,
+        #claveElector::placeholder,
+        #estadoCivil {
             color: #ffffff;
             opacity: 1;
             text-transform: uppercase;
@@ -46,21 +48,24 @@
 
                                 <div class="col-md-4">
                                     <label class="form-label">Apellido Paterno</label>
-                                    <input type="text" class="form-control text-capitalize" value="{{ $data->Apellido_Paterno }}"
-                                        readonly name="Apellido_Paterno" @disabled(true)>
+                                    <input type="text" class="form-control text-capitalize"
+                                        value="{{ $data->Apellido_Paterno }}" readonly name="Apellido_Paterno"
+                                        @disabled(true)>
                                 </div>
 
                                 <div class="col-md-4">
                                     <label class="form-label">Apellido Materno</label>
-                                    <input type="text" class="form-control text-capitalize" value="{{ $data->Apellido_Materno }}"
-                                        readonly name="Apellido_Materno" @disabled(true)>
+                                    <input type="text" class="form-control text-capitalize"
+                                        value="{{ $data->Apellido_Materno }}" readonly name="Apellido_Materno"
+                                        @disabled(true)>
                                 </div>
 
 
                                 <div class="col-md-4">
                                     <label for="fechaNacimiento" class="form-label required">Fecha de Nacimiento</label>
                                     <input type="date" class="form-control fechaNacimiento" id="fechaNacimiento"
-                                        name="fechaNacimiento" required value="{{ $data->FechaNacimiento }}" readonly disabled @disabled(true)>
+                                        name="fechaNacimiento" required value="{{ $data->FechaNacimiento }}" readonly
+                                        disabled @disabled(true)>
                                 </div>
 
                                 <div class="col-md-4">
@@ -83,7 +88,8 @@
                                 <div class="col-md-4">
                                     <label for="genero" class="form-label">Género</label>
                                     <input type="text" class="form-control"
-                                        value="{{ $data->Sexo == 'H' ? 'Hombre' : 'Mujer' }}" readonly name="Sexo" @disabled(true)>
+                                        value="{{ $data->Sexo == 'H' ? 'Hombre' : 'Mujer' }}" readonly name="Sexo"
+                                        @disabled(true)>
                                 </div>
 
                                 <div class="col-md-4">
@@ -157,8 +163,9 @@
 
                                 <div class="col-md-12">
                                     <label for="direccion" class="form-label required">Domicilio Actual</label>
-                                    <input type="Direccion" class="form-control text-capitalize" value="{{ $data->Direccion }}" readonly
-                                        name="Direccion" @disabled(true)>
+                                    <input type="Direccion" class="form-control text-capitalize"
+                                        value="{{ $data->Direccion }}" readonly name="Direccion"
+                                        @disabled(true)>
 
                                     {{ old('direccion') }}
                                     <div class="invalid-feedback">
@@ -170,97 +177,89 @@
                                     <i class="fa-solid fa-phone-volume me-2 colorsecundario"></i>
                                     Contacto de Emergencia
                                 </h5>
+
                                 <div class="row g-1">
-                                    <div class="col-md-4">
 
-                                        <label for="Emergencia_nombre" class="form-label required">Nombre de
-                                            Contacto</label>
-                                        <input type="text" class="form-control text-capitalize" id="Emergencia_nombre"
-                                            name="Emergencia_nombre" required placeholder="Nombre completo"
-                                            value="{{ old('Emergencia_nombre', $data->Emergencia_Nombre) }}">
-                                        <div class="invalid-feedback">
-                                            Ingresa el nombre del contacto de emergencia.
-                                        </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Nombre de Contacto</label>
+                                        <input type="text" class="form-control"
+                                            value="{{ $data->Emergencia_Nombre }}" readonly name="Emergencia_nombre"
+                                            @disabled(true)>
                                     </div>
 
-                                    <div class="col-md-4">
-                                        <label for="Emergencia_telefono" class="form-label required">Teléfono de
-                                            Emergencia</label>
-                                        <input type="tel" class="form-control" id="Emergencia_telefono"
-                                            name="Emergencia_telefono" required placeholder="10 dígitos"
-                                            pattern="[0-9]{10}" maxlength="10"
-                                            value="{{ old('Emergencia_telefono', $data->Emergencia_Telefono) }}">
-                                        <div class="invalid-feedback">
-                                            Ingresa un número de teléfono válido (10 dígitos).
-                                        </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Teléfono de Emergencia</label>
+                                        <input type="text" class="form-control"
+                                            value="{{ $data->Emergencia_Telefono }}" readonly name="Emergencia_telefono"
+                                            @disabled(true)>
                                     </div>
 
-                                    <div class="col-md-4">
-                                        <label for="Emergencia_parentesco" class="form-label required">Parentesco</label>
-                                        <input type="text" class="form-control text-capitalize"
-                                            id="Emergencia_parentesco" name="Emergencia_parentesco" required
-                                            placeholder="Parentesco"
-                                            value="{{ old('Emergencia_parentesco', $data->Emergencia_Parentesco) }}">
-                                        <div class="invalid-feedback">
-                                            Ingresa el parentesco con el contacto.
-                                        </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Parentesco</label>
+                                        <input type="text" class="form-control"
+                                            value="{{ $data->Emergencia_Parentesco }}" readonly
+                                            name="Emergencia_parentesco" @disabled(true)>
                                     </div>
 
+                                </div>
 
 
-                                    <h5 class="mt-4 mb-3 pb-2 border-bottom border-secondary text-dark">
-                                        <i class="fa-solid fa-briefcase me-2 colorsecundario"></i>
-                                        Datos Cedis
-                                    </h5>
 
 
-                                    <div class="row g-1">
-                                        <div class="col-md-3">
-                                            <label class="form-label">Nombre de Cedis</label>
-                                            <input type="text" class="form-control" value="{{ $data->Nombre_Cedis }}"
-                                                readonly name="Nombre_Cedis" @disabled(true)>
-                                        </div>
+                                <h5 class="mt-4 mb-3 pb-2 border-bottom border-secondary text-dark">
+                                    <i class="fa-solid fa-briefcase me-2 colorsecundario"></i>
+                                    Datos Cedis
+                                </h5>
 
-                                        <div class="col-md-6">
-                                            <label class="form-label">Ubicación</label>
-                                            <input type="text" class="form-control"
-                                                value="{{ $data->Direccion_Cedis }}" readonly name="Direccion_Cedis" @disabled(true)>
-                                        </div>
 
-                                        <div class="col-md-3">
-                                            <label class="form-label">Responsable</label>
-                                            <input type="text" class="form-control"
-                                                value="{{ $data->Responsable_Cedis }}" readonly name="Responsable_Cedis" @disabled(true)>
-                                        </div>
+                                <div class="row g-1">
+                                    <div class="col-md-3">
+                                        <label class="form-label">Nombre de Cedis</label>
+                                        <input type="text" class="form-control" value="{{ $data->Nombre_Cedis }}"
+                                            readonly name="Nombre_Cedis" @disabled(true)>
                                     </div>
 
-                                    <div class="alert alert-primary rounded-3 mt-3">
-                                        <i class="fa-solid fa-circle-exclamation me-2"></i>
-                                        <strong>Estimado colaborador:</strong> es de suma importancia que valide
-                                        cuidadosamente todos sus datos.
-                                        Si alguno es incorrecto, favor de reportarlo antes de continuar.
+                                    <div class="col-md-6">
+                                        <label class="form-label">Ubicación</label>
+                                        <input type="text" class="form-control" value="{{ $data->Direccion_Cedis }}"
+                                            readonly name="Direccion_Cedis" @disabled(true)>
                                     </div>
 
+                                    <div class="col-md-3">
+                                        <label class="form-label">Responsable</label>
+                                        <input type="text" class="form-control"
+                                            value="{{ $data->Responsable_Cedis }}" readonly name="Responsable_Cedis"
+                                            @disabled(true)>
+                                    </div>
+                                </div>
+
+                                <div class="alert alert-primary rounded-3 mt-3">
+                                    <i class="fa-solid fa-circle-exclamation me-2"></i>
+                                    <strong>Estimado colaborador:</strong> es de suma importancia que valide
+                                    cuidadosamente todos sus datos.
+                                    Si alguno es incorrecto, favor de reportarlo antes de continuar.
+                                </div>
 
 
-                                    <div class="col-12 mt-4 d-flex justify-content-end">
-                                        {{-- <button type="button" class="btn btn-primary text-white fw-bold shadow"
+
+                                <div class="col-12 mt-4 d-flex justify-content-end">
+                                    {{-- <button type="button" class="btn btn-primary text-white fw-bold shadow"
                                             id="btnBorrarCookies">
                                             <i class="fa-solid fa-cookie-bite me-2"></i> Borrar Cookies
                                         </button> --}}
-                                        <button type="submit"
-                                            class="btn colorprincipal btn-primary text-light fw-bold shadow"
-                                            data-bs-toggle="modal" data-bs-target="#modalId" id="">
-                                            <i class="fa-solid fa-arrow-right me-2"></i> Continuar
-                                        </button>
-                                    </div>
+                                    <button type="submit"
+                                        class="btn colorprincipal btn-primary text-light fw-bold shadow"
+                                        data-bs-toggle="modal" data-bs-target="#modalId" id="">
+                                        <i class="fa-solid fa-arrow-right me-2"></i> Continuar
+                                    </button>
                                 </div>
                             </div>
-                        </form>
                     </div>
+                    </form>
                 </div>
             </div>
         </div>
+    </div>
     </div>
 
 
