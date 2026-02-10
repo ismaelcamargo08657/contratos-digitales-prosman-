@@ -3039,9 +3039,8 @@ font-family:"Arial",sans-serif'>&nbsp;</span></p>
                                         style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Leído
                                         que fue el presente contrato por las partes, e impuestas de su contenido y
                                         fuerza legal, lo firman al alcance, en <b>Puebla, pue a</b>, día
-                                        <b>{{ now()->format('d') }} de
-                                            {{ strtoupper(now()->locale('es')->translatedFormat('F')) }} de
-                                            {{ now()->year }},
+                                        <span
+                                            style='color:#EE0000' id="edad"> {{  $fechaIngreso }}</span>
 
                                             <div class="container my-4">
                                                 <div class="row justify-content-between">

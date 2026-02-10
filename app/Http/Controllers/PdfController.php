@@ -12,6 +12,7 @@ class PdfController extends Controller
     {
         $idColaborador = auth()->user()->idColaborador;
 
+   
         $data = DB::selectOne("
             SELECT 
                 col.Nombre,
@@ -26,7 +27,8 @@ class PdfController extends Controller
                 comp.RFC,
                 comp.CURP,
                 comp.Emergencia_Nombre,
-                comp.Fecha_Ingreso
+                comp.Fecha_Ingreso,
+                comp.fecha_ingreso_Inicial
             FROM nxgcommx_intranet_cya.colaborador col
             LEFT JOIN nxgcommx_intranet_cya.complementos comp
                 ON comp.id_colaborador = col.idColaborador
@@ -38,7 +40,6 @@ class PdfController extends Controller
             abort(404, "No se encontró información del colaborador.");
         }
 
-       
         $contrato = DB::table('contratos')
             ->where('idColaborador', $idColaborador)
             ->first();
@@ -51,12 +52,11 @@ class PdfController extends Controller
             abort(403, "El contrato ya fue generado.");
         }
 
-     
-    $evento = DB::connection('teamwork')
-    ->table('evento')
-    ->where('colaborador_id', $idColaborador)
-    ->orderBy('created_at', 'desc')
-    ->first();
+        $evento = DB::connection('teamwork')
+            ->table('evento')
+            ->where('colaborador_id', $idColaborador)
+            ->orderBy('created_at', 'desc')
+            ->first();
 
         if (!$evento) {
             abort(404, "No se encontró el tipo de contrato.");
@@ -68,7 +68,12 @@ class PdfController extends Controller
             $vistaContrato = 'contrats.contrato_preterminadoPDF';
         }
 
+
         $fechaIngreso = Carbon::parse($data->Fecha_Ingreso)->locale('es');
+        
+ 
+        $fechaIngresoInicial = $data->fecha_ingreso_Inicial ? Carbon::parse($data->fecha_ingreso_Inicial)->locale('es') : null;
+
         $fechaFinContrato = $fechaIngreso->copy()->addDays(30);
 
         $nombreCompleto = $data->Nombre . ' ' . $data->Apellido_Paterno . ' ' . $data->Apellido_Materno;
@@ -78,7 +83,6 @@ class PdfController extends Controller
             ($data->Colonia ? ', ' . $data->Colonia : '')
         );
 
-   
         $pdf = Pdf::loadView($vistaContrato, [
             'nombreCompleto' => $nombreCompleto,
             'puesto' => $data->Puesto ?? "SIN PUESTO",
@@ -90,15 +94,15 @@ class PdfController extends Controller
             'claveLector' => $contrato->clave_lector,
             'domicilio' => $domicilio,
             'rfc' => $data->RFC,
-              'curp' => $data->CURP,
+            'curp' => $data->CURP,
             'beneficiario' => $data->Emergencia_Nombre,
             'email' => $data->Email,
-             'estado_civil' => $contrato->estado_civil ?? 'NO DEFINIDO',
+            'estado_civil' => $contrato->estado_civil ?? 'NO DEFINIDO',
             'fechaIngreso' => $fechaIngreso,
+            'fechaIngresoInicial' => $fechaIngresoInicial, 
             'fechaFinContrato' => $fechaFinContrato
         ]);
 
-   
         $basePath = storage_path("app/public/Datos_Colaborador/$idColaborador/historial/");
         $pathActual = $basePath . "contrato_actual/";
         $pathPasados = $basePath . "contratos_pasados/";
@@ -116,7 +120,6 @@ class PdfController extends Controller
 
         file_put_contents($currentFilePath, $pdf->output());
 
-    
         DB::table('contratos')
             ->where('idColaborador', $idColaborador)
             ->update(['pdf_status' => 0]);

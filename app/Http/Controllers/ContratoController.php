@@ -8,30 +8,29 @@ use Illuminate\Http\Request;
 use App\Models\Contrato;
 use Carbon\Carbon;
 
-
 class ContratoController extends Controller
 {
-
     public function mostrarContrato()
     {
         $idColaborador = auth()->user()->idColaborador;
 
+     
         $data = DB::selectOne("
             SELECT 
                 col.Nombre,
                 col.Apellido_Paterno,
                 col.Apellido_Materno,
-                 col.Email,
-                 col.Edad, 
-                 col.Sexo,
-                   col.Direccion,
-                   
-        col.Colonia,
+                col.Email,
+                col.Edad, 
+                col.Sexo,
+                col.Direccion,
+                col.Colonia,
                 comp.Puesto,
-                 comp.RFC,
-                 comp.CURP,
-                 comp.Emergencia_Nombre,
-                comp.Fecha_Ingreso
+                comp.RFC,
+                comp.CURP,
+                comp.Emergencia_Nombre,
+                comp.Fecha_Ingreso,
+                comp.fecha_ingreso_Inicial 
             FROM nxgcommx_intranet_cya.colaborador col
             LEFT JOIN nxgcommx_intranet_cya.complementos comp
                 ON comp.id_colaborador = col.idColaborador
@@ -50,10 +49,11 @@ class ContratoController extends Controller
         );
 
         $fechaIngreso = Carbon::parse($data->Fecha_Ingreso);
+        
+     
+        $fechaIngresoInicial = $data->fecha_ingreso_Inicial ? Carbon::parse($data->fecha_ingreso_Inicial) : null;
+        
         $fechaFinContrato = $fechaIngreso->copy()->addDays(30);
-
-
-
 
         $contrato = DB::table('contratos')
             ->where('idColaborador', $idColaborador)
@@ -64,10 +64,10 @@ class ContratoController extends Controller
             'nombreCompleto' => $nombreCompleto,
             'puesto' => $data->Puesto ?? "SIN PUESTO",
             'idColaborador' => $idColaborador,
-            
             'estatus_contratoDigital' => $contrato->status_contratos ?? 1,
             'edad' => $data->Edad,
             'fechaIngreso' => $fechaIngreso,
+            'fechaIngresoInicial' => $fechaIngresoInicial, 
             'fechaFinContrato' => $fechaFinContrato,
             'Sexo' => $data->Sexo,
             'claveLector' => $contrato->clave_lector,
@@ -77,32 +77,30 @@ class ContratoController extends Controller
             'curp' => $data->CURP,
             'beneficiario' => $data->Emergencia_Nombre,
             'email' => $data->Email
-
         ]);
     }
-public function aceptarContrato(Request $request)
-{
-    $idColaborador = auth()->user()->idColaborador;
 
-    if ($request->tipo_contrato == 90) {
-        DB::table('contratos')
-            ->where('idColaborador', $idColaborador)
-            ->update([
-                'status_contratos90' => 0,
-                'pdf_status' => 1 
-            ]);
-    } else {
-        DB::table('contratos')
-            ->where('idColaborador', $idColaborador)
-            ->update([
-                'status_contratos' => 0,
-                
-            ]);
+    public function aceptarContrato(Request $request)
+    {
+        $idColaborador = auth()->user()->idColaborador;
+
+        if ($request->tipo_contrato == 90) {
+            DB::table('contratos')
+                ->where('idColaborador', $idColaborador)
+                ->update([
+                    'status_contratos90' => 0,
+                    'pdf_status' => 1
+                ]);
+        } else {
+            DB::table('contratos')
+                ->where('idColaborador', $idColaborador)
+                ->update([
+                    'status_contratos' => 0,
+                ]);
+        }
+
+        return redirect()->route('main');
     }
-
-    return redirect()->route('main');
-}
-
 
     public function viewContrato()
     {
@@ -113,27 +111,27 @@ public function aceptarContrato(Request $request)
         }
     }
 
-
     public function mostrarContratopreterminado()
     {
         $idColaborador = auth()->user()->idColaborador;
+
 
         $data = DB::selectOne("
             SELECT 
                 col.Nombre,
                 col.Apellido_Paterno,
                 col.Apellido_Materno,
-                 col.Email,
-                 col.Edad, 
-                 col.Sexo,
-                   col.Direccion,
-                   
-        col.Colonia,
+                col.Email,
+                col.Edad, 
+                col.Sexo,
+                col.Direccion,
+                col.Colonia,
                 comp.Puesto,
-                 comp.RFC,
-                 comp.CURP,
-                 comp.Emergencia_Nombre,
-                comp.Fecha_Ingreso
+                comp.RFC,
+                comp.CURP,
+                comp.Emergencia_Nombre,
+                comp.Fecha_Ingreso,
+                comp.fecha_ingreso_Inicial
             FROM nxgcommx_intranet_cya.colaborador col
             LEFT JOIN nxgcommx_intranet_cya.complementos comp
                 ON comp.id_colaborador = col.idColaborador
@@ -152,10 +150,11 @@ public function aceptarContrato(Request $request)
         );
 
         $fechaIngreso = Carbon::parse($data->Fecha_Ingreso);
+        
+       
+        $fechaIngresoInicial = $data->fecha_ingreso_Inicial ? Carbon::parse($data->fecha_ingreso_Inicial) : null;
+        
         $fechaFinContrato = $fechaIngreso->copy()->addDays(30);
-
-
-
 
         $contrato = DB::table('contratos')
             ->where('idColaborador', $idColaborador)
@@ -167,9 +166,9 @@ public function aceptarContrato(Request $request)
             'puesto' => $data->Puesto ?? "SIN PUESTO",
             'idColaborador' => $idColaborador,
             'estatus_contratoDigital' => $contrato->status_contratos90 ?? 1,
-
             'edad' => $data->Edad,
             'fechaIngreso' => $fechaIngreso,
+            'fechaIngresoInicial' => $fechaIngresoInicial, 
             'fechaFinContrato' => $fechaFinContrato,
             'Sexo' => $data->Sexo,
             'estado_civil' => $contrato->estado_civil ?? 'NO DEFINIDO',
@@ -179,7 +178,6 @@ public function aceptarContrato(Request $request)
             'curp' => $data->CURP,
             'beneficiario' => $data->Emergencia_Nombre,
             'email' => $data->Email
-
         ]);
     }
 }
