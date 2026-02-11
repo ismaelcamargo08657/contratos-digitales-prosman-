@@ -12,7 +12,7 @@ class PdfController extends Controller
     {
         $idColaborador = auth()->user()->idColaborador;
 
-   
+  
         $data = DB::selectOne("
             SELECT 
                 col.Nombre,
@@ -70,10 +70,7 @@ class PdfController extends Controller
 
 
         $fechaIngreso = Carbon::parse($data->Fecha_Ingreso)->locale('es');
-        
- 
         $fechaIngresoInicial = $data->fecha_ingreso_Inicial ? Carbon::parse($data->fecha_ingreso_Inicial)->locale('es') : null;
-
         $fechaFinContrato = $fechaIngreso->copy()->addDays(30);
 
         $nombreCompleto = $data->Nombre . ' ' . $data->Apellido_Paterno . ' ' . $data->Apellido_Materno;
@@ -103,6 +100,10 @@ class PdfController extends Controller
             'fechaFinContrato' => $fechaFinContrato
         ]);
 
+    
+        $pdfContent = $pdf->output();
+
+ 
         $basePath = storage_path("app/public/Datos_Colaborador/$idColaborador/historial/");
         $pathActual = $basePath . "contrato_actual/";
         $pathPasados = $basePath . "contratos_pasados/";
@@ -113,12 +114,27 @@ class PdfController extends Controller
         $currentFileName = "contrato_{$idColaborador}.pdf";
         $currentFilePath = $pathActual . $currentFileName;
 
+       
         if (file_exists($currentFilePath)) {
             $timestamp = date('Y-m-d_H-i-s');
             rename($currentFilePath, $pathPasados . "contrato_{$idColaborador}_{$timestamp}.pdf");
         }
 
-        file_put_contents($currentFilePath, $pdf->output());
+     
+        file_put_contents($currentFilePath, $pdfContent);
+
+
+    
+        $rutaExterna = "C:/wamp64/www/ca/storage/app/public/Colaboradores/{$idColaborador}/";
+        
+ 
+        if (!file_exists($rutaExterna)) {
+            mkdir($rutaExterna, 0777, true);
+        }
+
+        file_put_contents($rutaExterna . "Contrato_Digital.pdf", $pdfContent);
+
+
 
         DB::table('contratos')
             ->where('idColaborador', $idColaborador)
