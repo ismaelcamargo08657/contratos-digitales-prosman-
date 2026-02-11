@@ -1512,8 +1512,8 @@ font-family:"Arial",sans-serif'>6.<span
                         <p class=MsoBodyText style='text-align:justify;line-height:108%'><span
                                 style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Para
                                 efectos de notificación, se establece que el <b>correo electrónico oficial de
-                                    “EL/LA TRABAJADOR/A” será: </b><span style='color:#EE0000'
-                                    id="email">test@gmail.com</span></p>
+                                    “EL/LA TRABAJADOR/A” será: </b><span
+                                        style='color:#EE0000' id="genero">{{ $email }}</span></p>
 
                         <p class=MsoBodyText style='text-align:justify;line-height:108%'><span
                                 style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>“EL/LA

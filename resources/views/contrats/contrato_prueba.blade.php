@@ -2334,8 +2334,7 @@
           ">Para
                                         efectos de notificación, se establece que el
                                         <b>correo electrónico oficial de “EL/LA TRABAJADOR/A” será: </b><span
-                                            style="color: #ee0000"
-                                            id="email">irving.perez@prosman.com.mx</span></span>
+                                                style='color:#EE0000'>{{ $email }}.</span></b></span>
                                 </p>
 
                                 <p class="MsoBodyText" style="text-align: justify; line-height: 108%">
