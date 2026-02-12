@@ -195,7 +195,7 @@
                     </p>
 
                     <div class="d-flex justify-content-center mb-3">
-                        <canvas id="signature-pad" class="border rounded shadow-lg bg-white"
+                        <canvas id="signature-pad" class="border rounded shadow-lg bg-secondary"
                             style="width: 80%; height: 200px;"></canvas>
                     </div>
 
