@@ -18,6 +18,10 @@ use App\Http\Controllers\EmailController;
 
 Auth::routes();
 
+
+
+
+
 Route::middleware(['auth'])->group(function () {
 
     Route::get('/', [App\Http\Controllers\HomeController::class, 'index']);
@@ -80,7 +84,7 @@ Route::middleware(['auth'])->group(function () {
 
 
     Route::post('/aceptar-anexos', [ContratoController::class, 'aceptarAnexos'])->name('aceptar.anexos');
-    Route::post('/aceptar-contrato', [ContratoController::class, 'aceptar'])->name('aceptar.contrato');
+
     Route::post('/update-contract', [ContratoController::class, 'updateStatusContratoDigital'])->name('update.contrat');
 
     // Email
@@ -99,6 +103,13 @@ Route::middleware(['auth'])->group(function () {
 
     //isma
 
+
+    Route::get('/contrato-cubredescansos', [ContratoController::class, 'mostrarContratoCubredescansos'])
+    ->name('contrato.cubredescansos');
+
+
+Route::post('/aceptar-contrato', [ContratoController::class, 'aceptarContrato'])
+    ->name('aceptar.contrato');
 
 
     Route::get('/contrats/main', [Paso2ContratacionController::class, 'mostrarMain'])

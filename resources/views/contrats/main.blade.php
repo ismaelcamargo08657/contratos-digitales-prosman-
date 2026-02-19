@@ -81,8 +81,8 @@
                             @endif
 
 
-                          
-                             @if ($tipoContrato === 90 && $contrato && $contrato->status_ine == 0 && $contrato->status_firma == 0)
+
+                            @if ($tipoContrato === 90 && $contrato && $contrato->status_ine == 0 && $contrato->status_firma == 0)
                                 <div class="col-md-3">
                                     <div class="card shadow-sm text-center p-3 h-100 card-step">
                                         <i class="fa-solid fa-file-contract fa-2x mb-2"></i>
@@ -106,8 +106,30 @@
 
 
 
+                            @if ($tipoContrato === 3 && $contrato && $contrato->status_ine == 0 && $contrato->status_firma == 0)
+                                <div class="col-md-3">
+                                    <div class="card shadow-sm text-center p-3 h-100 card-step">
+                                        <i class="fa-solid fa-file-contract fa-2x mb-2"></i>
+                                        <h6 class="fw-bold mb-2">Contrato Digital (Cubredescansos)</h6>
+
+                                        @if ($contrato->status_contratosCUBRE == 0)
+                                            <span class="badge bg-primary mb-2">
+                                                <i class="fa-solid fa-check"></i> Completado
+                                            </span>
+                                            <p class="text-primary small">Contrato firmado correctamente</p>
+                                        @else
+                                            <p class="text-muted small">Revisa y firma tu contrato</p>
+                                            <a href="{{ route('contrato.cubredescansos') }}"
+                                                class="btn btn-outline-primary btn-sm">
+                                                Revisar
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endif
 
 
+                            <input type="hidden" name="tipo_contrato" value="90">
 
 
                             <div class="col-md-3">

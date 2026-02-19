@@ -6,17 +6,22 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\ImageManager;
 use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\Facades\Image;
+
 
 class INEController extends Controller
 {
-    public function guardarINE(Request $request)
+   public function guardarINE(Request $request)
     {
         try {
+            
+            ini_set('memory_limit', '512M');
 
             $request->validate([
                 'idColaborador' => 'required|integer',
-                'ine_anverso' => 'required|image|mimes:jpg,png,jpeg|max:10240',
-                'ine_reverso' => 'required|image|mimes:jpg,png,jpeg|max:10240'
+               
+                'ine_anverso' => 'required|image|mimes:jpg,png,jpeg|max:25600',
+                'ine_reverso' => 'required|image|mimes:jpg,png,jpeg|max:25600'
             ]);
 
             $id = $request->idColaborador;
@@ -29,39 +34,35 @@ class INEController extends Controller
 
             $fecha = now()->format('Y-m-d_H-i-s');
 
-            $names = [
-                "ine_anverso_$id",
-                "ine_reverso_$id"
-            ];
-
+            
+            $names = ["ine_anverso_$id", "ine_reverso_$id"];
             foreach (Storage::files($folder) as $file) {
                 foreach ($names as $name) {
                     if (strpos($file, $name) !== false) {
                         $ext = pathinfo($file, PATHINFO_EXTENSION);
-                        Storage::move(
-                            $file,
-                            "$historialFolder/{$name}_$fecha.$ext"
-                        );
+                        Storage::move($file, "$historialFolder/{$name}_$fecha.$ext");
                     }
                 }
             }
 
-           $manager = new ImageManager(new Driver());
+         
+            $manager = new ImageManager(new Driver());
 
-            
+           
             $anverso = $manager->read($request->file('ine_anverso'))
-                ->orient()
-                ->toJpeg(85);
+                ->orient()             
+                ->scaleDown(width: 1000) 
+                ->toJpeg(75);         
 
             Storage::put(
                 "$folder/ine_anverso_{$id}.jpg",
                 (string) $anverso
             );
 
-           
             $reverso = $manager->read($request->file('ine_reverso'))
                 ->orient()
-                ->toJpeg(85);
+                ->scaleDown(width: 1000) 
+                ->toJpeg(75);          
 
             Storage::put(
                 "$folder/ine_reverso_{$id}.jpg",
@@ -73,8 +74,10 @@ class INEController extends Controller
                 ->update(['status_ine' => 2]);
 
             return back()->with('success', 'INE subida correctamente. Ahora está en validación.');
+            
         } catch (\Throwable $th) {
-            return back()->with('error', 'Ocurrió un error al guardar la INE: ' . $th->getMessage());
+           
+            return back()->with('error', 'Error al guardar INE: ' . $th->getMessage() . ' en línea ' . $th->getLine());
         }
     }
 

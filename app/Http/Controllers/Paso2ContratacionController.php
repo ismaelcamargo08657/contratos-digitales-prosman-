@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Models\TeamworkEvento;
 
+
 class Paso2ContratacionController extends Controller
 {
     public function mostrarMain()
@@ -45,6 +46,8 @@ class Paso2ContratacionController extends Controller
 
 
 
+
+
         $tipoContrato = null;
 
         if ($eventoContrato) {
@@ -52,9 +55,11 @@ class Paso2ContratacionController extends Controller
                 $tipoContrato = 30;
             } elseif ($eventoContrato->tipo_contrato == 2) {
                 $tipoContrato = 90;
+            } elseif ($eventoContrato->tipo_contrato == 3) {
+              
+                $tipoContrato = 3; 
             }
         }
-
 
         return view('contrats.main', [
             'nombreCompleto' => $nombreCompleto,
@@ -63,3 +68,8 @@ class Paso2ContratacionController extends Controller
         ]);
     }
 }
+
+
+        
+
+
