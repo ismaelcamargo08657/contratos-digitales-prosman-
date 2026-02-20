@@ -1544,9 +1544,8 @@ font-family:"Arial",sans-serif'>&nbsp;</span></b></p>
                                     style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif;
 background:yellow'>El
                                     salario que percibirá “EL/LA TRABAJADOR/A” por los
-                                    servicios objeto del presente contrato será de <b>$_____________ MXN
-                                        (___________________________
-                                        00/100 M.N.)</b> </span><span lang=ES
+                                    servicios objeto del presente contrato será de <b>$315 MXN
+                                        (TRECIENTOS QUINCE/100 M.N.)</b> </span><span lang=ES
                                     style='font-size:9.0pt;line-height:108%;
 font-family:"Arial",sans-serif;background:yellow'>por
                                     día efectivamente

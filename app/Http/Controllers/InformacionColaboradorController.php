@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class InformacionColaboradorController extends Controller
 {
-    public function index()
+    public function index()                                  
     {
         $idUsuario = Auth::user()->idColaborador;
 
