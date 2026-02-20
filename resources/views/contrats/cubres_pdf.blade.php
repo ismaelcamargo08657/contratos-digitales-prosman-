@@ -117,7 +117,7 @@ line-height:108%;text-autospace:none'>
                 </span></span><span style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif'>Que
                 es una persona física en pleno ejercicio de sus derechos y legalmente
                 capacitada para celebrar este contrato, de nacionalidad mexicana, estado civil
-                <b>Soltero(a)</b>,
+                <b>{{ $estado_civil }}</b>,
                 con edad de <b><span style='color:#EE0000'>{{ $edad }}</span> </b>años, a la fecha de
                 firma del presente contrato, género <b><span style='color:#EE0000'>{{ $Sexo }}</span></b>
                 con Clave Única de Registro de Población <b><span style='color:#EE0000'>{{ $curp }}</span></b>,
