@@ -110,7 +110,7 @@
                                 <div class="col-md-3">
                                     <div class="card shadow-sm text-center p-3 h-100 card-step">
                                         <i class="fa-solid fa-file-contract fa-2x mb-2"></i>
-                                        <h6 class="fw-bold mb-2">Contrato Digital (Cubredescansos)</h6>
+                                        <h6 class="fw-bold mb-2">Contrato Digital (CD)</h6>
 
                                         @if ($contrato->status_contratosCUBRE == 0)
                                             <span class="badge bg-primary mb-2">
