@@ -6,9 +6,9 @@
             <div class="col-lg-10">
                 <div class="card shadow-lg border-0 rounded-4 bg-light">
                     <div
-                        class="card-header text-white rounded-top-4 d-flex align-items-center justify-content-between px-4 py-3 colorprincipal">
+                        class="card-header text-white rounded-top-4 d-flex align-items-center justify-content-between px-4 py-3">
                         <span class="h5 mb-0 text-dark">
-                            <i class="fa-solid fa-file-contract me-2 text-dark"></i> PROSMAN UNID – CONTRATO DIGITAL
+                            <i class="fa-solid fa-file-contract me-2 text-dark"></i> PROSMAN – CONTRATO DIGITAL
                         </span>
                     </div>
                     <div class="card-body p-4">
@@ -86,8 +86,10 @@
 
                         <div class="p-3 bg-white rounded shadow-sm">
                             <div class="form-check mb-3">
-                                <input class="form-check-input bg-info" type="checkbox" id="aceptTermn">
-                                <label class="form-check-label" for="aceptTermn">
+                                <input class="form-check-input bg-success" type="checkbox" id="aceptTermn"
+                                    style="width: 20px; height: 20px;">
+
+                                <label class="form-check-label  fw-bold ms-2" for="aceptTermn">
                                     Acepto, bajo protesta de decir verdad, que todos los datos ingresados en esta plataforma
                                     son verídicos y asumo las consecuencias en caso de falsedad o tergiversación.
                                 </label>
@@ -353,7 +355,7 @@
                             <button class="btn btn-primary w-25 text-white fw-bold" id="comenzar"
                                 data-url="{{ route('informacionColaborador') }}">
                                 <i class="fa-solid fa-check me-2"></i>
-                                Aceptar
+                                Comenzar
                             </button>
                         </div>
 

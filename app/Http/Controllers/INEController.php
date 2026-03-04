@@ -81,72 +81,82 @@ class INEController extends Controller
         }
     }
 
-    public function guardarFirma(Request $request)
-    {
-        try {
+public function guardarFirma(Request $request)
+{
+    try {
 
-            $request->validate([
-                'idColaborador' => 'required|integer',
-                'firma' => 'required|string'
-            ]);
+        $request->validate([
+            'idColaborador' => 'required|integer',
+            'firma' => 'required|string|min:200' 
+        ], [
+            'firma.required' => 'Debe firmar antes de guardar.',
+            'firma.min' => 'La firma enviada no es válida.'
+        ]);
 
-            $id = $request->idColaborador;
+        $id = $request->idColaborador;
 
+        $status = \DB::table('contratos')
+            ->where('idColaborador', $id)
+            ->value('status_ine');
 
-            $status = \DB::table('contratos')
-                ->where('idColaborador', $id)
-                ->value('status_ine');
-
-            if ($status != 0) {
-                return back()->with('error', 'Tu INE no ha sido validada. No puedes firmar aún.');
-            }
-
-
-            $statusFirma = \DB::table('contratos')
-                ->where('idColaborador', $id)
-                ->value('status_firma');
-
-            if ($statusFirma == 0) {
-                return back()->with('error', 'Ya tienes una firma registrada. No puedes firmar nuevamente.');
-            }
-
-
-            $baseFolder = "public/Datos_Colaborador/$id";
-            $historialFolder = "$baseFolder/historial";
-            $firmasColaboradorFolder = "$historialFolder/firmas_colaborador";
-            $firmasRegistradasFolder = "$historialFolder/firmas_registradas";
-
-            Storage::makeDirectory($baseFolder);
-            Storage::makeDirectory($historialFolder);
-            Storage::makeDirectory($firmasColaboradorFolder);
-            Storage::makeDirectory($firmasRegistradasFolder);
-
-            $fileName = "firma_{$id}.png";
-            $rutaActualFirma = "$firmasColaboradorFolder/$fileName";
-
-            if (Storage::exists($rutaActualFirma)) {
-                $fecha = now()->format('Y-m-d_H-i-s');
-                Storage::move(
-                    $rutaActualFirma,
-                    "$firmasRegistradasFolder/firma_{$id}_{$fecha}.png"
-                );
-            }
-
-            $image = str_replace('data:image/png;base64,', '', $request->firma);
-            $image = base64_decode(str_replace(' ', '+', $image));
-
-            Storage::put($rutaActualFirma, $image);
-
-
-            \DB::table('contratos')
-                ->where('idColaborador', $id)
-                ->update(['status_firma' => 0]);
-
-            return back()->with('success', 'Firma guardada correctamente.');
-        } catch (\Throwable $th) {
-            return back()->with('error', 'Ocurrió un error al guardar la firma: ' . $th->getMessage());
+        if ($status != 0) {
+            return back()->with('error', 'Tu INE no ha sido validada. No puedes firmar aún.');
         }
+
+        $statusFirma = \DB::table('contratos')
+            ->where('idColaborador', $id)
+            ->value('status_firma');
+
+        if ($statusFirma == 0) {
+            return back()->with('error', 'Ya tienes una firma registrada. No puedes firmar nuevamente.');
+        }
+
+     
+        if (!str_starts_with($request->firma, 'data:image/png;base64,')) {
+            return back()->with('error', 'Formato de firma inválido.');
+        }
+
+        $image = str_replace('data:image/png;base64,', '', $request->firma);
+        $image = str_replace(' ', '+', $image);
+        $decodedImage = base64_decode($image, true);
+
+        if ($decodedImage === false || strlen($decodedImage) < 1000) {
+            return back()->with('error', 'La firma está vacía o es inválida.');
+        }
+
+        $baseFolder = "public/Datos_Colaborador/$id";
+        $historialFolder = "$baseFolder/historial";
+        $firmasColaboradorFolder = "$historialFolder/firmas_colaborador";
+        $firmasRegistradasFolder = "$historialFolder/firmas_registradas";
+
+        \Storage::makeDirectory($baseFolder);
+        \Storage::makeDirectory($historialFolder);
+        \Storage::makeDirectory($firmasColaboradorFolder);
+        \Storage::makeDirectory($firmasRegistradasFolder);
+
+        $fileName = "firma_{$id}.png";
+        $rutaActualFirma = "$firmasColaboradorFolder/$fileName";
+
+        if (\Storage::exists($rutaActualFirma)) {
+            $fecha = now()->format('Y-m-d_H-i-s');
+            \Storage::move(
+                $rutaActualFirma,
+                "$firmasRegistradasFolder/firma_{$id}_{$fecha}.png"
+            );
+        }
+
+        \Storage::put($rutaActualFirma, $decodedImage);
+
+        \DB::table('contratos')
+            ->where('idColaborador', $id)
+            ->update(['status_firma' => 0]);
+
+        return back()->with('success', 'Firma guardada correctamente.');
+
+    } catch (\Throwable $th) {
+        return back()->with('error', 'Ocurrió un error al guardar la firma.');
     }
+}
 
 
     public function vistaIne()
