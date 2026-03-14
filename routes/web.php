@@ -64,7 +64,8 @@ Route::middleware(['auth'])->group(function () {
 
 
 
-
+Route::post('/firma/resetear', [App\Http\Controllers\INEController::class, 'resetearFirma'])->name('firma.resetear');
+Route::post('/ine/resetear', [App\Http\Controllers\INEController::class, 'resetearINE'])->name('ine.resetear');
 
 
     // contrato_pdf

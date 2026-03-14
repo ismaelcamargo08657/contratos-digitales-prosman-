@@ -30,7 +30,7 @@
                                 <div class="card shadow-sm text-center p-3 h-100 card-step">
 
                                     <i class="fa-solid fa-file-signature fa-2x mb-2"></i>
-                                    <h6 class="fw-bold mb-2">Firma Digital</h6>
+                                    <h6 class="fw-bold mb-2">INE Y FIRMA DIGITAL</h6>
 
                                     @if ($contrato && $contrato->status_ine == 0 && $contrato->status_firma == 0)
                                         <span class="badge bg-primary mb-2">

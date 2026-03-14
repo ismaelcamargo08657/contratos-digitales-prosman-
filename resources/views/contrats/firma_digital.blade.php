@@ -130,8 +130,30 @@
                         <p class="mb-0 small">
                             Tus documentos fueron recibidos correctamente.<br>
                             Este proceso puede tardar unos minutos.<br>
-                          
+
                         </p>
+                    </div>
+                </div>
+            @endif
+
+            @if ($status_ine == 3)
+                <div class="alert alert-danger text-center mt-4">
+                    <div class="d-flex flex-column align-items-center">
+                        <i class="fa-solid fa-circle-xmark fa-3x text-danger mb-3"></i>
+
+                        <h5 class="fw-bold mb-1">Tu INE fue rechazada</h5>
+
+                        <p class="mb-3 small">
+                            La validación de tu identificación no fue exitosa. <br>
+                            Por favor, asegúrate de que la INE se vea correctamente y este vigente.
+                        </p>
+
+                        <form action="{{ route('ine.resetear') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-danger">
+                                <i class="bi bi-arrow-clockwise me-1"></i> Volver a intentar
+                            </button>
+                        </form>
                     </div>
                 </div>
             @endif
@@ -141,37 +163,56 @@
 
 
             @if ($status_ine == 1)
-                <form id="formIne" method="POST" action="{{ route('guardar.ine') }}" enctype="multipart/form-data">
+                <form id="formIne" method="POST" action="{{ route('guardar.ine') }}" enctype="multipart/form-data"
+                    class="card p-4 shadow-sm">
                     @csrf
-
                     <input type="hidden" name="idColaborador" value="{{ auth()->user()->idColaborador }}">
 
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Foto del anverso</label>
-                        <input type="file" class="form-control" name="ine_anverso" id="ine_anverso" accept="image/*"
-                            capture="environment" required>
+                    <div class="row text-center">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label d-block fw-bold">Parte Frontal (Anverso)</label>
+                            <div class="upload-placeholder border rounded p-3 bg-light"
+                                onclick="document.getElementById('ine_anverso').click();"
+                                style="cursor: pointer; border-style: dashed !important;">
+                                <img id="preview_anverso" src="#" class="img-fluid rounded d-none mb-2"
+                                    style="max-height: 150px;">
+                                <div id="icon_anverso">
+                                    <i class="bi bi-camera-fill fs-1 text-secondary btn-lg"></i>
+                                    <p class="small text-muted mb-0">Toca para tomar foto o subir</p>
+                                </div>
+                            </div>
+                            <input type="file" class="d-none" name="ine_anverso" id="ine_anverso" accept="image/*"
+                                capture="environment" required
+                                onchange="previewImage(this, 'preview_anverso', 'icon_anverso')">
+                        </div>
 
-                        <img id="preview_anverso" class="img-fluid mt-2 d-none border rounded" style="max-width:250px;">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label d-block fw-bold">Parte Trasera (Reverso)</label>
+                            <div class="upload-placeholder border rounded p-3 bg-light"
+                                onclick="document.getElementById('ine_reverso').click();"
+                                style="cursor: pointer; border-style: dashed !important;">
+                                <img id="preview_reverso" src="#" class="img-fluid rounded d-none mb-2"
+                                    style="max-height: 150px;">
+                                <div id="icon_reverso">
+                                    <i class="bi bi-camera-fill fs-1 text-secondary btn-lg "></i>
+                                    <p class="small text-muted mb-0">Toca para tomar foto</p>
+                                </div>
+                            </div>
+                            <input type="file" class="d-none" name="ine_reverso" id="ine_reverso" accept="image/*"
+                                capture="environment" required
+                                onchange="previewImage(this, 'preview_reverso', 'icon_reverso')">
+                        </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Foto del reverso</label>
-                        <input type="file" class="form-control" name="ine_reverso" id="ine_reverso" accept="image/*"
-                            capture="environment" required>
-
-                        <img id="preview_reverso" class="img-fluid mt-2 d-none border rounded" style="max-width:250px;">
+                    <div class="d-grid mt-3">
+                        <button type="submit" class="btn btn-primary btn-lg shadow-sm" id="btn_subir">
+                            <i class="bi bi-cloud-arrow-up-fill me-2"></i>Enviar fotos de Identificación
+                        </button>
                     </div>
-
-                    <button type="button" class="btn btn-primary" id="btn_previsualizar">
-                        Previsualizar fotos
-                    </button>
-
-                    <button type="submit" class="btn btn-success d-none" id="btn_subir">
-                        Subir fotos
-                    </button>
-
                 </form>
             @endif
+
+
 
 
 
@@ -220,6 +261,42 @@
                     </form>
 
                 </section>
+            @endif
+
+
+            @if ($status_ine == 0 && $status_firma == 2)
+                <div class="alert alert-warning text-center mt-4">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="spinner-border text-warning mb-3" role="status">
+                            <span class="visually-hidden">Validando...</span>
+                        </div>
+                        <h5 class="fw-bold mb-1">Estamos validando tu firma digital</h5>
+                        <p class="mb-0 small">
+                            Tu firma fue recibida y está en proceso de revisión.<br>
+                            Por favor, sea paciente.
+                        </p>
+                    </div>
+                </div>
+            @endif
+
+            @if ($status_ine == 0 && $status_firma == 3)
+                <div class="alert alert-danger text-center mt-4">
+                    <div class="d-flex flex-column align-items-center">
+                        <i class="fa-solid fa-file-signature fa-3x text-danger mb-3"></i>
+                        <h5 class="fw-bold mb-1">Tu firma fue rechazada</h5>
+                        <p class="mb-3 small">
+                            La firma que realizaste no cumple con los requisitos (puede ser muy diferente a la de tu INE o
+                            poco legible).
+                        </p>
+
+                        <form action="{{ route('firma.resetear') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-danger">
+                                <i class="bi bi-eraser-fill me-1"></i> Volver a firmar
+                            </button>
+                        </form>
+                    </div>
+                </div>
             @endif
 
 

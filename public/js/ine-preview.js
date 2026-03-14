@@ -31,3 +31,21 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('btn_subir').classList.remove('d-none');
     });
 });
+
+
+
+function previewImage(input, previewId, iconId) {
+    const file = input.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const preview = document.getElementById(previewId);
+            const icon = document.getElementById(iconId);
+            
+            preview.src = e.target.result;
+            preview.classList.remove('d-none');
+            icon.classList.add('d-none');
+        }
+        reader.readAsDataURL(file);
+    }
+}
