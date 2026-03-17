@@ -59,6 +59,9 @@
 
 
 
+
+
+
                             @if ($tipoContrato === 30 && $contrato && $contrato->status_ine == 0 && $contrato->status_firma == 0)
                                 <div class="col-md-3">
                                     <div class="card shadow-sm text-center p-3 h-100 card-step">
@@ -132,6 +135,9 @@
                             <input type="hidden" name="tipo_contrato" value="90">
 
 
+
+
+                            
                             <div class="col-md-3">
                                 <div class="card shadow-sm text-center p-3 h-100 card-step">
                                     <i class="fa-solid fa-mobile-screen-button fa-2x mb-2"></i>

@@ -4063,7 +4063,7 @@
                                 contenido y fuerza legal, lo firman al alcance, en
                                 <b>Puebla, pue a</b>, día
                              <span
-                                            style='color:#EE0000' id="edad"> {{ $fechaIngresoInicial }}</span>
+                                            style='color:#EE0000' id="edad"> {{ $fechaIngreso }}</span>
 
                         </p>
 
