@@ -33,6 +33,8 @@
   <script src="{{ asset('js/ine-preview.js') }}"></script>
   <script src="{{ asset('js/firma.js') }}"></script>
 
+ 
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Scripts -->

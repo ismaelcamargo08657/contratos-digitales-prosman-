@@ -11,6 +11,10 @@ use App\Http\Controllers\PdfController;
 use App\Http\Controllers\Paso2ContratacionController;
 use App\Http\Controllers\INEController;
 use App\Http\Controllers\AnexosController;
+use App\Http\Controllers\reglamentoController;
+use App\Http\Controllers\cuestionarioController;
+
+use App\Http\Controllers\MedicoController;
 
 
 
@@ -62,7 +66,9 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/contrato/aceptar', [ContratoController::class, 'aceptarContrato'])
         ->name('contrato.aceptar');
 
-
+Route::get('/ver-documento-seguro', [INEController::class, 'mostrarDocumentoTemporal'])
+    ->name('documento.temporal')
+    ->middleware('signed');
 
 Route::post('/firma/resetear', [App\Http\Controllers\INEController::class, 'resetearFirma'])->name('firma.resetear');
 Route::post('/ine/resetear', [App\Http\Controllers\INEController::class, 'resetearINE'])->name('ine.resetear');
@@ -100,6 +106,8 @@ Route::post('/ine/resetear', [App\Http\Controllers\INEController::class, 'resete
 
 
 
+// Agrega esto donde tengas tus otras rutas
+Route::post('/guardar-cuestionario-medico', [MedicoController::class, 'store'])->name('medico.store');
         
 
     //isma
@@ -107,6 +115,22 @@ Route::post('/ine/resetear', [App\Http\Controllers\INEController::class, 'resete
 
     Route::get('/contrato-cubredescansos', [ContratoController::class, 'mostrarContratoCubredescansos'])
     ->name('contrato.cubredescansos');
+
+
+
+
+
+
+
+Route::get('/contratacion/reglamento', [reglamentoController::class, 'mostrarReglamento'])->name('reglamento');
+
+
+
+
+
+
+
+Route::get('/cuestionario-medico', [cuestionarioController::class, 'cuestionario'])->name('cuestionario.create');
 
 
 Route::post('/aceptar-contrato', [ContratoController::class, 'aceptarContrato'])

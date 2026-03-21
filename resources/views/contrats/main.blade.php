@@ -137,7 +137,7 @@
 
 
 
-                            
+
                             <div class="col-md-3">
                                 <div class="card shadow-sm text-center p-3 h-100 card-step">
                                     <i class="fa-solid fa-mobile-screen-button fa-2x mb-2"></i>
@@ -147,6 +147,47 @@
                                         target="_blank" class="btn btn-outline-primary btn-sm mt-auto">
                                         Revisar
                                     </a>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-3">
+                                <div class="card shadow-sm text-center p-3 h-100 card-step">
+                                    <div class="mb-2">
+                                        <i class="fa-solid fa-gavel fa-2x"></i>
+                                    </div>
+                                    <h6 class="fw-bold mb-2">Reglamento Interior</h6>
+                                    <p class="text-muted small">Consulta el reglamento.</p>
+
+                                    <div class="mt-auto">
+                                        <a href="{{ route('reglamento') }}" class="btn btn-outline-dark btn-sm w-100 mb-2">
+                                            <i class="me-1"></i> Revisar
+                                        </a>
+
+                                        {{--  <button onclick="window.open('{{ route('reglamento') }}?print=true')"
+                                            class="btn btn-light btn-sm w-100 text-secondary">
+                                            <i class="fa-solid fa-print me-1"></i> PDF
+                                        </button> --}}
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-md-3">
+                                <div class="card shadow-sm text-center p-3 h-100 card-step">
+                                    <div class="mb-2">
+                                        <i class="fa-solid fa-file-medical fa-2x"></i>
+                                    </div>
+                                    <h6 class="fw-bold mb-2">Cuestionario Médico</h6>
+                                    <p class="text-muted small">Declaración de estado de salud actual.</p>
+
+                                    <div class="mt-auto">
+                                        <a href="{{ route('cuestionario.create') }}"
+                                            class="btn btn-outline-dark btn-sm w-100 mb-2">
+                                            <i class="fa-solid me-1 "></i> Llenar Formato
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
 
@@ -183,14 +224,15 @@
                                     data-bs-target="#modalCorreo" id="sendEmail">
                                     <i class="fa-solid fa-envelope me-2"></i>Enviar a mi correo
                                 </button>
-                                <div class="modal fade" id="modalCorreo" tabindex="-1" aria-labelledby="modalCorreoLabel"
-                                    aria-hidden="true">
+                                <div class="modal fade" id="modalCorreo" tabindex="-1"
+                                    aria-labelledby="modalCorreoLabel" aria-hidden="true">
                                     <div class="modal-dialog">
                                         <div class="modal-content">
 
                                             <div class="modal-header">
                                                 <h5 class="modal-title">Enviar contrato por correo</h5>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                <button type="button" class="btn-close"
+                                                    data-bs-dismiss="modal"></button>
                                             </div>
 
                                             <div class="modal-body">
