@@ -2979,33 +2979,31 @@ font-family:"Arial",sans-serif'>&nbsp;</span></p>
     <span class="text-muted">TRABAJADOR</span>
 </div>
 
-@if ($contrato->status_contratosCUBRE == 0)
-    <div class="alert alert-primary text-center p-4 my-4">
-        <strong>¡Proceso completado!</strong><br>
+                                        @if ($contrato->status_contratos == 0)
+                                            <div class="alert alert-primary text-center p-4 my-4">
+                                                <strong>¡Proceso completado!</strong><br>
 
-        @if (session()->has('success'))
-            {{ session('success') }}
-        @else
-            Has aceptado correctamente tu contrato digital de Cubredescansos.
-        @endif
-    </div>
-@endif
+                                                @if (session()->has('success'))
+                                                    {{ session('success') }}
+                                                @else
+                                                    Has aceptado correctamente tu contrato digital.
+                                                @endif
+                                            </div>
+                                        @endif
 
-@if ($contrato->status_contratosCUBRE != 0)
-    <div class="container m-4">
-        <div class="d-flex justify-content-center align-items-center mb-3 me-3 mt-4">
-            <form action="{{ route('contrato.aceptar') }}" method="POST">
-                @csrf
-                
-                <input type="hidden" name="tipo_contrato" value="3">
-
-                <button type="submit" class="btn btn-primary">
-                    Acepto los términos y condiciones del Contrato Digital (Cubredescansos)
-                </button>
-            </form>
-        </div>
-    </div>
-@endif
+                                        @if ($estatus_contratoDigital == 1)
+                                            <div class="container m-4">
+                                                <div
+                                                    class="d-flex justify-content-center align-items-center mb-3 me-3 mt-4">
+                                                    <form action="{{ route('contrato.aceptar') }}" method="POST">
+                                                        @csrf
+                                                        <button class="btn btn-primary">
+                                                            Acepto los términos y condiciones del Contrato Digital
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        @endif
 
                                                 </div>
 

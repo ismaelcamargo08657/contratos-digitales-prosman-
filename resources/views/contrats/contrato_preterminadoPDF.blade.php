@@ -26,11 +26,24 @@
                     <div class=WordSection1>
 
 
-                        <h1 align=center style='margin-left:11.5pt;text-align:center'><a name="_Hlk211424025"><span
-                                    lang=ES style='font-size:9.0pt'>CONTRATO INDIVIDUAL
-                                    DE <span style='letter-spacing:-.1pt'>TRABAJO POR TIEMPO
-                                        DETERMINADO</span></span></a>
-                        </h1>
+                       <table width="100%" style="border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px;">
+    <tr>
+        <td width="20%" align="left" valign="middle">
+            <img src="{{ public_path('img/logo1.png') }}" alt="Logo" style="height: 60px;">
+        </td>
+        
+        <td width="80%" align="right" valign="middle">
+            <div style="font-family: Arial, sans-serif; text-align: right;">
+                <h1 style="margin: 0; font-size: 14pt; text-transform: uppercase; color: #000;">
+                    Contrato Individual de Trabajo
+                </h1>
+                <p style="margin: 0; font-size: 11pt; color: #666; text-transform: uppercase;">
+                    Por Tiempo Determinado
+                </p>
+            </div>
+        </td>
+    </tr>
+</table>
 
                         <p class=MsoBodyText style='margin-top:6.55pt'><b><span lang=ES
                                     style='font-size:9.0pt;font-family:"Arial",sans-serif'>&nbsp;</span></b></p>

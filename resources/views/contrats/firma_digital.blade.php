@@ -12,10 +12,15 @@
                     Instrucciones para subir tu INE y firma digital
                 </h2>
 
-                <a href="{{ route('contrats.main') }}" class="btn btn-primary btn-sm">
-                    <i class="fa-solid fa-arrow-left me-1"></i> Atrás
-                </a>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-danger btn-sm rounded-pill shadow-sm" onclick="location.reload();">
+                        <i class="fa-solid fa-rotate me-1"></i> Recargar
+                    </button>
 
+                    <a href="{{ route('contrats.main') }}" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-arrow-left me-1"></i> Atrás
+                    </a>
+                </div>
             </div>
 
 
@@ -74,7 +79,7 @@
                         </h5>
 
                         <ul class="small mb-3">
-                            <li>1 - Usa el recuadro blanco para dibujar tu firma con el dedo o con un mouse de computadora.
+                            <li>1 - Usa el recuadro gris para dibujar tu firma con el dedo o con un mouse de computadora.
                             </li>
                             <li>2 - Intenta que tu firma sea lo más similar posible a la de tu identificación oficial.</li>
                         </ul>

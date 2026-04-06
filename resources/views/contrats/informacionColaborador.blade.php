@@ -203,9 +203,6 @@
 
                                 </div>
 
-
-
-
                                 <h5 class="mt-4 mb-3 pb-2 border-bottom border-secondary text-dark">
                                     <i class="fa-solid fa-briefcase me-2 colorsecundario"></i>
                                     Datos Cedis

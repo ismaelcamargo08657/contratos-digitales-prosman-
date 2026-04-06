@@ -6,12 +6,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Models\TeamworkEvento;
 
-
 class Paso2ContratacionController extends Controller
 {
     public function mostrarMain()
     {
-
         $idUsuario = Auth::user()->idColaborador;
 
 
@@ -20,6 +18,7 @@ class Paso2ContratacionController extends Controller
                 col.Nombre,
                 col.Apellido_Paterno,
                 col.Apellido_Materno
+             
             FROM nxgcommx_intranet_cya.contratos c
             INNER JOIN nxgcommx_intranet_cya.colaborador col
                 ON c.idColaborador = col.idColaborador
@@ -44,32 +43,35 @@ class Paso2ContratacionController extends Controller
 
 
 
+        $eventoContrato = TeamworkEvento::where('colaborador_id', $idUsuario)
+            ->where('tipo_actividad', 'contratos')
+            ->whereIn('departamento', ['Operacion_CYA', 'UNID_LIMPIEZA'])
+            ->orderByDesc('created_at')
+            ->first();
+
+    
+        $tipoContrato = $eventoContrato ? $eventoContrato->tipo_contrato : null;
+
+        $complemento = DB::table('complementos')
+            ->where('id_colaborador', $idUsuario)
+            ->first();
 
 
 
+        $complemento = DB::table('complementos')
+            ->where('id_colaborador', $idUsuario)
+            ->first();
 
-        $tipoContrato = null;
 
-        if ($eventoContrato) {
-            if ($eventoContrato->tipo_contrato == 1) {
-                $tipoContrato = 30;
-            } elseif ($eventoContrato->tipo_contrato == 2) {
-                $tipoContrato = 90;
-            } elseif ($eventoContrato->tipo_contrato == 3) {
-              
-                $tipoContrato = 3; 
-            }
-        }
+        $proyectoAsignado = $complemento ? $complemento->Proyecto_Asignado : null;
+
 
         return view('contrats.main', [
-            'nombreCompleto' => $nombreCompleto,
-            'contrato' => $contrato,
-            'tipoContrato' => $tipoContrato,
+            'nombreCompleto'   => $nombreCompleto,
+            'contrato'         => $contrato,
+            'tipoContrato'     => $tipoContrato,
+            'proyectoAsignado' => $proyectoAsignado,
+
         ]);
     }
 }
-
-
-        
-
-

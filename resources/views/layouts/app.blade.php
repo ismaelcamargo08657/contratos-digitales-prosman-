@@ -24,16 +24,17 @@
 
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous">
     </script>
 
-  <script src="{{ asset('js/ine-preview.js') }}"></script>
-  <script src="{{ asset('js/firma.js') }}"></script>
+    <script src="{{ asset('js/ine-preview.js') }}"></script>
+    <script src="{{ asset('js/firma.js') }}"></script>
 
- 
+
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -95,6 +96,126 @@
 
                             </li>
                         @endguest
+
+                        <div class="position-fixed bottom-0 end-0 p-4" style="z-index: 1050;">
+                            <button type="button"
+                                class="btn btn-primary btn-lg rounded-circle shadow-lg d-flex justify-content-center align-items-center"
+                                style="width: 65px; height: 65px;" data-bs-toggle="modal"
+                                data-bs-target="#soporteModal">
+                                <i class="fa-solid fa-headset fs-3"></i>
+                            </button>
+                        </div>
+
+                        <div class="position-fixed bottom-0 end-0 p-4" style="z-index: 1050;">
+                            <button type="button"
+                                class="btn btn-primary btn-lg rounded-circle shadow-lg d-flex justify-content-center align-items-center"
+                                style="width: 65px; height: 65px;" data-bs-toggle="modal"
+                                data-bs-target="#soporteModal">
+                                <i class="fa-solid fa-headset fs-3"></i>
+                            </button>
+                        </div>
+
+                        <div class="modal fade" id="soporteModal" tabindex="-1" aria-labelledby="soporteModalLabel"
+                            aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content border-0 shadow-lg rounded-4">
+                                    <div class="modal-header bg-primary text-white rounded-top-4">
+                                        <h5 class="modal-title fw-bold" id="soporteModalLabel">
+                                            <i class="fa-solid fa-headphones me-2"></i>Soporte en Vivo
+                                        </h5>
+                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body text-center p-4">
+                                        <p class="mb-4">Para que nuestro asesor de contac center pueda ayudarte a
+                                            generar su contrato digital, necesitamos que
+                                            compartas tu pantalla. Haz clic en el botón de abajo y selecciona "Permitir"
+                                            en la ventana emergente.</p>
+
+                                        <button id="btn-compartir-pantalla"
+                                            class="btn btn-primary btn-lg fw-bold px-4 rounded-pill shadow-sm">
+                                            <i class="fa-solid fa-desktop me-2"></i> Compartir mi pantalla
+                                        </button>
+
+                                        <div id="status-compartir" class="mt-4 d-none">
+                                            <div class="alert alert-primary d-flex align-items-center" role="alert">
+                                                <div class="spinner-grow spinner-grow-sm text-danger me-2"
+                                                    role="status"></div>
+                                                <div>
+                                                    <strong>¡Transmisión activa!</strong> El asesor de contac center
+                                                    ahora puede ver tu
+                                                    pantalla.
+                                                </div>
+                                            </div>
+                                            <video id="mi-pantalla-preview"
+                                                class="w-100 rounded border shadow-sm mt-2" autoplay playsinline
+                                                muted></video>
+
+                                            <button id="btn-detener-pantalla"
+                                                class="btn btn-outline-danger btn-sm mt-3">
+                                                <i class="fa-solid fa-stop me-1"></i> Detener transmisión
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <script>
+                             const idColaborador = "{{ auth()->id() }}"; 
+                            let localStream = null;
+                            let peer = null;
+
+                            document.getElementById('btn-compartir-pantalla').addEventListener('click', async function() {
+                                const btnIniciar = this;
+                                const statusDiv = document.getElementById('status-compartir');
+                                const videoPreview = document.getElementById('mi-pantalla-preview');
+
+                                try {
+
+                                    localStream = await navigator.mediaDevices.getDisplayMedia({
+                                        video: {
+                                            cursor: "always"
+                                        },
+                                        audio: false
+                                    });
+                                    videoPreview.srcObject = localStream;
+
+                                    btnIniciar.classList.add('d-none');
+                                    statusDiv.classList.remove('d-none');
+
+
+                                    peer = new Peer('colaborador-' + idColaborador);
+
+                                    peer.on('open', function(id) {
+                                        console.log('Esperando conexión en el canal: ' + id);
+                                    });
+
+
+                                    peer.on('call', function(call) {
+                                        console.log("¡El Contac Center está pidiendo ver la pantalla!");
+
+                                        call.answer(localStream);
+                                    });
+
+                                    localStream.getVideoTracks()[0].onended = function() {
+                                        detenerCompartir(btnIniciar, statusDiv, videoPreview);
+                                    };
+
+                                } catch (error) {
+                                    console.error("Error al compartir: ", error);
+                                    alert("No se pudo acceder a tu pantalla.");
+                                }
+                            });
+                        </script>
+
+
+
+
+
                     </ul>
                 </div>
             </div>
@@ -117,7 +238,8 @@
     <script src="{{ asset('js/validacionSolicitudEmpleo.js') }}"></script>
     <script src="{{ asset('js/validacionesCuestionarioMedico.js') }}"></script>
     <script src="{{ asset('js/deshabilitarBotonesMain.js') }}"></script>
-  
+    <script src="{{ asset('js/cuestionario.js') }}"></script>
+
 </body>
 
 </html>

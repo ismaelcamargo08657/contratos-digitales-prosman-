@@ -14,6 +14,7 @@ use App\Http\Controllers\AnexosController;
 use App\Http\Controllers\reglamentoController;
 use App\Http\Controllers\cuestionarioController;
 
+
 use App\Http\Controllers\MedicoController;
 
 
@@ -21,10 +22,6 @@ use App\Http\Controllers\MedicoController;
 use App\Http\Controllers\EmailController;
 
 Auth::routes();
-
-
-
-
 
 Route::middleware(['auth'])->group(function () {
 
@@ -38,6 +35,13 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/getInformation', [InformacionColaboradorController::class, 'index'])->name('informacionColaborador');
 
 
+
+    Route::post('/anexos/aceptar', [App\Http\Controllers\AnexosController::class, 'aceptarAnexo'])->name('anexos.aceptar');
+
+    
+
+// ... tus otras rutas ...
+Route::get('/reglamento/descargar', [reglamentoController::class, 'descargarReglamentoPdf'])->name('reglamento.descargar');
     //Información de main
 
     Route::get('/main', [Paso2ContratacionController::class, 'mostrarMain'])->name('main');
@@ -56,30 +60,31 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/anexos', [AnexosController::class, 'mostrarAnexo'])
         ->name('anexos');
-
     //contrato
 
     Route::get('/contrato', [ContratoController::class, 'mostrarContrato'])->name('contrato');
     Route::get('/contratos', [ContratoController::class, 'mostrarContratopreterminado'])->name('contrato_preterminado');
 
-
     Route::post('/contrato/aceptar', [ContratoController::class, 'aceptarContrato'])
         ->name('contrato.aceptar');
 
-Route::get('/ver-documento-seguro', [INEController::class, 'mostrarDocumentoTemporal'])
-    ->name('documento.temporal')
-    ->middleware('signed');
+    Route::get('/ver-documento-seguro', [INEController::class, 'mostrarDocumentoTemporal'])
+        ->name('documento.temporal')
+        ->middleware('signed');
 
-Route::post('/firma/resetear', [App\Http\Controllers\INEController::class, 'resetearFirma'])->name('firma.resetear');
-Route::post('/ine/resetear', [App\Http\Controllers\INEController::class, 'resetearINE'])->name('ine.resetear');
+    Route::post('/firma/resetear', [App\Http\Controllers\INEController::class, 'resetearFirma'])->name('firma.resetear');
+    Route::post('/ine/resetear', [App\Http\Controllers\INEController::class, 'resetearINE'])->name('ine.resetear');
 
+    Route::get('/contrato', [ContratoController::class, 'mostrarContrato'])->name('contrato');
 
+    Route::get('/anexos/cya', [AnexosController::class, 'mostrarCya'])->name('anexoscya');
+    Route::get('/anexos/afore', [AnexosController::class, 'mostrarAfore'])->name('anexos.afore');
+    Route::get('/anexos/farmacias', [AnexosController::class, 'mostrarFarmacos'])->name('anexos.farmacos');
+    Route::get('/anexos/unid', [AnexosController::class, 'mostrarUnid'])->name('anexosunid');
+    Route::get('/anexos/talisis', [AnexosController::class, 'mostrarTalisis'])->name('anexos.talisis');
     // contrato_pdf
-
     //solicitud de empleo
-
     Route::get('/solicitud_empleo', [SolicitudEmpleoDataController::class, 'index'])->name('solicitud_empleo');
-
 
     //cuestionario medico
     Route::get('/cuestionario_medico', [CuestionarioMedicoDataController::class, 'index'])->name('cuestionario_medico');
@@ -88,62 +93,35 @@ Route::post('/ine/resetear', [App\Http\Controllers\INEController::class, 'resete
         return view('contrats.cuestionario_medico.c_datos_generales');
     }); //eliminar despues de uni con el controlador
 
-
-
     Route::post('/aceptar-anexos', [ContratoController::class, 'aceptarAnexos'])->name('aceptar.anexos');
 
     Route::post('/update-contract', [ContratoController::class, 'updateStatusContratoDigital'])->name('update.contrat');
-
     // Email
     Route::post('/solicitud-empleo', [SolicitudEmpleoController::class, 'store'])->name('solicitud.store');
-
 
     Route::get('/generar-pdf', [PdfController::class, 'generar'])->name('generar.pdf');
     Route::post('/enviar-contrato', [EmailController::class, 'enviarContrato'])
         ->name('enviar.contrato');
 
-        
-
-
-
-// Agrega esto donde tengas tus otras rutas
-Route::post('/guardar-cuestionario-medico', [MedicoController::class, 'store'])->name('medico.store');
-        
-
-    //isma
-
+    Route::post('/guardar-cuestionario-medico', [MedicoController::class, 'store'])->name('medico.store');
 
     Route::get('/contrato-cubredescansos', [ContratoController::class, 'mostrarContratoCubredescansos'])
-    ->name('contrato.cubredescansos');
+        ->name('contrato.cubredescansos');
 
+    Route::get('/contratacion/reglamento', [reglamentoController::class, 'mostrarReglamento'])->name('reglamento');
 
+    Route::get('/cuestionario-medico', [cuestionarioController::class, 'cuestionario'])->name('cuestionario.create');
 
-
-
-
-
-Route::get('/contratacion/reglamento', [reglamentoController::class, 'mostrarReglamento'])->name('reglamento');
-
-
-
-
-
-
-
-Route::get('/cuestionario-medico', [cuestionarioController::class, 'cuestionario'])->name('cuestionario.create');
-
-
-Route::post('/aceptar-contrato', [ContratoController::class, 'aceptarContrato'])
-    ->name('aceptar.contrato');
-
+    Route::post('/aceptar-contrato', [ContratoController::class, 'aceptarContrato'])
+        ->name('aceptar.contrato');
 
     Route::get('/contrats/main', [Paso2ContratacionController::class, 'mostrarMain'])
         ->name('contrats.main');
 
+    Route::get('/tus-anexos', [AnexosController::class, 'mostrarAnexo'])->name('mostrar.anexos');
 
     Route::post('/guardar-ine-firma', [App\Http\Controllers\INEController::class, 'guardarINE'])
         ->name('guardar.ine');
-
 
     Route::post('/guardar-firma', [INEController::class, 'guardarFirma'])->name('guardar.firma');
 
@@ -151,6 +129,10 @@ Route::post('/aceptar-contrato', [ContratoController::class, 'aceptarContrato'])
     Route::post('/aceptar-anexo', [AnexosController::class, 'aceptarAnexo'])
         ->name('aceptar.anexo');
 
+
+
+
+Route::post('/cuestionario/guardar', [cuestionarioController::class, 'store'])->name('cuestionario.store');
 
     Route::post(
         '/guardar-datos-contrato',

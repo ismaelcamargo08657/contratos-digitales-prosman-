@@ -5,117 +5,84 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-use App\Models\Contrato;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Storage;
 
 class ContratoController extends Controller
 {
-    public function mostrarContrato()
+
+    private function obtenerDatosContrato()
     {
         $idColaborador = auth()->user()->idColaborador;
 
-     
         $data = DB::selectOne("
             SELECT 
-                col.Nombre,
-                col.Apellido_Paterno,
-                col.Apellido_Materno,
-                col.Email,
-                col.Edad, 
-                col.Sexo,
-                col.Direccion,
-                col.Colonia,
-                comp.Puesto,
-                comp.RFC,
-                comp.CURP,
-                comp.Emergencia_Nombre,
-                comp.Fecha_Ingreso,
-                comp.fecha_ingreso_Inicial 
+                col.Nombre, col.Apellido_Paterno, col.Apellido_Materno, col.Email, col.Edad, 
+                col.Sexo, col.Direccion, col.Colonia, comp.Puesto, comp.RFC, comp.CURP, 
+                comp.Emergencia_Nombre, comp.Fecha_Ingreso, comp.fecha_ingreso_Inicial 
             FROM nxgcommx_intranet_cya.colaborador col
-            LEFT JOIN nxgcommx_intranet_cya.complementos comp
-                ON comp.id_colaborador = col.idColaborador
-            WHERE col.idColaborador = ?
-            LIMIT 1
+            LEFT JOIN nxgcommx_intranet_cya.complementos comp ON comp.id_colaborador = col.idColaborador
+            WHERE col.idColaborador = ? LIMIT 1
         ", [$idColaborador]);
 
         if (!$data) {
             return abort(404, "No se encontró información del colaborador.");
         }
 
-        $nombreCompleto = $data->Nombre . ' ' . $data->Apellido_Paterno . ' ' . $data->Apellido_Materno;
-        $domicilio = trim(
-            ($data->Direccion ?? '') .
-                ($data->Colonia ? ', ' . $data->Colonia : '')
-        );
-
         $fechaIngreso = Carbon::parse($data->Fecha_Ingreso);
-        
-     
         $fechaIngresoInicial = $data->fecha_ingreso_Inicial ? Carbon::parse($data->fecha_ingreso_Inicial) : null;
-        
-        $fechaFinContrato = $fechaIngreso->copy()->addDays(30);
 
-        $contrato = DB::table('contratos')
-            ->where('idColaborador', $idColaborador)
-            ->first();
+        $contrato = DB::table('contratos')->where('idColaborador', $idColaborador)->first();
 
-        return view('contrats.contrato_prueba', [
+        return [
             'contrato' => $contrato,
-            'nombreCompleto' => $nombreCompleto,
+            'nombreCompleto' => $data->Nombre . ' ' . $data->Apellido_Paterno . ' ' . $data->Apellido_Materno,
             'puesto' => $data->Puesto ?? "SIN PUESTO",
             'idColaborador' => $idColaborador,
             'estatus_contratoDigital' => $contrato->status_contratos ?? 1,
             'edad' => $data->Edad,
             'fechaIngreso' => $fechaIngreso,
-            'fechaIngresoInicial' => $fechaIngresoInicial, 
-            'fechaFinContrato' => $fechaFinContrato,
+            'fechaIngresoInicial' => $fechaIngresoInicial,
+            'fechaFinContrato' => $fechaIngreso->copy()->addDays(30),
             'Sexo' => $data->Sexo,
-            'claveLector' => $contrato->clave_lector,
             'estado_civil' => $contrato->estado_civil ?? 'NO DEFINIDO',
-            'domicilio' => $domicilio,
+            'claveLector' => $contrato->clave_lector ?? null,
+            'domicilio' => trim(($data->Direccion ?? '') . ($data->Colonia ? ', ' . $data->Colonia : '')),
             'rfc' => $data->RFC,
             'curp' => $data->CURP,
             'beneficiario' => $data->Emergencia_Nombre,
             'email' => $data->Email
-        ]);
+        ];
     }
 
+    public function mostrarContrato()
+    {
+        return view('contrats.contrato_prueba', $this->obtenerDatosContrato());
+    }
+
+    public function mostrarContratopreterminado()
+    {
+        return view('contrats.contrato', $this->obtenerDatosContrato());
+    }
+
+    public function mostrarContratoCubredescansos()
+    {
+        return view('contrats.cubredescansos', $this->obtenerDatosContrato());
+    }
+
+
     public function aceptarContrato(Request $request)
-{
-    $idColaborador = auth()->user()->idColaborador;
+    {
+        $idColaborador = auth()->user()->idColaborador;
 
-    if ($request->tipo_contrato == 90) {
-   
-        DB::table('contratos')
-            ->where('idColaborador', $idColaborador)
-            ->update([
-                'status_contratos90' => 0,
-                'pdf_status' => 1
-            ]);
-
-    } elseif ($request->tipo_contrato == 3) {
-   
-        DB::table('contratos')
-            ->where('idColaborador', $idColaborador)
-            ->update([
-                'status_contratosCUBRE' => 0,
-                'pdf_status' => 1 
-            ]);
-
-    } else {
-       
         DB::table('contratos')
             ->where('idColaborador', $idColaborador)
             ->update([
                 'status_contratos' => 0,
-             
+                'pdf_status' => 1
             ]);
+
+        return redirect()->route('main')->with('success', 'Has aceptado correctamente tu contrato digital.');
     }
-
-
-    return redirect()->route('main')->with('success', 'Has aceptado correctamente tu contrato digital.');
-}
 
     public function viewContrato()
     {
@@ -125,152 +92,4 @@ class ContratoController extends Controller
             throw $th;
         }
     }
-
-    public function mostrarContratopreterminado()
-    {
-        $idColaborador = auth()->user()->idColaborador;
-
-
-        $data = DB::selectOne("
-            SELECT 
-                col.Nombre,
-                col.Apellido_Paterno,
-                col.Apellido_Materno,
-                col.Email,
-                col.Edad, 
-                col.Sexo,
-                col.Direccion,
-                col.Colonia,
-                comp.Puesto,
-                comp.RFC,
-                comp.CURP,
-                comp.Emergencia_Nombre,
-                comp.Fecha_Ingreso,
-                comp.fecha_ingreso_Inicial
-            FROM nxgcommx_intranet_cya.colaborador col
-            LEFT JOIN nxgcommx_intranet_cya.complementos comp
-                ON comp.id_colaborador = col.idColaborador
-            WHERE col.idColaborador = ?
-            LIMIT 1
-        ", [$idColaborador]);
-
-        if (!$data) {
-            return abort(404, "No se encontró información del colaborador.");
-        }
-
-        $nombreCompleto = $data->Nombre . ' ' . $data->Apellido_Paterno . ' ' . $data->Apellido_Materno;
-        $domicilio = trim(
-            ($data->Direccion ?? '') .
-                ($data->Colonia ? ', ' . $data->Colonia : '')
-        );
-
-        $fechaIngreso = Carbon::parse($data->Fecha_Ingreso);
-        
-       
-        $fechaIngresoInicial = $data->fecha_ingreso_Inicial ? Carbon::parse($data->fecha_ingreso_Inicial) : null;
-        
-        $fechaFinContrato = $fechaIngreso->copy()->addDays(30);
-
-        $contrato = DB::table('contratos')
-            ->where('idColaborador', $idColaborador)
-            ->first();
-
-        return view('contrats.contrato', [
-            'contrato' => $contrato,
-            'nombreCompleto' => $nombreCompleto,
-            'puesto' => $data->Puesto ?? "SIN PUESTO",
-            'idColaborador' => $idColaborador,
-            'estatus_contratoDigital' => $contrato->status_contratos90 ?? 1,
-            'edad' => $data->Edad,
-            'fechaIngreso' => $fechaIngreso,
-            'fechaIngresoInicial' => $fechaIngresoInicial, 
-            'fechaFinContrato' => $fechaFinContrato,
-            'Sexo' => $data->Sexo,
-            'estado_civil' => $contrato->estado_civil ?? 'NO DEFINIDO',
-            'claveLector' => $contrato->clave_lector,
-            'domicilio' => $domicilio,
-            'rfc' => $data->RFC,
-            'curp' => $data->CURP,
-            'beneficiario' => $data->Emergencia_Nombre,
-            'email' => $data->Email
-        ]);
-    }
-
-
-
-    public function mostrarContratoCubredescansos()
-    {
-        $idColaborador = auth()->user()->idColaborador;
-
-
-        $data = DB::selectOne("
-            SELECT 
-                col.Nombre,
-                col.Apellido_Paterno,
-                col.Apellido_Materno,
-                col.Email,
-                col.Edad, 
-                col.Sexo,
-                col.Direccion,
-                col.Colonia,
-                comp.Puesto,
-                comp.RFC,
-                comp.CURP,
-                comp.Emergencia_Nombre,
-                comp.Fecha_Ingreso,
-                comp.fecha_ingreso_Inicial
-            FROM nxgcommx_intranet_cya.colaborador col
-            LEFT JOIN nxgcommx_intranet_cya.complementos comp
-                ON comp.id_colaborador = col.idColaborador
-            WHERE col.idColaborador = ?
-            LIMIT 1
-        ", [$idColaborador]);
-
-        if (!$data) {
-            return abort(404, "No se encontró información del colaborador.");
-        }
-
-        $nombreCompleto = $data->Nombre . ' ' . $data->Apellido_Paterno . ' ' . $data->Apellido_Materno;
-        $domicilio = trim(
-            ($data->Direccion ?? '') .
-                ($data->Colonia ? ', ' . $data->Colonia : '')
-        );
-
-        $fechaIngreso = Carbon::parse($data->Fecha_Ingreso);
-        
-       
-        $fechaIngresoInicial = $data->fecha_ingreso_Inicial ? Carbon::parse($data->fecha_ingreso_Inicial) : null;
-        
-        $fechaFinContrato = $fechaIngreso->copy()->addDays(30);
-
-        $contrato = DB::table('contratos')
-            ->where('idColaborador', $idColaborador)
-            ->first();
-
-        return view('contrats.cubredescansos', [
-            'contrato' => $contrato,
-            'nombreCompleto' => $nombreCompleto,
-            'puesto' => $data->Puesto ?? "SIN PUESTO",
-            'idColaborador' => $idColaborador,
-            'estatus_contratoDigital' => $contrato->status_contratos90 ?? 1,
-            'edad' => $data->Edad,
-            'fechaIngreso' => $fechaIngreso,
-            'fechaIngresoInicial' => $fechaIngresoInicial, 
-            'fechaFinContrato' => $fechaFinContrato,
-            'Sexo' => $data->Sexo,
-            'estado_civil' => $contrato->estado_civil ?? 'NO DEFINIDO',
-            'claveLector' => $contrato->clave_lector,
-            'domicilio' => $domicilio,
-            'rfc' => $data->RFC,
-            'curp' => $data->CURP,
-            'beneficiario' => $data->Emergencia_Nombre,
-            'email' => $data->Email
-        ]);
-    }
-
-
-
 }
-
-
-

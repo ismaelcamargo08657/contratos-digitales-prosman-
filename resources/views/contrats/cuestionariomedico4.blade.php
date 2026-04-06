@@ -39,21 +39,21 @@
                                 farmacológico o terapéutico?</p>
                             <div class="row g-3 mb-3">
                                 <div class="col-6">
-                                    <input type="radio" class="btn-check" name="tratamiento_medico" id="q1_si" value="si" autocomplete="off" required
-                                        value="si" autocomplete="off">
+                                    <input type="radio" class="btn-check" name="tratamiento_medico" id="q1_si"
+                                        value="si" required autocomplete="off">
                                     <label class="btn btn-outline-primary w-100 py-3 fs-5 fw-bold" for="q1_si">Sí</label>
-                                    
                                 </div>
                                 <div class="col-6">
-                                   <input type="radio" class="btn-check" name="tratamiento_medico" id="q1_no" value="no" autocomplete="off" required
-                                        value="no" autocomplete="off">
+                                    <input type="radio" class="btn-check" name="tratamiento_medico" id="q1_no"
+                                        value="no" required autocomplete="off">
                                     <label class="btn btn-outline-primary w-100 py-3 fs-5 fw-bold" for="q1_no">No</label>
                                 </div>
                             </div>
                             <div class="mt-3">
                                 <label class="form-label small fw-bold text-uppercase text-secondary">Si respondió "Sí",
                                     detalle:</label>
-                                <input type="text" name="detalle_tratamiento" class="form-control form-control-lg">
+                                <input type="text" name="detalle_tratamiento" id="detalle_tratamiento"
+                                    class="form-control form-control-lg">
                             </div>
                         </div>
                     </div>
@@ -876,13 +876,22 @@
                         </p>
                     </div>
 
-                    <div class="text-center mb-5 pb-5">
-                        <button type="submit" class="btn btn-primary btn-lg px-5 py-3 fw-bold rounded-4 shadow w-100"
-                            style="max-width: 300px;">
-                            Guardar Cuestionario
-                        </button>
-                    </div>
+                   <form method="POST" action="{{ route('cuestionario.store') }}">
+    @csrf
+    
+    <div class="text-center mb-5 pb-5">
+        <button type="submit" class="btn btn-primary btn-lg px-5 py-3 fw-bold rounded-4 shadow w-100" style="max-width: 300px;">
+            Guardar Cuestionario
+        </button>
+    </div>
+</form>
+
+
+
+                    
 
                 </form>
             </div>
         @endsection
+
+        

@@ -6,10 +6,12 @@
             <div class="col-lg-10">
                 <div class="card shadow-lg border-0 rounded-4 bg-light">
                     <div
-                        class="card-header text-white rounded-top-4 d-flex align-items-center justify-content-between px-4 py-3">
-                        <span class="h5 mb-0 text-dark">
-                            <i class="fa-solid fa-file-contract me-2 text-dark"></i> PROSMAN – CONTRATO DIGITAL
+                        class="card-header bg-white rounded-top-4 d-flex align-items-center justify-content-between px-4 py-3 border-bottom border-2">
+                        <span class="h5 mb-0 text-dark fw-semibold">
+                            <i class="fa-solid fa-file-signature me-2 "></i>
+                            PROSMAN <span class="text-muted fw-normal">| Contrato Digital</span>
                         </span>
+
                     </div>
                     <div class="card-body p-4">
                         @if (session('status'))
@@ -18,9 +20,15 @@
                             </div>
                         @endif
                         <div class="bg-white rounded p-3 shadow-sm mb-4">
-                            <div class="d-flex align-items-center mb-3">
-                                <img src="{{ asset('img/logo1.png') }}" height="60" class="me-4">
-                                <h2 class="fs-5">Plataforma Digital de Documentación Laboral</h2>
+                            <div
+                                class="d-flex align-items-center bg-light rounded-4 p-3 mb-4 border border-light-subtle shadow-sm">
+                                <div
+                                    class="bg-white p-2 rounded-3 shadow-sm me-4 d-flex align-items-center justify-content-center">
+                                    <img src="{{ asset('img/logo1.png') }}" alt="Logo" height="50">
+                                </div>
+                                <h2 class="fs-5 fw-semibold mb-0 text-dark">
+                                    Plataforma Digital de Documentación Laboral
+                                </h2>
                             </div>
                             <div class="text-justify">
                                 <p class="mb-2">

@@ -16,10 +16,16 @@ class MedicoController extends Controller
 
         $respuestas = $request->except(['_token', 'idColaborador', 'nombre_colaborador']);
 
-        $cuestionario = Medico::create([
-            'idColaborador' => $request->idColaborador,
-            'respuestas' => $respuestas
-        ]);
+$cuestionario = Medico::updateOrCreate(
+
+    ['idColaborador' => $request->idColaborador],
+    
+
+    [
+        'respuestas' => $respuestas,
+        'cuestionario' => 1
+    ]
+);
 
         $diccionarioPreguntas = $this->getDiccionario();
         $idColaborador = $request->idColaborador;
@@ -152,5 +158,8 @@ class MedicoController extends Controller
 
     
     }
+
+
+
 
 

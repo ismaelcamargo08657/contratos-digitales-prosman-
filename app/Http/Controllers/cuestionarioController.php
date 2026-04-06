@@ -82,4 +82,86 @@ return view('contrats.cuestionariomedico4', [
     'email' => $data->Email
 ]);
     }
+
+
+    public function store(Request $request)
+{
+   
+    $rules = [
+        'idColaborador'           => 'required',
+  
+        'tratamiento_medico'      => 'required|in:si,no',
+        'enfermedad_cronica'      => 'required|in:si,no',
+        'q1_hospitalizado'        => 'required|in:si,no',
+        'q2_medicamentos'         => 'required|in:si,no',
+        'q5_pie_continuo'         => 'required|in:si,no',
+        'q6_caminar'              => 'required|in:si,no',
+        'q7_limitacion'           => 'required|in:si,no',
+        'q8_obesidad'              => 'required|in:si,no',
+        'q9_desmayos'             => 'required|in:si,no',
+        'q10_respiratorias'       => 'required|in:si,no',
+        'q11_vision'              => 'required|in:si,no',
+        'q12_vision_doble'        => 'required|in:si,no',
+        'q13_auditiva'            => 'required|in:si,no',
+        'q14_coordinacion'        => 'required|in:si,no',
+        'q15_psicologico'         => 'required|in:si,no',
+        'q16_tratamiento'         => 'required|in:si,no',
+        'q17_estres'              => 'required|in:si,no',
+        'q18_alcohol'             => 'required|in:si,no',
+        'q19_sustancias'          => 'required|in:si,no',
+        'q20_adicciones'          => 'required|in:si,no',
+        'q21_problemas_consumo'   => 'required|in:si,no',
+
+     
+        'detalle_tratamiento'        => 'required_if:tratamiento_medico,si|nullable|min:3',
+        'especifique_enfermedad'     => 'required_if:enfermedad_cronica,si|nullable|min:3',
+        'q1_motivo'                  => 'required_if:q1_hospitalizado,si|nullable|min:3',
+        'q2_cuales_medicamentos'     => 'required_if:q2_medicamentos,si|nullable|min:3',
+        'q7_descripcion_limitacion'  => 'required_if:q7_limitacion,si|nullable|min:3',
+        'q16_detalle_tratamiento'    => 'required_if:q16_tratamiento,si|nullable|min:3',
+    ];
+
+
+    $messages = [
+        'required'    => 'Esta respuesta es obligatoria.',
+        'required_if' => 'Como seleccionaste "Sí", por favor escribe los detalles solicitados.',
+        'min'         => 'El detalle debe tener al menos :min caracteres.',
+    ];
+
+ 
+    $request->validate($rules, $messages);
+
+
+
+    return redirect()->back()->with('success', 'Cuestionario guardado correctamente.');
 }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

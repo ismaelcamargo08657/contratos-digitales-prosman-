@@ -8,30 +8,36 @@
 
 
 
-            <div class="w-100 mb-4">
+        
 
 
-
-                <div class="d-flex align-items-center justify-content-between">
-
-
-
+        
 
 
 
 
-                    <div class="d-flex align-items-center">
 
-                        <body lang=ES-MX link=blue vlink=purple style='word-wrap:break-word'>
+
+
+                 
 
                             <div class=WordSection1>
 
 
-                                <h1 align=center style='margin-left:11.5pt;text-align:center'><a name="_Hlk211424025"><span
-                                            lang=ES style='font-size:9.0pt'>CONTRATO INDIVIDUAL
-                                            DE <span style='letter-spacing:-.1pt'>TRABAJO POR TIEMPO
-                                                DETERMINADO</span></span></a>
-                                </h1>
+                                <div class="d-flex align-items-center border-bottom pb-3 mb-4">
+    <div class="bg-white p-2 rounded-3 shadow-sm me-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+        <img src="{{ asset('img/logo1.png') }}" alt="Logo" style="max-height: 100%; max-width: 100%;">
+    </div>
+
+    <div>
+        <h1 class="m-0 text-uppercase fw-bold" style="font-size: 1.25rem; letter-spacing: 0.5px; color: #333;">
+            Contrato Individual de Trabajo
+        </h1>
+        <p class="m-0 text-muted text-uppercase" style="font-size: 0.9rem;">
+            Por Tiempo Determinado
+        </p>
+    </div>
+</div>
 
                                 <p class=MsoBodyText style='margin-top:6.55pt'><b><span lang=ES
                                             style='font-size:9.0pt;font-family:"Arial",sans-serif'>&nbsp;</span></b></p>
@@ -3083,7 +3089,7 @@ font-family:"Arial",sans-serif'>&nbsp;</span></p>
                                                         </h5>
                                                         <span class="text-muted">TRABAJADOR</span>
                                                     </div>
-                                                    @if ($contrato->status_contratos90 == 0)
+                                                    @if ($contrato->status_contratos == 0)
                                                         <div class="alert alert-primary text-center p-4 my-4">
                                                             <strong>¡Proceso completado!</strong><br>
 

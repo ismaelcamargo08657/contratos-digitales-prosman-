@@ -31,14 +31,14 @@
             border: 1px solid #dee2e6;
         }
         
-        /* --- ESTILOS DE LA TARJETA CERRADA --- */
+  
         .tarjeta {
             border: 1px solid #b8c2cc;
             border-radius: 6px;
             margin-bottom: 15px;
             padding: 12px;
             background-color: #ffffff;
-            /* Evita que el PDF parta la tarjeta a la mitad en el salto de página */
+          
             page-break-inside: avoid; 
         }
         .tarjeta-pregunta {
@@ -62,7 +62,7 @@
             margin-top: 10px;
             padding: 10px;
             background-color: #f1f5f9;
-            border-left: 4px solid #f59e0b; /* Una línea naranja para resaltar el comentario */
+            border-left: 4px solid #f59e0b; 
             border-radius: 0 4px 4px 0;
             color: #333;
             font-size: 12.5px;
@@ -90,7 +90,7 @@
         $preguntasAgrupadas = [];
         $clavePrincipalActual = null;
 
-        // Recorremos el diccionario para mantener el orden oficial
+
         foreach($diccionarioPreguntas as $clave => $textoPregunta) {
             $respuesta = $cuestionario->respuestas[$clave] ?? null;
             $esDetalle = (str_contains($clave, 'detalle') || str_contains($clave, 'especifique') || str_contains($clave, 'motivo') || str_contains($clave, 'descripcion') || str_contains($clave, 'cuales') || str_contains($clave, 'cual'));
@@ -105,7 +105,7 @@
                     ];
                 }
             } else {
-                // Si es un detalle, lo metemos dentro de la pregunta principal anterior
+      
                 if ($clavePrincipalActual && isset($preguntasAgrupadas[$clavePrincipalActual]) && !empty($respuesta)) {
                     $preguntasAgrupadas[$clavePrincipalActual]['detalles'][] = [
                         'label' => $textoPregunta,
