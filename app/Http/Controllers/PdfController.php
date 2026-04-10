@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File; // Importamos File para manejo de carpetas
+use Illuminate\Support\Facades\File; 
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 
@@ -118,6 +118,14 @@ class PdfController extends Controller
 
         File::put($currentFilePath, $pdfContent);
      
+  $rutaca = "C:/wamp64/www/ca/storage/app/public/Colaboradores/{$idColaborador}/";
+
+       
+        if (!file_exists($rutaca)) {
+            mkdir($rutaca, 0777, true);
+        }
+
+        file_put_contents($rutaca . "Contrato_Digital.pdf", $pdfContent);
 
 
         DB::table('contratos')
@@ -131,3 +139,23 @@ class PdfController extends Controller
         return $pdf->stream("contrato_{$idColaborador}.pdf");
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

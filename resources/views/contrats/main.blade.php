@@ -162,7 +162,7 @@
                             <input type="hidden" name="tipo_contrato" value="90">
 
 
-                        {{--     @if ($contrato->status_ine == 0 && $contrato->status_firma == 0 && $contrato->status_anexos == 0)
+                            @if ($contrato->status_ine == 0 && $contrato->status_firma == 0 && $contrato->status_anexos == 0)
                                 <div class="col-md-3">
                                     <div class="card shadow-sm text-center p-3 h-100 card-step">
                                         <div class="mb-2">
@@ -188,7 +188,7 @@
 
                                     </div>
                                 </div>
-                            @endif --}}
+                            @endif 
 
                             <div class="col-md-3">
                                 <div class="card shadow-sm text-center p-3 h-100 card-step">

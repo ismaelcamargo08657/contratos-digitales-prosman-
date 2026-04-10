@@ -31,17 +31,32 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/informacion_basica', [App\Http\Controllers\InformacionBasicaController::class, 'index'])->name('informacion_basica');
 
-    //Obtencion de informacion
+    
     Route::get('/getInformation', [InformacionColaboradorController::class, 'index'])->name('informacionColaborador');
+
+
+
+
+
+Route::get('/soporte-en-vivo', function () {
+       
+        $idColaborador = \Illuminate\Support\Facades\Auth::user()->idColaborador;
+        
+       
+        return view('soporte-vivo', [
+            'idColaborador' => $idColaborador
+        ]); 
+    })->middleware('auth')->name('soporte.vivo');
+
 
 
 
     Route::post('/anexos/aceptar', [App\Http\Controllers\AnexosController::class, 'aceptarAnexo'])->name('anexos.aceptar');
 
-    
 
-// ... tus otras rutas ...
-Route::get('/reglamento/descargar', [reglamentoController::class, 'descargarReglamentoPdf'])->name('reglamento.descargar');
+
+    // ... tus otras rutas ...
+    Route::get('/reglamento/descargar', [reglamentoController::class, 'descargarReglamentoPdf'])->name('reglamento.descargar');
     //Información de main
 
     Route::get('/main', [Paso2ContratacionController::class, 'mostrarMain'])->name('main');
@@ -132,7 +147,7 @@ Route::get('/reglamento/descargar', [reglamentoController::class, 'descargarRegl
 
 
 
-Route::post('/cuestionario/guardar', [cuestionarioController::class, 'store'])->name('cuestionario.store');
+    Route::post('/cuestionario/guardar', [cuestionarioController::class, 'store'])->name('cuestionario.store');
 
     Route::post(
         '/guardar-datos-contrato',

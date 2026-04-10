@@ -232,39 +232,33 @@
 
 
             @if ($status_ine == 0 && $status_firma == 1)
-                <section id="firmadiv">
+                <section id="firmadiv" class="p-4 bg-light rounded shadow-sm my-4">
+                    <h3 class="fw-bold mb-4 text-center">Firme su documento en 3 pasos:</h3>
 
-                    <h4 class="fw-semibold">Firma digital</h4>
-
-                    <p class="small text-muted">
-                        Esta firma digital será usada en documentos conforme a la legislación vigente.
-                    </p>
-
-                    <div class="d-flex justify-content-center mb-3">
-                        <canvas id="signature-pad" class="border rounded shadow-lg bg-secondary"
-                            style="width: 80%; height: 200px;"></canvas>
+                    <div class="mb-4">
+                        <h4 class=" fw-bold">1. Dibuje su firma aquí abajo </h4>
+                        <canvas id="signature-pad"
+                            class="border border-3 border-dark rounded bg-secondary w-100 shadow-sm"
+                            style="height: 250px; cursor: crosshair;"></canvas>
                     </div>
 
-                    <div class="d-flex justify-content-center mb-3">
-                        <button type="button" id="clear" class="btn btn-warning">
-                            <i class="fas fa-undo"></i> Resetear
+                    <div class="mb-4">
+                        <h4 class="text-danger fw-bold">2. ¿Se equivocó? (Opcional)</h4>
+                        <button type="button" id="clear" class="btn btn-outline-danger btn-lg w-100">
+                            Haga clic aquí para borrar y empezar de nuevo
                         </button>
                     </div>
 
                     <form id="firmForm" method="POST" action="{{ route('guardar.firma') }}">
                         @csrf
-
                         <input type="hidden" name="idColaborador" value="{{ auth()->user()->idColaborador }}">
                         <input type="hidden" name="firma" id="firma">
 
-                        <div class="d-flex justify-content-end">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fa-solid fa-floppy-disk"></i> Guardar Firma
-                            </button>
-                        </div>
-
+                        <h4 class="text-primary fw-bold">3. ¿Terminó?</h4>
+                        <button type="submit" class="btn btn-primary btn-lg w-100 py-3 fs-4 fw-bold shadow">
+                            GUARDAR MI FIRMA
+                        </button>
                     </form>
-
                 </section>
             @endif
 
