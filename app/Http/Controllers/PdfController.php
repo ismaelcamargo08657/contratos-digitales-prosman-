@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File; 
+use Illuminate\Support\Facades\File;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 
@@ -13,7 +13,7 @@ class PdfController extends Controller
     {
         $idColaborador = auth()->user()->idColaborador;
 
-     
+
         $data = DB::selectOne("
             SELECT 
                 col.Nombre, col.Apellido_Paterno, col.Apellido_Materno, col.Email, col.Edad,
@@ -49,18 +49,28 @@ class PdfController extends Controller
             default => abort(404, "Tipo de contrato no válido para generar PDF."),
         };
 
-        $vistaAnexo = match ((int)$data->proyecto_Asignado) {
-            1 => 'pdfanexos.anexocyaPDF',
-            2 => 'pdfanexos.anexostalisisPDF',
-            3 => 'pdfanexos.anexosaforePDF',
-            4 => 'pdfanexos.anexofarmacosPDF',
-            5 => 'pdfanexos.anexounidPDF',
-            default => null,
-        };
 
-       
+
+
+
+        if ((int)$evento->tipo_contrato === 3) {
+
+            $vistaAnexo = 'pdfanexos.anexocubresPDF';
+        } else {
+
+            $vistaAnexo = match ((int)$data->proyecto_Asignado) {
+                1 => 'pdfanexos.anexocyaPDF',
+                2 => 'pdfanexos.anexostalisisPDF',
+                3 => 'pdfanexos.anexosaforePDF',
+                4 => 'pdfanexos.anexofarmacosPDF',
+                5 => 'pdfanexos.anexounidPDF',
+                default => null,
+            };
+        }
+
+
         $fechaIngreso = Carbon::parse($data->Fecha_Ingreso)->locale('es');
-        
+
         $datosVista = [
             'nombreCompleto' => $data->Nombre . ' ' . $data->Apellido_Paterno . ' ' . $data->Apellido_Materno,
             'puesto' => $data->Puesto ?? "SIN PUESTO",
@@ -84,30 +94,30 @@ class PdfController extends Controller
             'responsableCedis' => $data->Responsable_Cedis ?? "SIN RESPONSABLE",
         ];
 
-        
+
         $htmlContrato = view($vistaContrato, $datosVista)->render();
-        
+
         if ($vistaAnexo) {
-            $htmlAnexo = view($vistaAnexo, $datosVista)->render(); 
+            $htmlAnexo = view($vistaAnexo, $datosVista)->render();
             $htmlContratoLimpio = str_ireplace(['</body>', '</html>'], '', $htmlContrato);
             $htmlAnexoLimpio = preg_replace('/^.*?<body[^>]*>/is', '', $htmlAnexo);
             $htmlCombinado = $htmlContratoLimpio . '<div style="page-break-before: always;"></div>' . $htmlAnexoLimpio;
         } else {
-            $htmlCombinado = $htmlContrato; 
+            $htmlCombinado = $htmlContrato;
         }
-  
-   
+
+
         $pdf = Pdf::loadHTML($htmlCombinado);
         $pdfContent = $pdf->output();
 
-      
+
         $pathActual = storage_path("app/public/Datos_Colaborador/{$idColaborador}/historial/contrato_actual/");
         $pathPasados = storage_path("app/public/Datos_Colaborador/{$idColaborador}/historial/contratos_pasados/");
 
 
         File::ensureDirectoryExists($pathActual);
         File::ensureDirectoryExists($pathPasados);
-      
+
 
         $currentFilePath = $pathActual . "contrato_{$idColaborador}.pdf";
 
@@ -117,10 +127,10 @@ class PdfController extends Controller
         }
 
         File::put($currentFilePath, $pdfContent);
-     
-  $rutaca = "C:/wamp64/www/ca/storage/app/public/Colaboradores/{$idColaborador}/";
 
-       
+        $rutaca = "C:/wamp64/www/ca/storage/app/public/Colaboradores/{$idColaborador}/";
+
+
         if (!file_exists($rutaca)) {
             mkdir($rutaca, 0777, true);
         }
@@ -139,23 +149,3 @@ class PdfController extends Controller
         return $pdf->stream("contrato_{$idColaborador}.pdf");
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

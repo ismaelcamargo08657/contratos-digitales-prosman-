@@ -5,10 +5,13 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Medico;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Storage;
+
+
 
 class MedicoController extends Controller
 {
-   public function store(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
             'idColaborador' => 'required|integer',
@@ -16,21 +19,17 @@ class MedicoController extends Controller
 
         $respuestas = $request->except(['_token', 'idColaborador', 'nombre_colaborador']);
 
-$cuestionario = Medico::updateOrCreate(
-
-    ['idColaborador' => $request->idColaborador],
-    
-
-    [
-        'respuestas' => $respuestas,
-        'cuestionario' => 1
-    ]
-);
+        $cuestionario = Medico::updateOrCreate(
+            ['idColaborador' => $request->idColaborador],
+            [
+                'respuestas' => $respuestas,
+                'cuestionario' => 1
+            ]
+        );
 
         $diccionarioPreguntas = $this->getDiccionario();
         $idColaborador = $request->idColaborador;
 
-     
         $data = \Illuminate\Support\Facades\DB::selectOne("
             SELECT Nombre, Apellido_Paterno, Apellido_Materno 
             FROM nxgcommx_intranet_cya.colaborador 
@@ -43,12 +42,27 @@ $cuestionario = Medico::updateOrCreate(
         } else {
             $nombreCompleto = 'NOMBRE NO DISPONIBLE';
         }
-      
 
+     
         $pdf = Pdf::loadView('medico.pdf', compact('cuestionario', 'diccionarioPreguntas', 'nombreCompleto', 'idColaborador'));
 
-        return $pdf->download('Cuestionario_Medico_' . $idColaborador . '.pdf');
+        $carpetaDestino = 'Datos_Colaborador/' . $idColaborador . '/historial/cuestionario medico';
+        $nombreArchivo = 'Cuestionario_Medico_' . $idColaborador . '.pdf';
+
+      
+        if (!Storage::disk('public')->exists($carpetaDestino)) {
+            Storage::disk('public')->makeDirectory($carpetaDestino);
+        }
+
+
+        Storage::disk('public')->put($carpetaDestino . '/' . $nombreArchivo, $pdf->output());
+
+      
+    return redirect()->route('main')->with('success', 'Cuestionario médico guardado correctamente.'); 
     }
+    
+
+
 
     public function show($idColaborador)
     {

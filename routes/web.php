@@ -54,7 +54,7 @@ Route::get('/soporte-en-vivo', function () {
     Route::post('/anexos/aceptar', [App\Http\Controllers\AnexosController::class, 'aceptarAnexo'])->name('anexos.aceptar');
 
 
-
+Route::get('/anexos/cubredescansos', [AnexosController::class, 'mostrarCubres'])->name('anexos.cubres');
     // ... tus otras rutas ...
     Route::get('/reglamento/descargar', [reglamentoController::class, 'descargarReglamentoPdf'])->name('reglamento.descargar');
     //Información de main

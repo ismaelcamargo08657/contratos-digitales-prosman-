@@ -79,6 +79,15 @@ class AnexosController extends Controller
 
 
 
+
+public function mostrarCubres()
+{
+    $datos = $this->obtenerDatosAnexos();
+    return view('contrats.anexos.anexoscubres', $datos);
+}
+
+
+
     public function aceptarAnexo()
     {
         $idColaborador = auth()->user()->idColaborador;
