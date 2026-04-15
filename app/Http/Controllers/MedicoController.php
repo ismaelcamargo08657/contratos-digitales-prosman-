@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Medico;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 
 
 
