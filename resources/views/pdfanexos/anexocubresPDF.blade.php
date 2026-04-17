@@ -1763,22 +1763,28 @@ margin-bottom:0cm;margin-left:49.1pt;margin-bottom:.0001pt;text-indent:0cm'>
                 <p class=MsoBodyText><span lang=ES>&nbsp;</span></p>
 
                  <div class="text-center my-5">
-   <p style="font-weight: bold; font-size: 16px; margin-bottom: 20px;">
-        Nombre y firma del trabajador:
-    </p>
+<p style="font-weight: bold; font-size: 14px; margin-bottom: 2px; text-transform: uppercase; text-align: center;">
+    POR “EL/LA TRABAJADOR(A)”
+</p>
 
-    <div style="height: 100px; width: 100%; margin-bottom: 5px;">
-        <img src="{{ public_path('storage/Datos_Colaborador/' . $idColaborador . '/historial/firmas_colaborador/firma_' . $idColaborador . '.png') }}" 
-             alt="Firma" 
-             style="height: 80px; width: auto; display: block; margin: 0 auto;">
-    </div>
+<p style="font-weight: bold; font-size: 14px; margin-bottom: 15px; color: #333; text-align: center;">
+    Nombre y firma del trabajador:
+</p>
 
-    <div style="border-top: 2px solid #000; width: 300px; margin: 0 auto; padding-top: 5px;">
-        <h5 style="font-weight: bold; margin: 0; text-transform: uppercase;">
-            {{ $nombreCompleto }}
-        </h5>
-        <span style="color: #6c757d; font-weight: bold; font-size: 12px;">TRABAJADOR</span>
+<div style="height: 90px; width: 100%; text-align: center; margin-bottom: 0;">
+    <img src="{{ public_path('storage/Datos_Colaborador/' . $idColaborador . '/historial/firmas_colaborador/firma_' . $idColaborador . '.png') }}" 
+         alt="Firma" 
+         style="height: 80px; width: auto; display: inline-block;">
+</div>
+
+<div style="border-top: 1.5px solid #000; width: 350px; margin: 0 auto; padding-top: 8px; text-align: center;">
+    <div style="font-weight: bold; font-size: 15px; text-transform: uppercase; margin-bottom: 2px;">
+        {{ $nombreCompleto }}
     </div>
+    <div style="color: #666; font-weight: bold; font-size: 11px; letter-spacing: 1px;">
+        TRABAJADOR(A)
+    </div>
+</div>
 
             </div>
 
@@ -3239,28 +3245,28 @@ line-height:14.6pt'><span lang=ES
                 <p class=MsoBodyText style='margin-top:2.0pt'><span lang=ES style='font-size:
 11.0pt'>&nbsp;</span></p>
 
- <p style="font-weight: bold; font-size: 14px; margin-bottom: 2px; text-transform: uppercase;">
-        POR “EL/LA TRABAJADOR(A)”
-    </p>
+<p style="font-weight: bold; font-size: 14px; margin-bottom: 2px; text-transform: uppercase; text-align: center;">
+    POR “EL/LA TRABAJADOR(A)”
+</p>
 
-    <p style="font-weight: bold; font-size: 14px; margin-bottom: 15px; color: #333;">
-        Nombre y firma del trabajador:
-    </p>
+<p style="font-weight: bold; font-size: 14px; margin-bottom: 15px; color: #333; text-align: center;">
+    Nombre y firma del trabajador:
+</p>
 
-    <div style="height: 90px; width: 100%; margin-bottom: 0;">
-        <img src="{{ public_path('storage/Datos_Colaborador/' . $idColaborador . '/historial/firmas_colaborador/firma_' . $idColaborador . '.png') }}" 
-             alt="Firma" 
-             style="height: 80px; width: auto; display: block; margin: 0 auto;">
+<div style="height: 90px; width: 100%; text-align: center; margin-bottom: 0;">
+    <img src="{{ public_path('storage/Datos_Colaborador/' . $idColaborador . '/historial/firmas_colaborador/firma_' . $idColaborador . '.png') }}" 
+         alt="Firma" 
+         style="height: 80px; width: auto; display: inline-block;">
+</div>
+
+<div style="border-top: 1.5px solid #000; width: 350px; margin: 0 auto; padding-top: 8px; text-align: center;">
+    <div style="font-weight: bold; font-size: 15px; text-transform: uppercase; margin-bottom: 2px;">
+        {{ $nombreCompleto }}
     </div>
-
-    <div style="border-top: 1.5px solid #000; width: 350px; margin: 0 auto; padding-top: 8px;">
-        <div style="font-weight: bold; font-size: 15px; text-transform: uppercase; margin-bottom: 2px;">
-            {{ $nombreCompleto }}
-        </div>
-        <div style="color: #666; font-weight: bold; font-size: 11px; letter-spacing: 1px;">
-            TRABAJADOR(A)
-        </div>
+    <div style="color: #666; font-weight: bold; font-size: 11px; letter-spacing: 1px;">
+        TRABAJADOR(A)
     </div>
+</div>
 
 </body>
 </html>
