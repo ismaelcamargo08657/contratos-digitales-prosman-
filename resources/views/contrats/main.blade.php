@@ -1,6 +1,105 @@
 @extends('layouts.app')
 
 @section('content')
+
+
+
+
+
+
+ <form action="{{ route('satisfaccion.store') }}" method="POST" id="formEncuestaSatisfaccion">
+        @csrf
+        <input type="hidden" name="id_contrato" value="{{ $contrato->id }}">
+        <input type="hidden" name="idColaborador" value="{{ $contrato->idColaborador }}">
+        <input type="hidden" name="idCallCenter" value="{{ $contrato->idCallCenter }}">
+       
+
+        <div class="modal fade" id="modalEncuesta" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg rounded-4">
+                    <div class="modal-header bg-primary text-white rounded-top-4">
+                        <h5 class="modal-title"><i class="fa-solid fa-pen-nib me-2"></i>¡Firma de contrato finalizada!</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="text-center mb-4">
+                            <i class="fa-solid fa-user-tie fa-3x text-drak"></i>
+                            <p class="mt-2 fw-bold ">Ayúdanos a evaluar nuestra atencion al cliente :</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="fw-bold mb-2 small text-uppercase ">1. Amabilidad del personal</label>
+                            <div class="d-flex justify-content-around bg-light p-3 rounded-3 border rating-group">
+                                <div class="rating-item">
+                                    <input type="radio" name="p1" class="d-none" id="mala" value="Mala"
+                                        required>
+                                    <label for="mala" class="text-center"><i
+                                            class="fa-solid fa-face-angry fa-2x text-muted"></i><br><span
+                                            class="small fw-bold">Mala</span></label>
+                                </div>
+                                <div class="rating-item">
+                                    <input type="radio" name="p1" class="d-none" id="regular" value="Regular">
+                                    <label for="regular" class="text-center"><i
+                                            class="fa-solid fa-face-meh fa-2x text-muted"></i><br><span
+                                            class="small fw-bold">Regular</span></label>
+                                </div>
+                                <div class="rating-item">
+                                    <input type="radio" name="p1" class="d-none" id="buena" value="Buena">
+                                    <label for="buena" class="text-center"><i
+                                            class="fa-solid fa-face-smile fa-2x text-muted"></i><br><span
+                                            class="small fw-bold">Buena</span></label>
+                                </div>
+                                <div class="rating-item">
+                                    <input type="radio" name="p1" class="d-none" id="excelente" value="Excelente">
+                                    <label for="excelente" class="text-center"><i
+                                            class="fa-solid fa-face-laugh-beam fa-2x text-muted"></i><br><span
+                                            class="small fw-bold">Excelente</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="fw-bold mb-2 small text-uppercase">2. ¿Te guiaron bien durante la firma
+                                digital?</label>
+                            <select class="form-select border-primary-subtle" name="p2" required>
+                                <option selected disabled value="">Selecciona una respuesta...</option>
+                                <option value="Sí, me explicaron paso a paso.">Sí, me explicaron paso a paso.</option>
+                                <option value="Fue un poco confuso, pero pude.">Fue un poco confuso, pero pude.</option>
+                                <option value="No, tuve que adivinar cómo firmar.">No, tuve que adivinar cómo firmar.
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="fw-bold mb-2 small text-uppercase ">3. ¿Qué tan fácil fue usar la
+                                plataforma?</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-dark-subtle "><i
+                                        class="fa-solid fa-mobile"></i></span>
+                                <select class="form-select border-primary-subtle shadow-sm" name="p3" required>
+                                    <option selected disabled value="">Selecciona una opción...</option>
+                                    <option value="Muy fácil, se entiende todo.">Muy fácil, se entiende todo.</option>
+                                    <option value="Fácil, pero tuve pequeñas dudas.">Fácil, pero tuve pequeñas dudas.
+                                    </option>
+                                    <option value="Algo complicado / confuso.">Algo complicado / confuso.</option>
+                                    <option value="Muy difícil, necesité mucha ayuda.">Muy difícil, necesité mucha ayuda.
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill fw-bold shadow-sm">
+                            <i class="fa-solid fa-check-circle me-2"></i>Finalizar Proceso
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
     <div class="container py-1">
         <div class="row justify-content-center">
             <div class="col-lg-10 col-md-10">
@@ -161,6 +260,13 @@
                                                             class="btn btn-outline-dark btn-sm mt-auto w-100">Ver Anexo</a>
                                                     @break
 
+
+                                                     @case(6)
+                                                        <p class="text-muted small">Proyecto: DIREGO</p>
+                                                        <a href="{{ route('anexosdirego') }}"
+                                                            class="btn btn-outline-dark btn-sm mt-auto w-100">Ver Anexo</a>
+                                                    @break
+
                                                     @default
                                                         <p class="text-danger small">Proyecto no reconocido</p>
                                                 @endswitch
@@ -261,10 +367,10 @@
                                     </div>
                                 </div>
                                 @if ($contrato->pdf_status == 1)
-                                    <form action="{{ route('generar.pdf') }}" method="GET" target="_blank"
+                                <form action="{{ route('generar.pdf') }}" method="GET"
                                         class="w-100 d-flex justify-content-center">
                                         <button type="submit" class="btn btn-primary w-75 fw-bold">
-                                            <i class="fa-solid fa-file-pdf me-2"></i>Generar Contrato digital Y ANEXO PDF
+                                            <i class="fa-solid fa-file-pdf me-2"></i>Generar Contrato digital PDF
                                         </button>
                                     </form>
                                 @elseif ($contrato->pdf_status == 0)
@@ -328,3 +434,36 @@
         </div>
     </div>
 @endsection
+
+
+
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+
+      const pdfStatus = {{ $contrato->pdf_status ?? 1 }};
+    const statusEncuesta = {{ $contrato->status_encuesta ?? 0 }};
+
+   
+    if (pdfStatus === 0 && statusEncuesta === 0) {
+        setTimeout(function() {
+            var myModal = new bootstrap.Modal(document.getElementById('modalEncuesta'));
+            myModal.show();
+        }, 2000);
+    }
+
+
+        @if (session('success'))
+            Swal.fire({
+                icon: 'success',
+                title: '¡Muchas gracias!',
+                text: '{{ session('success') }}',
+                confirmButtonColor: '#0d6efd',
+                confirmButtonText: 'Aceptar'
+            });
+        @endif
+
+    });
+</script>

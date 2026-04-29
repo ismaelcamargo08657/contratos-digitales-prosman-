@@ -131,3 +131,33 @@ ul {
 
 
 
+
+    .rating-item label {
+        cursor: pointer;
+        transition: all 0.3s ease;
+        opacity: 0.6;
+    }
+
+
+    .rating-item label:hover {
+        transform: translateY(-3px);
+        opacity: 1;
+    }
+
+
+    
+  
+    #mala:checked + label i { color: #dc3545 !important; transform: scale(1.3); }
+    #regular:checked + label i { color: #ffc107 !important; transform: scale(1.3); }
+    #buena:checked + label i { color: #0dcaf0 !important; transform: scale(1.3); }
+    #excelente:checked + label i { color: #198754 !important; transform: scale(1.3); }
+
+
+    .rating-item input:checked + label {
+        opacity: 1;
+    }
+
+  
+    .rating-item input:checked + label i {
+        filter: drop-shadow(0px 0px 5px rgba(0,0,0,0.2));
+    }

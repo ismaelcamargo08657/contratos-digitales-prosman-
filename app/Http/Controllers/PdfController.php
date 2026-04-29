@@ -64,6 +64,7 @@ class PdfController extends Controller
                 3 => 'pdfanexos.anexosaforePDF',
                 4 => 'pdfanexos.anexofarmacosPDF',
                 5 => 'pdfanexos.anexounidPDF',
+                 6 => 'pdfanexos.anexodiregoPDF',
                 default => null,
             };
         }
@@ -146,6 +147,6 @@ class PdfController extends Controller
             ->where('id_usuario', $idColaborador)
             ->update(['Contrato_Digital' => '1']);
 
-        return $pdf->stream("contrato_{$idColaborador}.pdf");
+           return $pdf->download("contrato_{$idColaborador}.pdf");
     }
 }

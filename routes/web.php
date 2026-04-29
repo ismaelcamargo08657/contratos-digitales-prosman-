@@ -31,21 +31,21 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/informacion_basica', [App\Http\Controllers\InformacionBasicaController::class, 'index'])->name('informacion_basica');
 
-    
+
     Route::get('/getInformation', [InformacionColaboradorController::class, 'index'])->name('informacionColaborador');
 
 
 
 
 
-Route::get('/soporte-en-vivo', function () {
-       
+    Route::get('/soporte-en-vivo', function () {
+
         $idColaborador = \Illuminate\Support\Facades\Auth::user()->idColaborador;
-        
-       
+
+
         return view('soporte-vivo', [
             'idColaborador' => $idColaborador
-        ]); 
+        ]);
     })->middleware('auth')->name('soporte.vivo');
 
 
@@ -54,7 +54,7 @@ Route::get('/soporte-en-vivo', function () {
     Route::post('/anexos/aceptar', [App\Http\Controllers\AnexosController::class, 'aceptarAnexo'])->name('anexos.aceptar');
 
 
-Route::get('/anexos/cubredescansos', [AnexosController::class, 'mostrarCubres'])->name('anexos.cubres');
+    Route::get('/anexos/cubredescansos', [AnexosController::class, 'mostrarCubres'])->name('anexos.cubres');
     // ... tus otras rutas ...
     Route::get('/reglamento/descargar', [reglamentoController::class, 'descargarReglamentoPdf'])->name('reglamento.descargar');
     //Información de main
@@ -97,6 +97,9 @@ Route::get('/anexos/cubredescansos', [AnexosController::class, 'mostrarCubres'])
     Route::get('/anexos/farmacias', [AnexosController::class, 'mostrarFarmacos'])->name('anexos.farmacos');
     Route::get('/anexos/unid', [AnexosController::class, 'mostrarUnid'])->name('anexosunid');
     Route::get('/anexos/talisis', [AnexosController::class, 'mostrarTalisis'])->name('anexos.talisis');
+    Route::get('/anexos/dirego', [AnexosController::class, ' mostrarDirego'])->name('anexos.dirego');
+    Route::get('/anexos/dirego', [AnexosController::class, 'mostrarDirego'])->name('anexosdirego');
+
     // contrato_pdf
     //solicitud de empleo
     Route::get('/solicitud_empleo', [SolicitudEmpleoDataController::class, 'index'])->name('solicitud_empleo');
@@ -148,6 +151,8 @@ Route::get('/anexos/cubredescansos', [AnexosController::class, 'mostrarCubres'])
 
 
     Route::post('/cuestionario/guardar', [cuestionarioController::class, 'store'])->name('cuestionario.store');
+
+    Route::post('/satisfaccion-contrato', [Paso2ContratacionController::class, 'storeSatisfaccion'])->name('satisfaccion.store');
 
     Route::post(
         '/guardar-datos-contrato',

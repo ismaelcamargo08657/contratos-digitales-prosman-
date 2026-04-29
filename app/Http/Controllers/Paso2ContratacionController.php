@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Models\TeamworkEvento;
+use Illuminate\Http\Request;
+
 
 class Paso2ContratacionController extends Controller
 {
@@ -74,4 +76,29 @@ class Paso2ContratacionController extends Controller
 
         ]);
     }
+
+
+
+    public function storeSatisfaccion(Request $request)
+{
+    $request->validate(['id_contrato' => 'required', 'p1' => 'required', 'p2' => 'required', 'p3' => 'required']);
+
+  
+    DB::table('satisfaccion_contrato')->insert([
+        'idColaborador' => $request->idColaborador,
+        'idCallCenter'  => $request->idCallCenter,
+        'p1'            => $request->p1,
+        'p2'            => $request->p2,
+        'p3'            => $request->p3,
+        'created_at'    => now()
+    ]);
+
+  
+    DB::table('contratos')
+        ->where('id', $request->id_contrato) 
+        ->update(['status_encuesta' => 1]);
+
+    return redirect()->back()->with('success', '¡Gracias por tu evaluación!');
+}
+
 }

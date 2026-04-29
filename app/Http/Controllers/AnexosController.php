@@ -77,7 +77,11 @@ class AnexosController extends Controller
         return view('contrats.anexos.anexostalisis', $datos);
     }
 
-
+    public function mostrarDirego()
+    {
+        $datos = $this->obtenerDatosAnexos();
+        return view('contrats.anexos.anexosdirego', $datos);
+    }
 
 
 public function mostrarCubres()
