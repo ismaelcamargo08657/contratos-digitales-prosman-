@@ -55,18 +55,18 @@ Route::middleware(['auth'])->group(function () {
 
 
     Route::get('/anexos/cubredescansos', [AnexosController::class, 'mostrarCubres'])->name('anexos.cubres');
-    // ... tus otras rutas ...
+   
     Route::get('/reglamento/descargar', [reglamentoController::class, 'descargarReglamentoPdf'])->name('reglamento.descargar');
-    //Información de main
+   
 
     Route::get('/main', [Paso2ContratacionController::class, 'mostrarMain'])->name('main');
 
     Route::get('/getStatusColaborador', [FlujoMainController::class, 'getStatus']);
 
-    // validacionIne
+
     Route::get('/firma_digital', [INEController::class, 'vistaIne'])->name('firma_digital');
 
-    //Ver contrato y anexosF
+   
     Route::get('/view/contrato', [ContratoController::class, 'viewContrato'])->name('view.contrato');
 
     Route::get('/anexos', function () {
@@ -100,16 +100,14 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/anexos/dirego', [AnexosController::class, ' mostrarDirego'])->name('anexos.dirego');
     Route::get('/anexos/dirego', [AnexosController::class, 'mostrarDirego'])->name('anexosdirego');
 
-    // contrato_pdf
-    //solicitud de empleo
+  
     Route::get('/solicitud_empleo', [SolicitudEmpleoDataController::class, 'index'])->name('solicitud_empleo');
 
-    //cuestionario medico
     Route::get('/cuestionario_medico', [CuestionarioMedicoDataController::class, 'index'])->name('cuestionario_medico');
     Route::post('/saveCuestionarioMedico', [CuestionarioMedicoDataController::class, 'store'])->name('saveCuestionarioMedico');
     Route::get('/c_datos_generales', function () {
         return view('contrats.cuestionario_medico.c_datos_generales');
-    }); //eliminar despues de uni con el controlador
+    }); 
 
     Route::post('/aceptar-anexos', [ContratoController::class, 'aceptarAnexos'])->name('aceptar.anexos');
 

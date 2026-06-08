@@ -303,4 +303,67 @@
 
         </div>
     </main>
+
+
+   
+
+<script>
+    async function previewImage(input, previewId, iconId) {
+        if (!input.files || input.files.length === 0) return;
+
+        let originalFile = input.files[0];
+        let preview = document.getElementById(previewId);
+        let icon = document.getElementById(iconId);
+
+       
+        const options = {
+            maxSizeMB: 0.2, 
+            maxWidthOrHeight: 1200,
+            useWebWorker: true
+        };
+
+        try {
+         
+            icon.innerHTML = `
+                <div class="spinner-border text-primary mb-2" role="status"></div>
+                <p class="small text-muted mb-0">Mostrando foto espere por favor...</p>
+            `;
+
+        
+            const compressedFile = await imageCompression(originalFile, options);
+
+          
+            let dataTransfer = new DataTransfer();
+            dataTransfer.items.add(new File([compressedFile], compressedFile.name, {
+                type: compressedFile.type,
+                lastModified: Date.now()
+            }));
+            input.files = dataTransfer.files;
+
+        
+            let reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.classList.remove('d-none');
+                icon.classList.add('d-none');
+            };
+            reader.readAsDataURL(compressedFile);
+
+        } catch (error) {
+            console.error('Error al comprimir la imagen:', error);
+            alert("Hubo un error al optimizar la imagen. Intenta de nuevo.");
+            icon.innerHTML = `
+                <i class="bi bi-camera-fill fs-1 text-danger btn-lg"></i>
+                <p class="small text-danger mb-0">Error. Toca de nuevo.</p>
+            `;
+        }
+    }
+</script>
 @endsection
+
+
+
+
+
+
+
