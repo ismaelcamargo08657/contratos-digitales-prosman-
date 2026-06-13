@@ -139,14 +139,14 @@
                             <div class="row g-3">
                                 <div class="col-12 col-md-6">
                                     <p class="mb-1 small fw-semibold text-secondary">Parte frontal</p>
-                                    <img src="{{ Storage::url('Datos_Colaborador/' . auth()->user()->idColaborador . '/ine_anverso_' . auth()->user()->idColaborador . '.jpg') }}"
+                                    <img src="{{ asset('storage/Datos_Colaborador/' . auth()->user()->idColaborador . '/ine_anverso_' . auth()->user()->idColaborador . '.jpg') }}"
                                         alt="INE Anverso" class="img-fluid rounded border border-2 border-light shadow-sm"
                                         style="max-height: 140px; object-fit: contain;">
                                 </div>
 
                                 <div class="col-12 col-md-6">
                                     <p class="mb-1 small fw-semibold text-secondary">Parte trasera</p>
-                                    <img src="{{ Storage::url('Datos_Colaborador/' . auth()->user()->idColaborador . '/ine_reverso_' . auth()->user()->idColaborador . '.jpg') }}"
+                                    <img src="{{ asset('storage/Datos_Colaborador/' . auth()->user()->idColaborador . '/ine_reverso_' . auth()->user()->idColaborador . '.jpg') }}"
                                         alt="INE Reverso" class="img-fluid rounded border border-2 border-light shadow-sm"
                                         style="max-height: 140px; object-fit: contain;">
                                 </div>
@@ -294,7 +294,7 @@
                             <p class="text-muted small mb-2 fw-bold">Firma enviada:</p>
 
 
-                            <img src="{{ Storage::url('Datos_Colaborador/' . auth()->user()->idColaborador . '/historial/firmas_colaborador/firma_' . auth()->user()->idColaborador . '.png') }}"
+                            <img src="{{ asset('storage/Datos_Colaborador/' . auth()->user()->idColaborador . '/historial/firmas_colaborador/firma_' . auth()->user()->idColaborador . '.png') }}"
                                 alt="Previsualización de tu firma"
                                 class="img-fluid border-bottom border-2 border-dark pb-1" style="max-height: 120px;">
                         </div>
