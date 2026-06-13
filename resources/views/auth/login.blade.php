@@ -34,16 +34,24 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="password" class="form-label text-dark fw-semibold">
-                                    <i class="fas fa-lock me-1 text-dark"></i> Contraseña
-                                </label>
-                                <input id="password" type="password" name="password"
-                                    class="form-control rounded-3 @error('password') is-invalid @enderror"
-                                    placeholder="***********" required>
-                                @error('password')
-                                    <div class="invalid-feedback d-block">{{ $message }}</div>
-                                @enderror
-                            </div>
+    <label for="password" class="form-label text-dark fw-semibold">
+        <i class="fas fa-lock me-1 text-dark"></i> Contraseña
+    </label>
+    
+    <div class="input-group">
+        <input id="password" type="password" name="password"
+            class="form-control rounded-start-3 @error('password') is-invalid @enderror"
+            placeholder="***********" required>
+            
+        <button class="btn btn-outline-secondary rounded-end-3" type="button" id="togglePassword">
+            <i class="fas fa-eye" id="toggleIcon"></i>
+        </button>
+    </div>
+
+    @error('password')
+        <div class="invalid-feedback d-block">{{ $message }}</div>
+    @enderror
+</div>
 
                             <div class="d-grid mt-4">
                                 <button type="submit" class="btn btn-primary text-white rounded-3 shadow-sm fw-semibold">

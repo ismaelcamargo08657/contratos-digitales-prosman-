@@ -124,18 +124,37 @@
             @endif
 
             @if ($status_ine == 2)
-                <div class="alert alert-primary text-center mt-4">
+                <div class="alert alert-primary text-center mt-4 shadow-sm">
                     <div class="d-flex flex-column align-items-center">
-                        <div class="spinner-border  text-primary mb-3" role="status">
+                        <div class="spinner-border text-primary mb-3" role="status">
                             <span class="visually-hidden">Validando...</span>
                         </div>
 
-                        <h5 class="fw-bold mb-1">Estamos validando tu INE</h5>
+                        <h5 class="fw-bold mb-3">Estamos validando tu INE</h5>
 
+                        <div class="bg-white border border-primary rounded p-3 mb-3 shadow-sm w-100"
+                            style="max-width: 600px;">
+                            <p class="text-muted small mb-3 fw-bold">Documentos enviados:</p>
+
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <p class="mb-1 small fw-semibold text-secondary">Parte frontal</p>
+                                    <img src="{{ Storage::url('Datos_Colaborador/' . auth()->user()->idColaborador . '/ine_anverso_' . auth()->user()->idColaborador . '.jpg') }}"
+                                        alt="INE Anverso" class="img-fluid rounded border border-2 border-light shadow-sm"
+                                        style="max-height: 140px; object-fit: contain;">
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <p class="mb-1 small fw-semibold text-secondary">Parte trasera</p>
+                                    <img src="{{ Storage::url('Datos_Colaborador/' . auth()->user()->idColaborador . '/ine_reverso_' . auth()->user()->idColaborador . '.jpg') }}"
+                                        alt="INE Reverso" class="img-fluid rounded border border-2 border-light shadow-sm"
+                                        style="max-height: 140px; object-fit: contain;">
+                                </div>
+                            </div>
+                        </div>
                         <p class="mb-0 small">
                             Tus documentos fueron recibidos correctamente.<br>
                             Este proceso puede tardar unos minutos.<br>
-
                         </p>
                     </div>
                 </div>
@@ -262,17 +281,27 @@
                 </section>
             @endif
 
-
             @if ($status_ine == 0 && $status_firma == 2)
-                <div class="alert alert-warning text-center mt-4">
+                <div class="alert alert-warning text-center mt-4 shadow-sm">
                     <div class="d-flex flex-column align-items-center">
                         <div class="spinner-border text-warning mb-3" role="status">
                             <span class="visually-hidden">Validando...</span>
                         </div>
-                        <h5 class="fw-bold mb-1">Estamos validando tu firma digital</h5>
+                        <h5 class="fw-bold mb-3">Estamos validando tu firma digital</h5>
+
+                        <div class="bg-white border border-warning rounded p-3 mb-3 shadow-sm w-100"
+                            style="max-width: 400px;">
+                            <p class="text-muted small mb-2 fw-bold">Firma enviada:</p>
+
+
+                            <img src="{{ Storage::url('Datos_Colaborador/' . auth()->user()->idColaborador . '/historial/firmas_colaborador/firma_' . auth()->user()->idColaborador . '.png') }}"
+                                alt="Previsualización de tu firma"
+                                class="img-fluid border-bottom border-2 border-dark pb-1" style="max-height: 120px;">
+                        </div>
+
                         <p class="mb-0 small">
                             Tu firma fue recibida y está en proceso de revisión.<br>
-                            Por favor, sea paciente.
+                            Por favor, sé paciente.
                         </p>
                     </div>
                 </div>
@@ -305,65 +334,58 @@
     </main>
 
 
-   
 
-<script>
-    async function previewImage(input, previewId, iconId) {
-        if (!input.files || input.files.length === 0) return;
 
-        let originalFile = input.files[0];
-        let preview = document.getElementById(previewId);
-        let icon = document.getElementById(iconId);
+    <script>
+        async function previewImage(input, previewId, iconId) {
+            if (!input.files || input.files.length === 0) return;
 
-       
-        const options = {
-            maxSizeMB: 0.2, 
-            maxWidthOrHeight: 1200,
-            useWebWorker: true
-        };
+            let originalFile = input.files[0];
+            let preview = document.getElementById(previewId);
+            let icon = document.getElementById(iconId);
 
-        try {
-         
-            icon.innerHTML = `
+
+            const options = {
+                maxSizeMB: 0.2,
+                maxWidthOrHeight: 1200,
+                useWebWorker: true
+            };
+
+            try {
+
+                icon.innerHTML = `
                 <div class="spinner-border text-primary mb-2" role="status"></div>
                 <p class="small text-muted mb-0">Mostrando foto espere por favor...</p>
             `;
 
-        
-            const compressedFile = await imageCompression(originalFile, options);
 
-          
-            let dataTransfer = new DataTransfer();
-            dataTransfer.items.add(new File([compressedFile], compressedFile.name, {
-                type: compressedFile.type,
-                lastModified: Date.now()
-            }));
-            input.files = dataTransfer.files;
+                const compressedFile = await imageCompression(originalFile, options);
 
-        
-            let reader = new FileReader();
-            reader.onload = function(e) {
-                preview.src = e.target.result;
-                preview.classList.remove('d-none');
-                icon.classList.add('d-none');
-            };
-            reader.readAsDataURL(compressedFile);
 
-        } catch (error) {
-            console.error('Error al comprimir la imagen:', error);
-            alert("Hubo un error al optimizar la imagen. Intenta de nuevo.");
-            icon.innerHTML = `
+                let dataTransfer = new DataTransfer();
+                dataTransfer.items.add(new File([compressedFile], compressedFile.name, {
+                    type: compressedFile.type,
+                    lastModified: Date.now()
+                }));
+                input.files = dataTransfer.files;
+
+
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('d-none');
+                    icon.classList.add('d-none');
+                };
+                reader.readAsDataURL(compressedFile);
+
+            } catch (error) {
+                console.error('Error al comprimir la imagen:', error);
+                alert("Hubo un error al optimizar la imagen. Intenta de nuevo.");
+                icon.innerHTML = `
                 <i class="bi bi-camera-fill fs-1 text-danger btn-lg"></i>
                 <p class="small text-danger mb-0">Error. Toca de nuevo.</p>
             `;
+            }
         }
-    }
-</script>
+    </script>
 @endsection
-
-
-
-
-
-
-

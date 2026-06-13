@@ -122,7 +122,7 @@ function firmaDigital() {
     saveFirmServer();
 }
 
-//ver si es posible meterlo en otro archivo con el evento de otro boton
+
 function saveFirmServer() {
     let firmaBase64 = localStorage.getItem('pictograma');
 
@@ -165,3 +165,24 @@ function saveFirmServer() {
 window.onload = init;
 
 
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = document.getElementById('toggleIcon');
+
+        togglePassword.addEventListener('click', function () {
+   
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+            
+          
+            if (isPassword) {
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye'); 
+            }
+        });
+    });
