@@ -9,9 +9,9 @@ class ContratoModel extends Model
 {
 
     use HasFactory;
-    protected $table = 'contratos'; // Nombre de la tabla
-    protected $ident = 'id'; //primaryKey
-    protected $fillable = [//datos alterar insert update, delete 
+    protected $table = 'contratos';
+    protected $ident = 'id'; 
+    protected $fillable = [
         'idColaborador',
         'idCallCenter',
         'correo',
@@ -19,10 +19,10 @@ class ContratoModel extends Model
         'status_ine',
         'created_at',
         'updated_at',
-        // Agrega los campos que usarás en login si necesitas más
+      
     ];
 
-    protected $hidden = [ //oculta no se muestra modelo
+    protected $hidden = [
         'password',
     ];
     public function getAuthIdentifierName()

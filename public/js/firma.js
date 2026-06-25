@@ -72,3 +72,38 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+
+
+document.addEventListener('DOMContentLoaded', function () {
+        const selectEstadoCivil = document.getElementById('estadoCivil');
+        const inputClaveElector = document.getElementById('claveElector');
+        const formDatosPersonales = document.getElementById('formDatosPersonales');
+
+        if (localStorage.getItem('borrador_estadoCivil') && !selectEstadoCivil.value) {
+            selectEstadoCivil.value = localStorage.getItem('borrador_estadoCivil');
+        }
+
+        if (localStorage.getItem('borrador_claveElector') && !inputClaveElector.value) {
+            inputClaveElector.value = localStorage.getItem('borrador_claveElector');
+        }
+
+       
+        selectEstadoCivil.addEventListener('change', function () {
+            localStorage.setItem('borrador_estadoCivil', this.value);
+        });
+
+      
+        inputClaveElector.addEventListener('input', function () {
+            localStorage.setItem('borrador_claveElector', this.value);
+        });
+
+   
+        formDatosPersonales.addEventListener('submit', function () {
+       
+            if (this.checkValidity()) {
+                localStorage.removeItem('borrador_estadoCivil');
+                localStorage.removeItem('borrador_claveElector');
+            }
+        });
+    });

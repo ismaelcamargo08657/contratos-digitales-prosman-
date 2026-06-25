@@ -77,12 +77,20 @@
                                 <div class="col-md-4">
                                     <label for="estadoCivil" class="form-label">Estado Civil</label>
                                     <select name="estadoCivil" id="estadoCivil" class="form-select bg-primary" required>
-                                        <option value="" selected>Selecciona una opcion</option>
-                                        <option value="Casado(a)">Casado(a)</option>
-                                        <option value="Soltero(a)">Soltero(a)</option>
-                                        <option value="Divorciado(a)">Divorciado(a)</option>
-                                        <option value="Viudo(a)">Viudo(a)</option>
-                                        <option value="Concubinato">Concubinato</option>
+                                        <option value="" {{ old('estadoCivil') == '' ? 'selected' : '' }}>Selecciona
+                                            una opcion</option>
+                                        <option value="Casado(a)" {{ old('estadoCivil') == 'Casado(a)' ? 'selected' : '' }}>
+                                            Casado(a)</option>
+                                        <option value="Soltero(a)"
+                                            {{ old('estadoCivil') == 'Soltero(a)' ? 'selected' : '' }}>Soltero(a)</option>
+                                        <option value="Divorciado(a)"
+                                            {{ old('estadoCivil') == 'Divorciado(a)' ? 'selected' : '' }}>Divorciado(a)
+                                        </option>
+                                        <option value="Viudo(a)" {{ old('estadoCivil') == 'Viudo(a)' ? 'selected' : '' }}>
+                                            Viudo(a)</option>
+                                        <option value="Concubinato"
+                                            {{ old('estadoCivil') == 'Concubinato' ? 'selected' : '' }}>Concubinato
+                                        </option>
                                     </select>
                                 </div>
                                 <div class="col-md-4">
