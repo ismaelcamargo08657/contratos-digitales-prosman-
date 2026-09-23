@@ -109,10 +109,9 @@ class INEController extends Controller
             return back()->with('error', 'Ocurrió un error al intentar reiniciar el proceso.');
         }
     }
-    public function guardarFirma(Request $request)
+  public function guardarFirma(Request $request)
     {
         try {
-
             $request->validate([
                 'idColaborador' => 'required|integer',
                 'firma' => 'required|string|min:200'
@@ -139,12 +138,13 @@ class INEController extends Controller
                 return back()->with('error', 'Ya tienes una firma registrada. No puedes firmar nuevamente.');
             }
 
-
-            if (!str_starts_with($request->firma, 'data:image/png;base64,')) {
+            // Validar que sea PNG (dibujo) o JPEG (foto optimizada)
+            if (!preg_match('/^data:image\/(png|jpeg);base64,/', $request->firma)) {
                 return back()->with('error', 'Formato de firma inválido.');
             }
 
-            $image = str_replace('data:image/png;base64,', '', $request->firma);
+            // Quitar el encabezado dinámicamente sin importar si es png o jpeg
+            $image = preg_replace('/^data:image\/(png|jpeg);base64,/', '', $request->firma);
             $image = str_replace(' ', '+', $image);
             $decodedImage = base64_decode($image, true);
 
@@ -181,7 +181,7 @@ class INEController extends Controller
 
             return back()->with('success', 'Firma guardada correctamente.');
         } catch (\Throwable $th) {
-            return back()->with('error', 'Ocurrió un error al guardar la firma.');
+            return back()->with('error', 'Ocurrió un error al guardar la firma: ' . $th->getMessage());
         }
     }
 

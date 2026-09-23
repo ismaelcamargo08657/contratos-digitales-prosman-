@@ -25,6 +25,33 @@ Auth::routes();
 
 Route::middleware(['auth'])->group(function () {
 
+
+
+
+
+Route::prefix('callcenter')->middleware(['auth', 'solo_callcenter'])->group(function () {
+        
+        // 1. Vista del buscador y tabla de monitoreo en vivo
+        Route::get('/dashboard', [App\Http\Controllers\CallCenterController::class, 'dashboard'])->name('callcenter.dashboard');
+
+        // 2. Iniciar, sincronizar y salir del espejo
+        Route::get('/espejo/iniciar', [App\Http\Controllers\CallCenterController::class, 'iniciarEspejo'])->name('callcenter.iniciar_espejo');
+        Route::get('/espejo/sincronizar', [App\Http\Controllers\CallCenterController::class, 'sincronizarEspejo'])->name('callcenter.sincronizar');
+        Route::get('/espejo/salir', [App\Http\Controllers\CallCenterController::class, 'salirEspejo'])->name('callcenter.salir_espejo');
+        
+        // 3. Puntero Virtual (Llamar la atención del colaborador)
+        Route::match(['get', 'post'], '/espejo/alerta/{id}', [App\Http\Controllers\CallCenterController::class, 'enviarAlerta'])->name('callcenter.alerta');
+        Route::get('/espejo/get-form/{id}', [App\Http\Controllers\CallCenterController::class, 'getFormData'])->name('callcenter.get_form');
+    });
+        
+ 
+
+
+Route::get('/espejo/check-alerta', [App\Http\Controllers\CallCenterController::class, 'checkAlerta'])->name('callcenter.check_alerta');
+Route::post('/espejo/sync-form', [App\Http\Controllers\CallCenterController::class, 'saveFormData'])->name('callcenter.sync_form');
+
+
+
     Route::get('/', [App\Http\Controllers\HomeController::class, 'index']);
 
     Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
@@ -157,3 +184,4 @@ Route::middleware(['auth'])->group(function () {
         [InformacionColaboradorController::class, 'guardarDatos']
     )->name('contrato.guardar');
 });
+

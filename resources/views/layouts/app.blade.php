@@ -7,7 +7,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -21,14 +20,10 @@
     <link rel="stylesheet" href="{{ asset('css/solicitud_empleo.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-
-      <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
-
-
-
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
-    
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
@@ -38,19 +33,158 @@
     <script src="{{ asset('js/ine-preview.js') }}"></script>
     <script src="{{ asset('js/firma.js') }}"></script>
 
-
-
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
     <!-- Scripts -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
 
 <body>
+
+    <!-- ========================================== -->
+    <!-- WIDGET DEL MODO ESPEJO (CALL CENTER)       -->
+    <!-- ========================================== -->
+    @if(session('modo_espejo'))
+        <div id="widget-espejo" class="card shadow-lg border-2 border-warning"
+            style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; width: 320px;">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold text-dark m-0"><i class="fa-solid fa-user-secret text-warning me-2"></i>Modo Espejo</h6>
+                    <span class="badge bg-warning text-dark"><i class="fa-solid fa-eye me-1"></i>Lectura</span>
+                </div>
+                <p class="small text-muted mb-3" style="line-height: 1.2;">
+                    Viendo pantalla de:<br>
+                    <strong class="text-primary">{{ session('espejo_nombre') }}</strong>
+                </p>
+
+                <!-- Cuadro de Mensaje Personalizado -->
+                <div class="mb-3 p-2 bg-light rounded border">
+                    <label class="form-label text-muted fw-bold mb-1" style="font-size: 11px;">Enviar instrucción al usuario:</label>
+                    <textarea id="texto-alerta" class="form-control form-control-sm mb-2" rows="2" placeholder="Ej. Por favor firma el recuadro inferior..."></textarea>
+                    
+                    <!-- Botón con ID para poder animarlo -->
+                    <button id="btn-enviar-aviso" type="button" onclick="enviarMensajePersonalizado()" class="btn btn-sm btn-info w-100 fw-bold text-white shadow-sm">
+                        <i class="fa-solid fa-paper-plane me-1"></i> Enviar aviso
+                    </button>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <a href="{{ route('callcenter.sincronizar') }}" class="btn btn-sm btn-outline-dark w-50 fw-bold">
+                        <i class="fa-solid fa-rotate-right me-1"></i> Actualizar
+                    </a>
+                    <a href="{{ route('callcenter.salir_espejo') }}" class="btn btn-sm btn-danger w-50 fw-bold">
+                        <i class="fa-solid fa-power-off me-1"></i> Salir
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Función AJAX con animación de "Enviando..."
+            function enviarMensajePersonalizado() {
+                const mensajeInput = document.getElementById('texto-alerta');
+                const btn = document.getElementById('btn-enviar-aviso');
+                const mensaje = mensajeInput.value;
+                const idColaborador = '{{ session("espejo_idColaborador", 0) }}';
+
+                if (!mensaje.trim()) {
+                    Swal.fire({ icon: 'error', title: 'Campo vacío', text: 'Escribe una instrucción para el colaborador.', timer: 1500, showConfirmButton: false });
+                    return;
+                }
+
+                // 1. Cambiamos el botón a modo "Cargando"
+                const textoOriginal = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Enviando...';
+                btn.disabled = true;
+
+                // 2. Mandamos el mensaje por URL (GET) de forma segura
+                const urlSegura = '{{ url("callcenter/espejo/alerta") }}/' + idColaborador + '?mensaje=' + encodeURIComponent(mensaje);
+
+                fetch(urlSegura)
+                .then(response => response.json())
+                .then(data => {
+                    Swal.fire({
+                        icon: 'success',
+                        title: '¡Aviso enviado!',
+                        text: 'El colaborador lo verá en su pantalla en unos segundos.',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                    mensajeInput.value = ''; // Limpiamos el texto
+                })
+                .catch(error => console.error('Error:', error))
+                .finally(() => {
+                    // 3. Restauramos el botón a la normalidad
+                    btn.innerHTML = textoOriginal;
+                    btn.disabled = false;
+                });
+            }
+
+            // INTERCEPTOR DE CLICS
+            document.addEventListener('click', function (e) {
+                if (e.target.closest('#widget-espejo')) return;
+                if (e.target.closest('a[href*="logout"]') || e.target.closest('#logout-form')) return;
+                if (e.target.closest('.swal2-container')) return;
+
+                const isButton = e.target.closest('button');
+                const isLink = e.target.closest('a');
+                const isInput = e.target.closest('input, select, textarea');
+
+                if (isInput || isButton || (isLink && !isLink.classList.contains('nav-link') && !isLink.classList.contains('navbar-brand'))) {
+                    e.preventDefault();  
+                    e.stopPropagation(); 
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Modo Espejo Activo',
+                        text: 'No puedes hacer clic en botones de acción por el colaborador.',
+                        confirmButtonColor: '#212529',
+                        confirmButtonText: 'Entendido'
+                    });
+                }
+            }, true);
+
+            // BLOQUEO VISUAL
+            document.addEventListener('DOMContentLoaded', function () {
+                const inputs = document.querySelectorAll('input, select, textarea');
+                inputs.forEach(input => {
+                    if(!input.closest('#widget-espejo')){
+                        input.style.pointerEvents = 'none';
+                        input.setAttribute('readonly', true);
+                    }
+                });
+            });
+
+// MOTOR 1: El Call Center jala los datos cada 2 segundos y llena los inputs
+            const targetId = '{{ session("espejo_idColaborador", 0) }}';
+            if (targetId > 0) {
+                setInterval(function() {
+                    fetch('{{ url("callcenter/espejo/get-form") }}/' + targetId)
+                    .then(res => res.json())
+                    .then(data => {
+                        for (const [name, value] of Object.entries(data)) {
+                            const input = document.querySelector(`[name="${name}"]`);
+                            if (input) {
+                                // Si es un checkbox/radio, lo marcamos
+                                if (input.type === 'checkbox' || input.type === 'radio') {
+                                    if (input.value == value) input.checked = true;
+                                } else {
+                                    // Rellenamos el texto
+                                    input.value = value;
+                                }
+                            }
+                        }
+                    }).catch(e => console.log('Sincronizando formulario...'));
+                }, 2000);
+            }
+
+
+
+        </script>
+    @endif
+    <!-- ========================================== -->
+
     <div id="app">
         <nav class="navbar navbar-expand-md navbar-dark bg-transparent shadow-sm shadow">
             <div class="container">
-                <a class="navbar-brand" href="{{ url('/') }}">
+                <a class="navbar-brand text-dark" href="{{ url('/') }}">
                     {{ config('app.name', 'PROSMAN') }}
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -60,73 +194,34 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <!-- Left Side Of Navbar -->
-                    <ul class="navbar-nav me-auto">
-
-                    </ul>
-
-                    <!-- Right Side Of Navbar -->
+                    <ul class="navbar-nav me-auto"></ul>
                     <ul class="navbar-nav ms-auto">
-                        <!-- Authentication Links si esta autenticado-->
                         @guest
-                            {{-- @if (Route::has('login'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('login') }}">{{ __('Login') }}</a>
+                        @else
+                            @if(Auth::user()->idColaborador == 262)
+                                <li class="nav-item d-flex align-items-center me-3">
+                                    <a class="btn btn-primary btn-sm rounded-pill fw-bold shadow-sm" href="{{ route('callcenter.dashboard') }}">
+                                        <i class="fa-solid fa-headset me-1"></i> Panel Call Center
+                                    </a>
                                 </li>
                             @endif
 
-                            @if (Route::has('register'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('register') }}">{{ __('Register') }}</a>
-                                </li>
-                            @endif --}}
-                        @else
                             <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="nav-link dropdown-toggle text-light" href="#"
-                                    role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                                    v-pre>
+                                <a id="navbarDropdown" class="nav-link dropdown-toggle text-dark" href="#" role="button"
+                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                                     {{ Auth::user()->correo }}
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                                    <a class="dropdown-item" href="{{ route('logout') }}"
+                                    <a class="dropdown-item text-dark" href="{{ route('logout') }}"
                                         onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                         <i class="fa-solid fa-right-from-bracket me-2"></i> {{ __('Cerrar Sesión') }}
                                     </a>
-
                                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                         @csrf
                                     </form>
                                 </div>
-
                             </li>
                         @endguest
-
-                       
-
-
-
-<script>
-    function abrirSoporte() {
-    
-        const width = 500;
-        const height = 700;
-        
-    
-        const left = (screen.width - width) / 2;
-        const top = (screen.height - height) / 2;
-
-        window.open(
-            "{{ route('soporte.vivo') }}",
-            "SoporteEnVivo",
-            `width=${width},height=${height},top=${top},left=${left},menubar=no,toolbar=no,location=no,status=no`
-        );
-    }
-</script>
-
-
-
-
-
                     </ul>
                 </div>
             </div>
@@ -135,22 +230,9 @@
         <main class="py-4">
             @yield('content')
         </main>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     </div>
 
+    <!-- Scripts Generales -->
     <script src="{{ asset('js/modal.js') }}"></script>
     <script src="{{ asset('js/btn-close.js') }}"></script>
     <script src="{{ asset('js/validaciones.js') }}" defer></script>
@@ -165,6 +247,77 @@
     <script src="{{ asset('js/deshabilitarBotonesMain.js') }}"></script>
     <script src="{{ asset('js/cuestionario.js') }}"></script>
 
-</body>
+    <script>
+        function abrirSoporte() {
+            const width = 500;
+            const height = 700;
+            const left = (screen.width - width) / 2;
+            const top = (screen.height - height) / 2;
 
+            window.open(
+                "{{ route('soporte.vivo') }}",
+                "SoporteEnVivo",
+                `width=${width},height=${height},top=${top},left=${left},menubar=no,toolbar=no,location=no,status=no`
+            );
+        }
+    </script>
+
+    <!-- ========================================== -->
+    <!-- ANTENA RECEPTORA (SOLO COLABORADORES)      -->
+    <!-- ========================================== -->
+    @if(!session('modo_espejo') && Auth::check())
+        <script>
+            setInterval(function() {
+                fetch('{{ route("callcenter.check_alerta") }}', {
+                    headers: {
+                        'Cache-Control': 'no-cache', 
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.alerta) {
+                        Swal.fire({
+                            icon: 'warning',
+                            title: '¡Mensaje de tu Asesora!',
+                            text: data.alerta,
+                            confirmButtonColor: '#0d6efd',
+                            confirmButtonText: 'Entendido'
+                        });
+                    }
+                })
+                .catch(error => console.log('Sondeo inactivo...'));
+            }, 5000); 
+
+
+            // MOTOR 2: El colaborador envía todo lo que teclea cada 2 segundos
+            setInterval(function() {
+                let formData = {};
+                // Agarramos todos los inputs de la pantalla (excepto los ocultos y contraseñas por seguridad)
+                document.querySelectorAll('input:not([type="hidden"]):not([type="password"]), select, textarea').forEach(el => {
+                    if (el.name) {
+                        if (el.type === 'checkbox' || el.type === 'radio') {
+                            if (el.checked) formData[el.name] = el.value;
+                        } else {
+                            formData[el.name] = el.value;
+                        }
+                    }
+                });
+
+                // Si hay datos en la pantalla, los mandamos al servidor
+                if(Object.keys(formData).length > 0) {
+                    fetch('{{ route("callcenter.sync_form") }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        body: JSON.stringify(formData)
+                    }).catch(e => console.log('Transfiriendo teclas...'));
+                }
+            }, 2000);
+        </script>
+    @endif
+    <!-- ========================================== -->
+</body>
 </html>
