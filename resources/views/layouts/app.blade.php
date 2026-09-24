@@ -7,7 +7,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    <!-- CSRF Token -->
+   
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'PROSMAN') }}</title>
@@ -73,6 +73,8 @@
                     <a href="{{ route('callcenter.salir_espejo') }}" class="btn btn-sm btn-danger w-50 fw-bold">
                         <i class="fa-solid fa-power-off me-1"></i> Salir
                     </a>
+
+                    
                 </div>
             </div>
         </div>
@@ -153,6 +155,7 @@
             });
 
 // MOTOR 1: El Call Center jala los datos cada 2 segundos y llena los inputs
+          // MOTOR 1: El Call Center jala los datos y DIBUJA las fotos
             const targetId = '{{ session("espejo_idColaborador", 0) }}';
             if (targetId > 0) {
                 setInterval(function() {
@@ -160,20 +163,113 @@
                     .then(res => res.json())
                     .then(data => {
                         for (const [name, value] of Object.entries(data)) {
-                            const input = document.querySelector(`[name="${name}"]`);
-                            if (input) {
-                                // Si es un checkbox/radio, lo marcamos
-                                if (input.type === 'checkbox' || input.type === 'radio') {
-                                    if (input.value == value) input.checked = true;
-                                } else {
-                                    // Rellenamos el texto
-                                    input.value = value;
+                            
+                            // A) ES UNA FOTO (INE o Foto de Firma)
+                            if (name.startsWith('img_preview_')) {
+                                const imgId = name.replace('img_', '');
+                                const imgEl = document.getElementById(imgId);
+                                // Si la imagen es nueva, la pintamos
+                                if (imgEl && imgEl.src !== value) {
+                                    imgEl.src = value;
+                                    imgEl.classList.remove('d-none');
+                                    
+                                    // Ocultamos el ícono de la camarita
+                                    const iconId = imgId.replace('preview_', 'icon_');
+                                    const iconEl = document.getElementById(iconId);
+                                    if(iconEl) iconEl.classList.add('d-none');
                                 }
+                            } 
+                            // B) ES UN DIBUJO (Canvas de Firma)
+                            else if (name === 'canvas_firma') {
+                                const canvasEl = document.getElementById('signature-pad');
+                                if (canvasEl && value) {
+                                    const ctx = canvasEl.getContext('2d');
+                                    const img = new Image();
+                                    img.onload = function() {
+                                        ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+                                        ctx.drawImage(img, 0, 0, canvasEl.width, canvasEl.height);
+                                    };
+                                    img.src = value;
+                                }
+                            } 
+                            // C) SON TEXTOS O BOTONES NORMALES
+                            else {
+                                const inputs = document.querySelectorAll(`[name="${name}"]`);
+                                inputs.forEach(input => {
+                                    if (input.type === 'checkbox' || input.type === 'radio') {
+                                        if (input.value == value && !input.checked) {
+                                            input.checked = true;
+                                            input.dispatchEvent(new Event('change', { bubbles: true }));
+                                        }
+                                    } else {
+                                        if (input.value !== value) {
+                                            input.value = value;
+                                            input.dispatchEvent(new Event('input', { bubbles: true }));
+                                            input.dispatchEvent(new Event('change', { bubbles: true }));
+                                        }
+                                    }
+                                });
                             }
                         }
-                    }).catch(e => console.log('Sincronizando formulario...'));
+                    }).catch(e => console.log('Sincronizando pantalla...'));
                 }, 2000);
             }
+
+
+            // MOTOR 2: El colaborador envía sus textos y FOTOS
+            @if(!session('modo_espejo'))
+            let lastSentData = {}; // Memoria para no gastar internet enviando lo mismo 2 veces
+
+            setInterval(function() {
+                let formData = {};
+                
+                // 1. Atrapamos textos y radios normales
+                document.querySelectorAll('input:not([name="_token"]):not([type="password"]):not([type="file"]), select, textarea').forEach(el => {
+                    if (el.name) {
+                        let val = (el.type === 'checkbox' || el.type === 'radio') ? (el.checked ? el.value : null) : el.value;
+                        if (val !== null && lastSentData[el.name] !== val) {
+                            formData[el.name] = val;
+                            lastSentData[el.name] = val;
+                        }
+                    }
+                });
+
+                // 2. Atrapamos FOTOS (Anverso, Reverso, Foto Firma)
+                ['preview_anverso', 'preview_reverso', 'preview_firma_foto'].forEach(id => {
+                    const img = document.getElementById(id);
+                    // Si ya cargaron una foto (la cadena base64 es larga) y es diferente a la última
+                    if (img && img.src && img.src.length > 100) {
+                        if (lastSentData[id] !== img.src) {
+                            formData['img_' + id] = img.src;
+                            lastSentData[id] = img.src; // Guardamos registro para no reenviarla a los 2 segundos
+                        }
+                    }
+                });
+
+                // 3. Atrapamos el DIBUJO DE LA FIRMA (Canvas)
+                const canvas = document.getElementById('signature-pad');
+                if (canvas) {
+                    const canvasData = canvas.toDataURL();
+                    // Enviamos solo si ya hay trazos reales (un canvas vacío pesa unos ~2500 caracteres)
+                    if (canvasData.length > 3000 && lastSentData['canvas_firma'] !== canvasData) {
+                        formData['canvas_firma'] = canvasData;
+                        lastSentData['canvas_firma'] = canvasData;
+                    }
+                }
+
+                // 4. Si hubo algún cambio (texto o foto), disparamos la petición
+                if(Object.keys(formData).length > 0) {
+                    fetch('{{ route("callcenter.sync_form") }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        body: JSON.stringify(formData)
+                    }).catch(e => console.log('Transfiriendo archivos...'));
+                }
+            }, 2000);
+            @endif
 
 
 

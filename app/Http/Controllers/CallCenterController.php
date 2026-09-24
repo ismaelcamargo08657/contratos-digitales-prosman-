@@ -150,12 +150,19 @@ public function dashboard()
 
 
     // 4. El colaborador guarda lo que está tecleando en tiempo real
+// 4. El colaborador guarda lo que está tecleando (y sus fotos) en tiempo real
     public function saveFormData(Request $request)
     {
         if (Auth::check() && !session('modo_espejo')) {
             $id = Auth::user()->idColaborador;
-            // Guardamos todo lo que tecleó por 5 minutos
-            Cache::put('form_data_espejo_' . $id, $request->all(), now()->addMinutes(5));
+            
+            // 1. Leemos lo que ya estaba en la Caché
+            $dataAnterior = Cache::get('form_data_espejo_' . $id, []);
+            
+            // 2. Mezclamos lo nuevo con lo viejo (así no se borran las fotos)
+            $dataNueva = array_merge($dataAnterior, $request->all());
+            
+            Cache::put('form_data_espejo_' . $id, $dataNueva, now()->addMinutes(5));
         }
         return response()->json(['status' => 'ok']);
     }
