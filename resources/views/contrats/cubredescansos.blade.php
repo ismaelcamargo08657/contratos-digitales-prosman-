@@ -115,7 +115,7 @@ line-height:108%;text-autospace:none'>
                                     es una persona física en pleno ejercicio de sus derechos y legalmente
                                     capacitada para celebrar este contrato, de nacionalidad mexicana, estado civil
                                     <b>{{ $estado_civil }}</b>,
-                                    con edad de <b><span style='color:#EE0000'>{{ $edad }}</span> </b>años, a la fecha de
+                                    con edad de <b><span style='color:#EE0000'>{{ $Fecha_Nacimiento }}</span> </b>años, a la fecha de
                                     firma del presente contrato, género <b><span
                                             style='color:#EE0000'>{{ $Sexo }}</span></b>
                                     con Clave Única de Registro de Población <b><span
@@ -1544,8 +1544,7 @@ font-family:"Arial",sans-serif'>&nbsp;</span></b></p>
                                     style='font-size:9.0pt;line-height:108%;font-family:"Arial",sans-serif;
 background:yellow'>El
                                     salario que percibirá “EL/LA TRABAJADOR/A” por los
-                                    servicios objeto del presente contrato será de <b>$315 MXN
-                                        (TRECIENTOS QUINCE/100 M.N.)</b> </span><span lang=ES
+                                    servicios objeto del presente contrato será de <b>$315.04 (trescientos quince pesos 04/100 M.N.) diarios</b> </span><span lang=ES
                                     style='font-size:9.0pt;line-height:108%;
 font-family:"Arial",sans-serif;background:yellow'>por
                                     día efectivamente

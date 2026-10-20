@@ -16,7 +16,7 @@ class ContratoController extends Controller
 
         $data = DB::selectOne("
             SELECT 
-                col.Nombre, col.Apellido_Paterno, col.Apellido_Materno, col.Email, col.Edad, 
+                col.Nombre, col.Apellido_Paterno, col.Apellido_Materno, col.Email, col.Fecha_Nacimiento, 
                 col.Sexo, col.Direccion, col.Colonia, comp.Puesto, comp.RFC, comp.CURP, 
                 comp.Emergencia_Nombre, comp.Fecha_Ingreso, comp.fecha_ingreso_Inicial 
             FROM nxgcommx_intranet_cya.colaborador col
@@ -39,7 +39,7 @@ class ContratoController extends Controller
             'puesto' => $data->Puesto ?? "SIN PUESTO",
             'idColaborador' => $idColaborador,
             'estatus_contratoDigital' => $contrato->status_contratos ?? 1,
-            'edad' => $data->Edad,
+            'Fecha_Nacimiento' => $data->Fecha_Nacimiento,
             'fechaIngreso' => $fechaIngreso,
             'fechaIngresoInicial' => $fechaIngresoInicial,
             'fechaFinContrato' => $fechaIngreso->copy()->addDays(30),

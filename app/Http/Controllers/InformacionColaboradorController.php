@@ -18,7 +18,7 @@ class InformacionColaboradorController extends Controller
                 col.Nombre,
                 col.Apellido_Paterno,
                 col.Apellido_Materno,
-                col.Edad,
+                col.Fecha_Nacimiento,
                 col.Sexo,
                 col.Telefono,
                 col.Email,

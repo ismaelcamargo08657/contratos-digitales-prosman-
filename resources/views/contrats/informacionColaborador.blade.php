@@ -153,7 +153,7 @@
 
                                     <div class="col-md-2">
                                         <label class="form-label text-muted fw-bold">Edad</label>
-                                        <input type="text" class="form-control readonly-field text-center" value="{{ $data->Edad }}" readonly name="Edad" tabindex="-1">
+                                        <input type="text" class="form-control readonly-field text-center" value="{{ $data->Fecha_Nacimiento }}" readonly name="Edad" tabindex="-1">
                                     </div>
 
                                     <div class="col-md-2">

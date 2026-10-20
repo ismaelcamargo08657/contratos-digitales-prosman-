@@ -210,7 +210,7 @@
                                         es una persona física en pleno ejercicio de sus derechos y
                                         legalmente capacitada para celebrar este contrato, de nacionalidad
                                         mexicana, estado civil <b>{{ $estado_civil }}</b>, con edad de
-                                        <b><span style="color: #ee0000" id="edad"> {{ $edad }} </span>
+                                        <b><span style="color: #ee0000" id="edad"> {{ $Fecha_Nacimiento }} </span>
                                         </b>años, a la
                                         fecha de firma del presente contrato, género
                                         <b><span style="color: #ee0000" id="genero"> {{ $Sexo }} </span></b> con
@@ -2376,8 +2376,7 @@
           ">El
                                         salario que percibirá “EL/LA TRABAJADOR/A” por los servicios
                                         objeto del presente contrato será de
-                                        <b>$8,364.00 MXN (Ocho mil trescientos sesenta y cuatro pesos 00/100
-                                            M.N.)</b>
+                                        <b>$9,451.20 (nueve mil cuatrocientos cincuenta y un pesos 20/100 M.N.) </b>
                                         mensuales, el cual será pagado cada
                                         <span style="background: lightgrey">15 y 30 de cada mes</span>, o el
                                         día hábil inmediato anterior en caso de que dichos días sean

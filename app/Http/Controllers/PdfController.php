@@ -16,7 +16,7 @@ class PdfController extends Controller
 
         $data = DB::selectOne("
             SELECT 
-                col.Nombre, col.Apellido_Paterno, col.Apellido_Materno, col.Email, col.Edad,
+                col.Nombre, col.Apellido_Paterno, col.Apellido_Materno, col.Email, col.Fecha_Nacimiento,
                 col.Sexo, col.Direccion, col.Colonia, comp.Puesto, comp.RFC, comp.CURP,
                 comp.Emergencia_Nombre, comp.Fecha_Ingreso, comp.fecha_ingreso_Inicial,
                 comp.proyecto_Asignado, ce.Nombre AS Nombre_Cedis, ce.Direccion AS Direccion_Cedis,
@@ -78,7 +78,7 @@ class PdfController extends Controller
             'idColaborador' => $idColaborador,
             'estatus_contratoDigital' => $contrato->status_contratos ?? 1,
             'status_anexos' => $contrato->status_anexos ?? 1,
-            'edad' => $data->Edad,
+            'Fecha_Nacimiento' => $data->Fecha_Nacimiento,
             'Sexo' => $data->Sexo,
             'claveLector' => $contrato->clave_lector,
             'domicilio' => trim(($data->Direccion ?? '') . ($data->Colonia ? ', ' . $data->Colonia : '')),

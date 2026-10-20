@@ -12,7 +12,7 @@ class AnexosController extends Controller
         $idColaborador = auth()->user()->idColaborador;
 
         $data = DB::selectOne("
-            SELECT 
+            SELECT Fecha_Nacimiento,
                 col.Nombre,
                 col.Apellido_Paterno,
                 col.Apellido_Materno,

@@ -22,7 +22,7 @@ class cuestionarioController extends Controller
                 col.Apellido_Paterno,
                 col.Apellido_Materno,
                 col.Email,
-                col.Edad, 
+             
                 col.Sexo,
                 col.Direccion,
                 col.Colonia,
@@ -68,7 +68,7 @@ return view('contrats.cuestionariomedico4', [
     'puesto' => $data->Puesto ?? "SIN PUESTO",
     'idColaborador' => $idColaborador, 
     'estatus_contratoDigital' => $contrato->status_contratos ?? 1,
-    'edad' => $data->Edad,
+    'Fecha_Ingreso' => $data->Fecha_Ingreso,
     'fechaIngreso' => $fechaIngreso,
     'fechaIngresoInicial' => $fechaIngresoInicial, 
     'fechaFinContrato' => $fechaFinContrato,
