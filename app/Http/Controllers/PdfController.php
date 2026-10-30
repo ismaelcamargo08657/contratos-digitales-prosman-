@@ -13,7 +13,6 @@ class PdfController extends Controller
     {
         $idColaborador = auth()->user()->idColaborador;
 
-
         $data = DB::selectOne("
             SELECT 
                 col.Nombre, col.Apellido_Paterno, col.Apellido_Materno, col.Email, col.Fecha_Nacimiento,
@@ -41,7 +40,6 @@ class PdfController extends Controller
 
         if (!$evento) abort(404, "No se encontró el tipo de contrato.");
 
-
         $vistaContrato = match ((int)$evento->tipo_contrato) {
             1 => 'contrats.contrato_pdf',
             2 => 'contrats.contrato_preterminadoPDF',
@@ -49,26 +47,19 @@ class PdfController extends Controller
             default => abort(404, "Tipo de contrato no válido para generar PDF."),
         };
 
-
-
-
-
         if ((int)$evento->tipo_contrato === 3) {
-
             $vistaAnexo = 'pdfanexos.anexocubresPDF';
         } else {
-
             $vistaAnexo = match ((int)$data->proyecto_Asignado) {
                 1 => 'pdfanexos.anexocyaPDF',
                 2 => 'pdfanexos.anexostalisisPDF',
                 3 => 'pdfanexos.anexosaforePDF',
                 4 => 'pdfanexos.anexofarmacosPDF',
                 5 => 'pdfanexos.anexounidPDF',
-                 6 => 'pdfanexos.anexodiregoPDF',
+                6 => 'pdfanexos.anexodiregoPDF',
                 default => null,
             };
         }
-
 
         $fechaIngreso = Carbon::parse($data->Fecha_Ingreso)->locale('es');
 
@@ -95,7 +86,6 @@ class PdfController extends Controller
             'responsableCedis' => $data->Responsable_Cedis ?? "SIN RESPONSABLE",
         ];
 
-
         $htmlContrato = view($vistaContrato, $datosVista)->render();
 
         if ($vistaAnexo) {
@@ -107,18 +97,15 @@ class PdfController extends Controller
             $htmlCombinado = $htmlContrato;
         }
 
-
         $pdf = Pdf::loadHTML($htmlCombinado);
         $pdfContent = $pdf->output();
 
-
+        // --- RUTA 1: En el historial del proyecto (Datos_Colaborador) ---
         $pathActual = storage_path("app/public/Datos_Colaborador/{$idColaborador}/historial/contrato_actual/");
         $pathPasados = storage_path("app/public/Datos_Colaborador/{$idColaborador}/historial/contratos_pasados/");
 
-
         File::ensureDirectoryExists($pathActual);
         File::ensureDirectoryExists($pathPasados);
-
 
         $currentFilePath = $pathActual . "contrato_{$idColaborador}.pdf";
 
@@ -129,16 +116,18 @@ class PdfController extends Controller
 
         File::put($currentFilePath, $pdfContent);
 
-        $rutaca = "C:/wamp64/www/ca/storage/app/public/Colaboradores/{$idColaborador}/";
 
+        
+        $rutaColaboradores = storage_path("app/public/Colaboradores/{$idColaborador}/Contratos/");
 
-        if (!file_exists($rutaca)) {
-            mkdir($rutaca, 0777, true);
+        if (!File::exists($rutaColaboradores)) {
+            File::makeDirectory($rutaColaboradores, 0777, true, true);
         }
 
-        file_put_contents($rutaca . "Contrato_Digital.pdf", $pdfContent);
+        File::put($rutaColaboradores . "contrato_{$idColaborador}.pdf", $pdfContent);
 
 
+        // Actualizar estados en base de datos
         DB::table('contratos')
             ->where('idColaborador', $idColaborador)
             ->update(['pdf_status' => 0]);
@@ -147,6 +136,6 @@ class PdfController extends Controller
             ->where('id_usuario', $idColaborador)
             ->update(['Contrato_Digital' => '1']);
 
-           return $pdf->download("contrato_{$idColaborador}.pdf");
+        return $pdf->download("contrato_{$idColaborador}.pdf");
     }
 }

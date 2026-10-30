@@ -246,31 +246,8 @@
                     </div>
                 </div>
 
-                <!-- CONTENEDOR 2: SUBIR FOTO (Oculto por defecto) -->
-                <div id="contenedor-foto" class="d-none">
-                    <div class="upload-placeholder-firma rounded-4 p-4 d-flex flex-column align-items-center justify-content-center mb-3 shadow-sm" onclick="document.getElementById('input_foto_firma').click();">
-                        
-                        <img id="preview_firma_foto" src="#" class="img-fluid rounded-3 d-none shadow-sm mb-2" style="max-height: 200px; object-fit: contain;">
-                        
-                        <div id="icon_foto_firma" class="text-center">
-                            <i class="fa-solid fa-camera fa-3x text-secondary mb-2"></i>
-                            <h6 class="fw-bold text-dark mb-1">Toca para tomar foto</h6>
-                            <p class="small text-muted mb-0">Firma en una hoja blanca, con tinta negra o azul y tómale una foto clara.</p>
-                        </div>
-                    </div>
-                    <input type="file" class="d-none" id="input_foto_firma" accept="image/*" capture="environment">
-                    
-                    <div class="text-center mb-4">
-                        <span class="text-muted small"><i class="fa-solid fa-lightbulb text-warning me-1"></i> Asegúrate de tener buena luz y no hacer sombra.</span>
-                    </div>
-                </div>
+                
 
-                <!-- TOGGLE ENTRE DIBUJAR Y FOTO -->
-                <div class="text-center mb-4">
-                    <button type="button" id="btn-toggle-firma" class="btn btn-link text-decoration-none fw-bold shadow-none p-0">
-                        <i class="fa-solid fa-camera me-1"></i> ¿Se te dificulta dibujar? Toma una foto de tu firma
-                    </button>
-                </div>
 
                 <form id="firmForm" method="POST" action="{{ route('guardar.firma') }}">
                     @csrf

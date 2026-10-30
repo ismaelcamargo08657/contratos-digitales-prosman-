@@ -15,60 +15,56 @@ class MedicoController extends Controller
 
 
 public function store(Request $request)
-{
-    $request->validate([
-        'idColaborador' => 'required|integer',
-    ]);
+    {
+        $request->validate([
+            'idColaborador' => 'required|integer',
+        ]);
 
-    $respuestas = $request->except(['_token', 'idColaborador', 'nombre_colaborador']);
+        $respuestas = $request->except(['_token', 'idColaborador', 'nombre_colaborador']);
 
-    $cuestionario = Medico::updateOrCreate(
-        ['idColaborador' => $request->idColaborador],
-        [
-            'respuestas' => $respuestas,
-            'cuestionario' => 1
-        ]
-    );
+        $cuestionario = Medico::updateOrCreate(
+            ['idColaborador' => $request->idColaborador],
+            [
+                'respuestas' => $respuestas,
+                'cuestionario' => 1
+            ]
+        );
 
-    $diccionarioPreguntas = $this->getDiccionario();
-    $idColaborador = $request->idColaborador;
+        $diccionarioPreguntas = $this->getDiccionario();
+        $idColaborador = $request->idColaborador;
 
-    $data = \Illuminate\Support\Facades\DB::selectOne("
-        SELECT Nombre, Apellido_Paterno, Apellido_Materno 
-        FROM nxgcommx_intranet_cya.colaborador 
-        WHERE idColaborador = ? 
-        LIMIT 1
-    ", [$idColaborador]);
+        $data = \Illuminate\Support\Facades\DB::selectOne("
+            SELECT Nombre, Apellido_Paterno, Apellido_Materno 
+            FROM nxgcommx_intranet_cya.colaborador 
+            WHERE idColaborador = ? 
+            LIMIT 1
+        ", [$idColaborador]);
 
-    $nombreCompleto = $data ? "{$data->Nombre} {$data->Apellido_Paterno} {$data->Apellido_Materno}" : 'NOMBRE NO DISPONIBLE';
+        $nombreCompleto = $data ? "{$data->Nombre} {$data->Apellido_Paterno} {$data->Apellido_Materno}" : 'NOMBRE NO DISPONIBLE';
 
+        $pdf = Pdf::loadView('medico.pdf', compact('cuestionario', 'diccionarioPreguntas', 'nombreCompleto', 'idColaborador'));
+        $pdfContent = $pdf->output();
 
-    $pdf = Pdf::loadView('medico.pdf', compact('cuestionario', 'diccionarioPreguntas', 'nombreCompleto', 'idColaborador'));
-    $pdfContent = $pdf->output();
+        // 1. Guardar usando el disco 'public' de Laravel (storage/app/public/Datos_Colaborador/...)
+        $carpetaDestino = 'Datos_Colaborador/' . $idColaborador . '/historial/cuestionario medico';
+        $nombreArchivo = 'Cuestionario_Medico_' . $idColaborador . '.pdf';
 
-  
-    $carpetaDestino = 'Datos_Colaborador/' . $idColaborador . '/historial/cuestionario medico';
-    $nombreArchivo = 'Cuestionario_Medico_' . $idColaborador . '.pdf';
+        if (!Storage::disk('public')->exists($carpetaDestino)) {
+            Storage::disk('public')->makeDirectory($carpetaDestino);
+        }
+        Storage::disk('public')->put($carpetaDestino . '/' . $nombreArchivo, $pdfContent);
 
-    if (!Storage::disk('public')->exists($carpetaDestino)) {
-        Storage::disk('public')->makeDirectory($carpetaDestino);
+        // 2. Guardar en la nueva ruta física para Colaboradores (C:\inetpub\wwwroot\ipm\prosman\storage\app\public\Colaboradores\...)
+        $rutaCa = storage_path("app/public/Colaboradores/{$idColaborador}/Otros/");
+
+        if (!File::exists($rutaCa)) {
+            File::makeDirectory($rutaCa, 0777, true, true);
+        }
+
+        File::put($rutaCa . "cuestionario_medico.pdf", $pdfContent);
+
+        return redirect()->route('main')->with('success', 'Cuestionario médico guardado correctamente en ambas rutas.'); 
     }
-    Storage::disk('public')->put($carpetaDestino . '/' . $nombreArchivo, $pdfContent);
-
-
-  
-    $rutaCa = "C:/wamp64/www/ca/storage/app/public/Colaboradores/{$idColaborador}/Otros/";
-
-
-    if (!File::exists($rutaCa)) {
-        File::makeDirectory($rutaCa, 0777, true, true);
-    }
-
-   
-    File::put($rutaCa . "cuestionario_medico.pdf", $pdfContent);
-
-    return redirect()->route('main')->with('success', 'Cuestionario médico guardado correctamente en ambas rutas.'); 
-}
     
 
 
